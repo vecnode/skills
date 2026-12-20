@@ -1,0 +1,1154 @@
+{
+  "schemaVersion": 1,
+  "license": "MIT",
+  "dshVersion": "0.3.0-rc.4",
+  "counts": {
+    "plugins": 41,
+    "skills": 69
+  },
+  "targets": [
+    {
+      "id": "claude-code",
+      "status": "planned",
+      "skillCount": 0
+    },
+    {
+      "id": "codex",
+      "status": "planned",
+      "skillCount": 0
+    },
+    {
+      "id": "dsh",
+      "status": "ready",
+      "skillCount": 69
+    }
+  ],
+  "plugins": [
+    {
+      "name": "dsh-audio",
+      "version": "0.1.0-alpha.9",
+      "path": "plugins/dsh/dsh-audio",
+      "upstream": "packages/dsh-audio",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-browser",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-browser",
+      "upstream": "packages/dsh-browser",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "web-render"
+      ]
+    },
+    {
+      "name": "dsh-cmdbar",
+      "version": "0.1.0-alpha.17",
+      "path": "plugins/dsh/dsh-cmdbar",
+      "upstream": "packages/dsh-cmdbar",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-comfyui",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-comfyui",
+      "upstream": "packages/dsh-comfyui",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "comfyui-api",
+        "comfyui-cli",
+        "comfyui-fundamentals",
+        "comfyui-node-class",
+        "comfyui-projects",
+        "comfyui-workflow-json"
+      ]
+    },
+    {
+      "name": "dsh-deckcraft",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-deckcraft",
+      "upstream": "packages/dsh-deckcraft",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "deckcraft-commands",
+        "deckcraft-deck",
+        "deckcraft-export"
+      ]
+    },
+    {
+      "name": "dsh-deliverables",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-deliverables",
+      "upstream": "packages/dsh-deliverables",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-diagrams",
+      "version": "0.1.0-alpha.9",
+      "path": "plugins/dsh/dsh-diagrams",
+      "upstream": "packages/dsh-diagrams",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "diagram-design",
+        "mermaid-diagrams",
+        "paper-figures",
+        "tikz-diagrams"
+      ]
+    },
+    {
+      "name": "dsh-docker",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-docker",
+      "upstream": "packages/dsh-docker",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "docker-cli"
+      ]
+    },
+    {
+      "name": "dsh-editor",
+      "version": "0.1.0-alpha.16",
+      "path": "plugins/dsh/dsh-editor",
+      "upstream": "packages/dsh-editor",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-frontend-craft",
+      "version": "0.1.0-alpha.2",
+      "path": "plugins/dsh/dsh-frontend-craft",
+      "upstream": "packages/dsh-frontend-craft",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "frontend-craft"
+      ]
+    },
+    {
+      "name": "dsh-gittree",
+      "version": "0.1.0-alpha.6",
+      "path": "plugins/dsh/dsh-gittree",
+      "upstream": "packages/dsh-gittree",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-gridcraft",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-gridcraft",
+      "upstream": "packages/dsh-gridcraft",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "gridcraft-commands",
+        "gridcraft-export",
+        "gridcraft-sheets"
+      ]
+    },
+    {
+      "name": "dsh-huggingface",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-huggingface",
+      "upstream": "packages/dsh-huggingface",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "huggingface-cache",
+        "huggingface-hub"
+      ]
+    },
+    {
+      "name": "dsh-hyperframes",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-hyperframes",
+      "upstream": "packages/dsh-hyperframes",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "html-ui-animation",
+        "hyperframes-composition",
+        "hyperframes-render"
+      ]
+    },
+    {
+      "name": "dsh-image",
+      "version": "0.1.0-alpha.3",
+      "path": "plugins/dsh/dsh-image",
+      "upstream": "packages/dsh-image",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-image-upscale",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-image-upscale",
+      "upstream": "packages/dsh-image-upscale",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "image-upscale"
+      ]
+    },
+    {
+      "name": "dsh-media",
+      "version": "0.1.0-alpha.4",
+      "path": "plugins/dsh/dsh-media",
+      "upstream": "packages/dsh-media",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "ffmpeg-cli",
+        "ffprobe-cli"
+      ]
+    },
+    {
+      "name": "dsh-modal",
+      "version": "0.1.0-alpha.4",
+      "path": "plugins/dsh/dsh-modal",
+      "upstream": "packages/dsh-modal",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-ocr",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-ocr",
+      "upstream": "packages/dsh-ocr",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-ollama",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-ollama",
+      "upstream": "packages/dsh-ollama",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "ollama-api",
+        "ollama-inference-metrics",
+        "ollama-python"
+      ]
+    },
+    {
+      "name": "dsh-open-in-app",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-open-in-app",
+      "upstream": "packages/dsh-open-in-app",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-openframeworks",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-openframeworks",
+      "upstream": "packages/dsh-openframeworks",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "openframeworks-prototypes"
+      ]
+    },
+    {
+      "name": "dsh-p5js",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-p5js",
+      "upstream": "packages/dsh-p5js",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "p5js-prototypes"
+      ]
+    },
+    {
+      "name": "dsh-pdf",
+      "version": "0.1.0-alpha.10",
+      "path": "plugins/dsh/dsh-pdf",
+      "upstream": "packages/dsh-pdf",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "pdf-analysis"
+      ]
+    },
+    {
+      "name": "dsh-rea",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-rea",
+      "upstream": "packages/dsh-rea",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "rea-ethics",
+        "rea-investigate",
+        "rea-javascript",
+        "rea-native",
+        "rea-rebuild"
+      ]
+    },
+    {
+      "name": "dsh-research",
+      "version": "0.1.0-alpha.6",
+      "path": "plugins/dsh/dsh-research",
+      "upstream": "packages/dsh-research",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "research-ethics",
+        "research-formats",
+        "research-methods",
+        "research-project",
+        "research-review",
+        "research-sources",
+        "research-verification",
+        "research-writing"
+      ]
+    },
+    {
+      "name": "dsh-rightbar",
+      "version": "0.1.0-alpha.7",
+      "path": "plugins/dsh/dsh-rightbar",
+      "upstream": "packages/dsh-rightbar",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-rightbar-files",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-rightbar-files",
+      "upstream": "packages/dsh-rightbar-files",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-rust-dev",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-rust-dev",
+      "upstream": "packages/dsh-rust-dev",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "rust-debugging",
+        "rust-diagnostics",
+        "rust-ui-apps",
+        "rust-workspaces"
+      ]
+    },
+    {
+      "name": "dsh-screenshot",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-screenshot",
+      "upstream": "packages/dsh-screenshot",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "app-tour",
+        "readme-media",
+        "screenshot-surfaces"
+      ]
+    },
+    {
+      "name": "dsh-shaders",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-shaders",
+      "upstream": "packages/dsh-shaders",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "fragment-shaders",
+        "glsl-fundamentals",
+        "shader-debugging",
+        "shader-isf-ffgl",
+        "shader-web"
+      ]
+    },
+    {
+      "name": "dsh-skills",
+      "version": "0.1.0-alpha.4",
+      "path": "plugins/dsh/dsh-skills",
+      "upstream": "packages/dsh-skills",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-sql-server",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-sql-server",
+      "upstream": "packages/dsh-sql-server",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "sql-script-ingest",
+        "sql-server-ops"
+      ]
+    },
+    {
+      "name": "dsh-supercollider",
+      "version": "0.1.0-alpha.3",
+      "path": "plugins/dsh/dsh-supercollider",
+      "upstream": "packages/dsh-supercollider",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "supercollider-language",
+        "supercollider-live-coding",
+        "supercollider-projects",
+        "supercollider-scout-docs",
+        "supercollider-synthdefs"
+      ]
+    },
+    {
+      "name": "dsh-tables",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-tables",
+      "upstream": "packages/dsh-tables",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "paper-tables"
+      ]
+    },
+    {
+      "name": "dsh-themes",
+      "version": "0.1.0-alpha.36",
+      "path": "plugins/dsh/dsh-themes",
+      "upstream": "packages/dsh-themes",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-ui-state",
+      "version": "0.1.0-alpha.2",
+      "path": "plugins/dsh/dsh-ui-state",
+      "upstream": "packages/dsh-ui-state",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-video",
+      "version": "0.1.0-alpha.3",
+      "path": "plugins/dsh/dsh-video",
+      "upstream": "packages/dsh-video",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-wordcraft",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-wordcraft",
+      "upstream": "packages/dsh-wordcraft",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "wordcraft-commands",
+        "wordcraft-documents",
+        "wordcraft-export"
+      ]
+    },
+    {
+      "name": "dsh-wsl",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-wsl",
+      "upstream": "packages/dsh-wsl",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    },
+    {
+      "name": "dsh-vn-master",
+      "version": "0.1.0-alpha.3",
+      "path": "plugins/dsh/dsh-vn-master",
+      "upstream": "packages/dsh-vn-master",
+      "targets": [
+        "dsh"
+      ],
+      "skills": []
+    }
+  ],
+  "skills": [
+    {
+      "name": "app-tour",
+      "package": "dsh-screenshot",
+      "path": "skills/app-tour",
+      "upstream": "packages/dsh-screenshot/skills/app-tour",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "comfyui-api",
+      "package": "dsh-comfyui",
+      "path": "skills/comfyui-api",
+      "upstream": "packages/dsh-comfyui/skills/comfyui-api",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "comfyui-cli",
+      "package": "dsh-comfyui",
+      "path": "skills/comfyui-cli",
+      "upstream": "packages/dsh-comfyui/skills/comfyui-cli",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "comfyui-fundamentals",
+      "package": "dsh-comfyui",
+      "path": "skills/comfyui-fundamentals",
+      "upstream": "packages/dsh-comfyui/skills/comfyui-fundamentals",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "comfyui-node-class",
+      "package": "dsh-comfyui",
+      "path": "skills/comfyui-node-class",
+      "upstream": "packages/dsh-comfyui/skills/comfyui-node-class",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "comfyui-projects",
+      "package": "dsh-comfyui",
+      "path": "skills/comfyui-projects",
+      "upstream": "packages/dsh-comfyui/skills/comfyui-projects",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "comfyui-workflow-json",
+      "package": "dsh-comfyui",
+      "path": "skills/comfyui-workflow-json",
+      "upstream": "packages/dsh-comfyui/skills/comfyui-workflow-json",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "deckcraft-commands",
+      "package": "dsh-deckcraft",
+      "path": "skills/deckcraft-commands",
+      "upstream": "packages/dsh-deckcraft/skills/deckcraft-commands",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "deckcraft-deck",
+      "package": "dsh-deckcraft",
+      "path": "skills/deckcraft-deck",
+      "upstream": "packages/dsh-deckcraft/skills/deckcraft-deck",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "deckcraft-export",
+      "package": "dsh-deckcraft",
+      "path": "skills/deckcraft-export",
+      "upstream": "packages/dsh-deckcraft/skills/deckcraft-export",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "diagram-design",
+      "package": "dsh-diagrams",
+      "path": "skills/diagram-design",
+      "upstream": "packages/dsh-diagrams/skills/diagram-design",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "docker-cli",
+      "package": "dsh-docker",
+      "path": "skills/docker-cli",
+      "upstream": "packages/dsh-docker/skills/docker-cli",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "ffmpeg-cli",
+      "package": "dsh-media",
+      "path": "skills/ffmpeg-cli",
+      "upstream": "packages/dsh-media/skills/ffmpeg-cli",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "ffprobe-cli",
+      "package": "dsh-media",
+      "path": "skills/ffprobe-cli",
+      "upstream": "packages/dsh-media/skills/ffprobe-cli",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "fragment-shaders",
+      "package": "dsh-shaders",
+      "path": "skills/fragment-shaders",
+      "upstream": "packages/dsh-shaders/skills/fragment-shaders",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "frontend-craft",
+      "package": "dsh-frontend-craft",
+      "path": "skills/frontend-craft",
+      "upstream": "packages/dsh-frontend-craft/skills/frontend-craft",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "glsl-fundamentals",
+      "package": "dsh-shaders",
+      "path": "skills/glsl-fundamentals",
+      "upstream": "packages/dsh-shaders/skills/glsl-fundamentals",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "gridcraft-commands",
+      "package": "dsh-gridcraft",
+      "path": "skills/gridcraft-commands",
+      "upstream": "packages/dsh-gridcraft/skills/gridcraft-commands",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "gridcraft-export",
+      "package": "dsh-gridcraft",
+      "path": "skills/gridcraft-export",
+      "upstream": "packages/dsh-gridcraft/skills/gridcraft-export",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "gridcraft-sheets",
+      "package": "dsh-gridcraft",
+      "path": "skills/gridcraft-sheets",
+      "upstream": "packages/dsh-gridcraft/skills/gridcraft-sheets",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "html-ui-animation",
+      "package": "dsh-hyperframes",
+      "path": "skills/html-ui-animation",
+      "upstream": "packages/dsh-hyperframes/skills/html-ui-animation",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "huggingface-cache",
+      "package": "dsh-huggingface",
+      "path": "skills/huggingface-cache",
+      "upstream": "packages/dsh-huggingface/skills/huggingface-cache",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "huggingface-hub",
+      "package": "dsh-huggingface",
+      "path": "skills/huggingface-hub",
+      "upstream": "packages/dsh-huggingface/skills/huggingface-hub",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "hyperframes-composition",
+      "package": "dsh-hyperframes",
+      "path": "skills/hyperframes-composition",
+      "upstream": "packages/dsh-hyperframes/skills/hyperframes-composition",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "hyperframes-render",
+      "package": "dsh-hyperframes",
+      "path": "skills/hyperframes-render",
+      "upstream": "packages/dsh-hyperframes/skills/hyperframes-render",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "image-upscale",
+      "package": "dsh-image-upscale",
+      "path": "skills/image-upscale",
+      "upstream": "packages/dsh-image-upscale/skills/image-upscale",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "mermaid-diagrams",
+      "package": "dsh-diagrams",
+      "path": "skills/mermaid-diagrams",
+      "upstream": "packages/dsh-diagrams/skills/mermaid-diagrams",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "ollama-api",
+      "package": "dsh-ollama",
+      "path": "skills/ollama-api",
+      "upstream": "packages/dsh-ollama/skills/ollama-api",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "ollama-inference-metrics",
+      "package": "dsh-ollama",
+      "path": "skills/ollama-inference-metrics",
+      "upstream": "packages/dsh-ollama/skills/ollama-inference-metrics",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "ollama-python",
+      "package": "dsh-ollama",
+      "path": "skills/ollama-python",
+      "upstream": "packages/dsh-ollama/skills/ollama-python",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "openframeworks-prototypes",
+      "package": "dsh-openframeworks",
+      "path": "skills/openframeworks-prototypes",
+      "upstream": "packages/dsh-openframeworks/skills/openframeworks-prototypes",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "p5js-prototypes",
+      "package": "dsh-p5js",
+      "path": "skills/p5js-prototypes",
+      "upstream": "packages/dsh-p5js/skills/p5js-prototypes",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "paper-figures",
+      "package": "dsh-diagrams",
+      "path": "skills/paper-figures",
+      "upstream": "packages/dsh-diagrams/skills/paper-figures",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "paper-tables",
+      "package": "dsh-tables",
+      "path": "skills/paper-tables",
+      "upstream": "packages/dsh-tables/skills/paper-tables",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "pdf-analysis",
+      "package": "dsh-pdf",
+      "path": "skills/pdf-analysis",
+      "upstream": "packages/dsh-pdf/skills/pdf-analysis",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "rea-ethics",
+      "package": "dsh-rea",
+      "path": "skills/rea-ethics",
+      "upstream": "packages/dsh-rea/skills/rea-ethics",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "rea-investigate",
+      "package": "dsh-rea",
+      "path": "skills/rea-investigate",
+      "upstream": "packages/dsh-rea/skills/rea-investigate",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "rea-javascript",
+      "package": "dsh-rea",
+      "path": "skills/rea-javascript",
+      "upstream": "packages/dsh-rea/skills/rea-javascript",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "rea-native",
+      "package": "dsh-rea",
+      "path": "skills/rea-native",
+      "upstream": "packages/dsh-rea/skills/rea-native",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "rea-rebuild",
+      "package": "dsh-rea",
+      "path": "skills/rea-rebuild",
+      "upstream": "packages/dsh-rea/skills/rea-rebuild",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "readme-media",
+      "package": "dsh-screenshot",
+      "path": "skills/readme-media",
+      "upstream": "packages/dsh-screenshot/skills/readme-media",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "research-ethics",
+      "package": "dsh-research",
+      "path": "skills/research-ethics",
+      "upstream": "packages/dsh-research/skills/research-ethics",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "research-formats",
+      "package": "dsh-research",
+      "path": "skills/research-formats",
+      "upstream": "packages/dsh-research/skills/research-formats",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "research-methods",
+      "package": "dsh-research",
+      "path": "skills/research-methods",
+      "upstream": "packages/dsh-research/skills/research-methods",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "research-project",
+      "package": "dsh-research",
+      "path": "skills/research-project",
+      "upstream": "packages/dsh-research/skills/research-project",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "research-review",
+      "package": "dsh-research",
+      "path": "skills/research-review",
+      "upstream": "packages/dsh-research/skills/research-review",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "research-sources",
+      "package": "dsh-research",
+      "path": "skills/research-sources",
+      "upstream": "packages/dsh-research/skills/research-sources",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "research-verification",
+      "package": "dsh-research",
+      "path": "skills/research-verification",
+      "upstream": "packages/dsh-research/skills/research-verification",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "research-writing",
+      "package": "dsh-research",
+      "path": "skills/research-writing",
+      "upstream": "packages/dsh-research/skills/research-writing",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "rust-debugging",
+      "package": "dsh-rust-dev",
+      "path": "skills/rust-debugging",
+      "upstream": "packages/dsh-rust-dev/skills/rust-debugging",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "rust-diagnostics",
+      "package": "dsh-rust-dev",
+      "path": "skills/rust-diagnostics",
+      "upstream": "packages/dsh-rust-dev/skills/rust-diagnostics",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "rust-ui-apps",
+      "package": "dsh-rust-dev",
+      "path": "skills/rust-ui-apps",
+      "upstream": "packages/dsh-rust-dev/skills/rust-ui-apps",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "rust-workspaces",
+      "package": "dsh-rust-dev",
+      "path": "skills/rust-workspaces",
+      "upstream": "packages/dsh-rust-dev/skills/rust-workspaces",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "screenshot-surfaces",
+      "package": "dsh-screenshot",
+      "path": "skills/screenshot-surfaces",
+      "upstream": "packages/dsh-screenshot/skills/screenshot-surfaces",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "shader-debugging",
+      "package": "dsh-shaders",
+      "path": "skills/shader-debugging",
+      "upstream": "packages/dsh-shaders/skills/shader-debugging",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "shader-isf-ffgl",
+      "package": "dsh-shaders",
+      "path": "skills/shader-isf-ffgl",
+      "upstream": "packages/dsh-shaders/skills/shader-isf-ffgl",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "shader-web",
+      "package": "dsh-shaders",
+      "path": "skills/shader-web",
+      "upstream": "packages/dsh-shaders/skills/shader-web",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "sql-script-ingest",
+      "package": "dsh-sql-server",
+      "path": "skills/sql-script-ingest",
+      "upstream": "packages/dsh-sql-server/skills/sql-script-ingest",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "sql-server-ops",
+      "package": "dsh-sql-server",
+      "path": "skills/sql-server-ops",
+      "upstream": "packages/dsh-sql-server/skills/sql-server-ops",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "supercollider-language",
+      "package": "dsh-supercollider",
+      "path": "skills/supercollider-language",
+      "upstream": "packages/dsh-supercollider/skills/supercollider-language",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "supercollider-live-coding",
+      "package": "dsh-supercollider",
+      "path": "skills/supercollider-live-coding",
+      "upstream": "packages/dsh-supercollider/skills/supercollider-live-coding",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "supercollider-projects",
+      "package": "dsh-supercollider",
+      "path": "skills/supercollider-projects",
+      "upstream": "packages/dsh-supercollider/skills/supercollider-projects",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "supercollider-scout-docs",
+      "package": "dsh-supercollider",
+      "path": "skills/supercollider-scout-docs",
+      "upstream": "packages/dsh-supercollider/skills/supercollider-scout-docs",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "supercollider-synthdefs",
+      "package": "dsh-supercollider",
+      "path": "skills/supercollider-synthdefs",
+      "upstream": "packages/dsh-supercollider/skills/supercollider-synthdefs",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "tikz-diagrams",
+      "package": "dsh-diagrams",
+      "path": "skills/tikz-diagrams",
+      "upstream": "packages/dsh-diagrams/skills/tikz-diagrams",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "web-render",
+      "package": "dsh-browser",
+      "path": "skills/web-render",
+      "upstream": "packages/dsh-browser/skills/web-render",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "wordcraft-commands",
+      "package": "dsh-wordcraft",
+      "path": "skills/wordcraft-commands",
+      "upstream": "packages/dsh-wordcraft/skills/wordcraft-commands",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "wordcraft-documents",
+      "package": "dsh-wordcraft",
+      "path": "skills/wordcraft-documents",
+      "upstream": "packages/dsh-wordcraft/skills/wordcraft-documents",
+      "targets": [
+        "dsh"
+      ]
+    },
+    {
+      "name": "wordcraft-export",
+      "package": "dsh-wordcraft",
+      "path": "skills/wordcraft-export",
+      "upstream": "packages/dsh-wordcraft/skills/wordcraft-export",
+      "targets": [
+        "dsh"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# dsh-frontend-craft bundle layer (alpha.2).
+#
+# One row ('frontend-craft') owns the whole package: the five fe_* tools, the six
+# host routes the tools and checks use, the bundled frontend-craft skill, and the
+# vendored Impeccable corpus + detector under lib/vendor/impeccable/.
+#
+# Host-only: the Frontend tab and its browser bundle were removed on request.
+# There is no dsh.client, no lib/client.js and no slot registration.
+#
+# Nothing shipped is patched and no core row is disabled: this package forks no
+# client bundle and replaces no shipped row.
+- insert:
+    - id: frontend-craft
+      name: 'dsh-frontend-craft'

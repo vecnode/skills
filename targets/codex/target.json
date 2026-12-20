@@ -1,0 +1,18 @@
+{
+  "id": "codex",
+  "name": "Codex",
+  "status": "planned",
+  "default": false,
+  "skillDelivery": "links",
+  "installer": null,
+  "discovery": {
+    "user": "~/.agents/skills",
+    "project": ".agents/skills"
+  },
+  "enabledSkills": [],
+  "notes": [
+    "No skills are enabled for this target yet.",
+    "Enable only skills that do not depend on DSH-specific tools.",
+    "DSH also reads the user-level shared skill root, so an installer must avoid duplicate DSH registration."
+  ]
+}
