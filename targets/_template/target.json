@@ -1,0 +1,17 @@
+{
+  "id": "replace-with-folder-name",
+  "name": "Assistant name",
+  "status": "planned",
+  "default": false,
+  "skillDelivery": "links",
+  "installer": null,
+  "discovery": {
+    "user": "replace with the personal skill root",
+    "project": "replace with the repository skill root"
+  },
+  "enabledSkills": [],
+  "notes": [
+    "Document the discovery paths and verify them against the assistant's documentation.",
+    "Native plugins use skillDelivery=plugin plus plugin and marketplace descriptors."
+  ]
+}

@@ -1,79 +1,54 @@
-# skills
+# Skills
 
-A portable library of skills for Claude Code (and future agents).
+<!-- badges:start -->
+![Platforms: Windows, macOS, Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-4D4D4D?style=flat-square) ![Skills: 69](https://img.shields.io/badge/skills-69-2F6FEB?style=flat-square) ![Plugins: 43](https://img.shields.io/badge/plugins-43-8250DF?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
+<!-- badges:end -->
 
-## What is a skill?
+A distribution of agent plugins and skills for professional work.
 
-A skill is a folder with a `SKILL.md` file. Claude Code loads the YAML
-frontmatter at startup and reads the full body only when the skill is triggered.
+[vn-code](https://github.com/vecnode/vn-code) is the authoring source for the DeepSeek Harness pack. The same skills are packaged here as standard Codex and Claude Code plugins.
 
-```
-skills/
-└── <skill-name>/
-    ├── SKILL.md          # required
-    ├── scripts/          # helper scripts the skill can run
-    ├── templates/        # output templates
-    ├── references/       # docs, spec extracts, examples
-    └── assets/           # images, data files
-```
+## Layout
 
-## Repository layout
+| Path | Purpose |
+|---|---|
+| [`plugins/dsh/`](plugins/dsh/) | All 41 DeepSeek Harness bundles, copied from vn-code. |
+| [`plugins/codex/vecnode-skills/`](plugins/codex/vecnode-skills/) | Codex plugin: portable `plugin.json` and the shared skills. |
+| [`plugins/claude-code/vecnode-skills/`](plugins/claude-code/vecnode-skills/) | Claude Code plugin: `.claude-plugin/plugin.json` and the shared skills. |
+| [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) | Repository marketplace for Codex. |
+| [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Marketplace for Claude Code. |
+| [`skills/`](skills/) | Flat, generated copy of every skill. |
+| [`targets/`](targets/) | Per-assistant descriptions and delivery notes. |
+| [`catalog.json`](catalog.json) | Generated index of plugins, skills, versions and target support. |
+| [`scripts/`](scripts/) | Sync and verification only. Installer scripts are not included yet. |
 
-```
-skills/                   ← this repo
-├── skills/               ← skill folders (agent-agnostic source of truth)
-│   ├── example-skill/
-│   └── create-pr-and-merge/
-├── agents/               ← per-agent install notes & quirk docs
-│   └── claude-code.md
-├── install.sh            ← Unix installer (symlinks into ~/.claude/skills/)
-├── install.ps1           ← Windows installer (symlinks into %USERPROFILE%\.claude\skills\)
-└── README.md
-```
+## Use
 
-## Installing into Claude Code
+The DSH bundles are installed through DeepSeek Harness's native bundle mechanism. The Codex and Claude Code plugins use each assistant's marketplace format:
 
-**Unix / macOS / Git Bash**
-```bash
-bash install.sh
+```sh
+# Codex
+codex plugin marketplace add vecnode/skills
+codex plugin add vecnode-skills@vecnode
+
+# Claude Code
+claude plugin marketplace add vecnode/skills
+claude plugin install vecnode-skills@vecnode
 ```
 
-**Windows (PowerShell, run as Administrator for symlinks)**
-```powershell
-.\install.ps1
+The Codex and Claude Code plugins reuse every skill from `skills/`. Skills that call DeepSeek Harness-specific tools still require those tools.
+
+## Sync
+
+Requires Node.js 22+ and a local vn-code checkout.
+
+```sh
+node scripts/sync-from-vn-code.mjs --source ../vn-code
+node scripts/verify.mjs
 ```
 
-Both scripts create symlinks from `~/.claude/skills/<name>` → `skills/<name>` in this
-repo, so pulling the repo automatically updates every installed skill.
+Sync copies the DSH packages and skills, regenerates `skills/`, both native plugins, both marketplaces, the catalog and this README's badge counts. It never edits vn-code.
 
-To install a single skill manually:
-```bash
-ln -s "$PWD/skills/example-skill" ~/.claude/skills/example-skill   # Unix
-```
-```powershell
-New-Item -ItemType SymbolicLink -Path "$env:USERPROFILE\.claude\skills\example-skill" -Target "$PWD\skills\example-skill"
-```
+## License
 
-## Adding a new skill
-
-1. `mkdir skills/<your-skill-name>`
-2. Create `skills/<your-skill-name>/SKILL.md` with the frontmatter below.
-3. Run the installer (or symlink manually).
-
-Minimum `SKILL.md`:
-```markdown
----
-name: your-skill-name
-description: One sentence — what this skill does and when to trigger it.
----
-
-# Instructions
-
-...
-```
-
-## Extending to other agents
-
-Add a doc under `agents/<agent-name>.md` describing how that agent discovers
-and loads skills, then add any agent-specific install steps to the install
-scripts.
+Vecnode-authored code and documentation in this distribution are released under the [MIT License](LICENSE). The upstream [vn-code project](https://github.com/vecnode/vn-code) remains separately available under the [AGPL-3.0-only license](https://github.com/vecnode/vn-code/blob/main/LICENSE). Third-party components vendored inside the bundles keep their original licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and the license files retained beside those components, such as the [Impeccable license](plugins/dsh/dsh-frontend-craft/lib/vendor/impeccable/LICENSE) and the [pdf.js license](plugins/dsh/dsh-pdf/lib/vendor/LICENSE).

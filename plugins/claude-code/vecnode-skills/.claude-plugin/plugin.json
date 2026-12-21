@@ -1,0 +1,18 @@
+{
+  "name": "vecnode-skills",
+  "displayName": "Vecnode Skills",
+  "version": "0.1.0-82a7aed90fa4",
+  "description": "A distribution of agent plugins and skills for professional work.",
+  "author": {
+    "name": "vecnode",
+    "url": "https://github.com/vecnode"
+  },
+  "homepage": "https://github.com/vecnode/skills",
+  "repository": "https://github.com/vecnode/skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "plugins",
+    "professional-work"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/vecnode/vn-code",
+  "commit": "82a7aed90fa4537fce1036af4e88eefcd85fa0b8",
+  "dshVersion": "0.3.0-rc.4",
+  "sourceDirty": false,
+  "snapshotLicense": "MIT",
+  "upstreamLicense": "AGPL-3.0-only",
+  "scope": [
+    "packages/dsh-*",
+    "packages/dsh-*/skills",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "modifications": [
+    "Only DSH packages and their skill bundles are copied; the rest of vn-code is omitted.",
+    "License metadata for vecnode-authored material is changed from AGPL-3.0-only to MIT in this distribution.",
+    "Third-party components retain their original licenses and notices.",
+    "Codex and Claude Code plugins are generated from the copied skills using each host-specific standard plugin layout."
+  ]
+}

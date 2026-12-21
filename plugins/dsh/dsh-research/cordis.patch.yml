@@ -1,0 +1,15 @@
+# dsh-research bundle layer (alpha).
+#
+# One row ('research') owns the host half: nine rs_* tools, eight bundled skills,
+# and the authenticated /api/dsh-research/* routes (the run list, one run, a gate
+# answer, a source, an artifact, a run file READ/SAVED, a build, and the health
+# snapshot the tracked checks read).
+#
+# Host-only: the Research tab and its browser bundle were removed on request.
+# There is no dsh.client, no lib/client.js and no right-bar registration.
+#
+# It disables no shipped row, forks no bundle and patches nothing. It opens no
+# socket, spawns no process and reads no credential.
+- insert:
+    - id: research
+      name: 'dsh-research'

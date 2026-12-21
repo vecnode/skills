@@ -1,0 +1,13 @@
+# dsh-docker bundle layer (alpha).
+#
+# One row ('docker') owns the host half: nine docker_* tools over the machine's
+# own CLI, the docker-cli skill, and the /api/dsh-docker/* routes.
+#
+# Host-only: the Docker tab and its browser bundle were removed on request.
+# There is no dsh.client, no lib/client.js and no sidebarRightTabs registration.
+#
+# Nothing shipped is patched and no core row is disabled. Nothing is vendored and
+# nothing is downloaded: docker / podman are the user's own programs.
+- insert:
+    - id: docker
+      name: 'dsh-docker'
