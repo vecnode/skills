@@ -347,7 +347,7 @@ function main() {
   check(upstream.upstreamLicense === 'AGPL-3.0-only', 'upstream.json: upstreamLicense must record AGPL-3.0-only');
   check(catalog.dshVersion === upstream.dshVersion, 'catalog.json and upstream.json disagree on the DSH version');
 
-  const readme = readFileSync(join(repoRoot, 'README.md'), 'utf8');
+  const readme = readFileSync(join(repoRoot, 'README.md'), 'utf8').replaceAll('\r\n', '\n');
   const badgePattern = /<!-- badges:start -->[\s\S]*?<!-- badges:end -->/;
   const badgeMatch = readme.match(badgePattern);
   check(Boolean(badgeMatch), 'README.md: badge block missing');
