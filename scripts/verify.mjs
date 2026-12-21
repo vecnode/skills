@@ -8,13 +8,15 @@ import {
   CODEX_PLUGIN_SCHEMA,
   codexManifest,
   codexMarketplace,
+  cursorManifest,
+  cursorMarketplace,
   snapshotVersion,
 } from './lib/plugin-formats.mjs';
 import { badgeBlock, compareText, readJson, repoRoot } from './lib/repo.mjs';
 
 const failures = [];
 const textExtensions = /\.(?:json|md|txt|ya?ml|js|mjs|cjs)$/i;
-const pluginKinds = new Set(['dsh-bundle', 'codex-plugin', 'claude-code-plugin']);
+const pluginKinds = new Set(['dsh-bundle', 'codex-plugin', 'claude-code-plugin', 'cursor-plugin']);
 const nativeLayouts = {
   codex: {
     kind: 'codex-plugin',
@@ -25,6 +27,11 @@ const nativeLayouts = {
     kind: 'claude-code-plugin',
     pluginRoot: 'plugins/claude-code',
     marketplacePath: '.claude-plugin/marketplace.json',
+  },
+  cursor: {
+    kind: 'cursor-plugin',
+    pluginRoot: 'plugins/cursor',
+    marketplacePath: '.cursor-plugin/marketplace.json',
   },
 };
 const codexFields = new Set([
@@ -48,6 +55,29 @@ const claudeFields = new Set([
   'repository',
   'license',
   'keywords',
+]);
+const cursorFields = new Set([
+  'name',
+  'displayName',
+  'description',
+  'version',
+  'minClientVersions',
+  'author',
+  'publisher',
+  'homepage',
+  'repository',
+  'license',
+  'logo',
+  'keywords',
+  'category',
+  'tags',
+  'commands',
+  'agents',
+  'skills',
+  'rules',
+  'hooks',
+  'variables',
+  'mcpServers',
 ]);
 
 function check(condition, message) {
@@ -259,7 +289,7 @@ function main() {
           'codex: marketplace entry is out of date',
         );
       }
-    } else {
+    } else if (target.id === 'claude-code') {
       const manifestFile = join(directory, '.claude-plugin', 'plugin.json');
       check(existsSync(manifestFile), 'claude-code: .claude-plugin/plugin.json missing');
       if (existsSync(manifestFile)) {
@@ -276,6 +306,25 @@ function main() {
           'claude-code: marketplace entry is out of date',
         );
       }
+    } else if (target.id === 'cursor') {
+      const manifestFile = join(directory, '.cursor-plugin', 'plugin.json');
+      check(existsSync(manifestFile), 'cursor: .cursor-plugin/plugin.json missing');
+      if (existsSync(manifestFile)) {
+        const manifest = readJson(manifestFile);
+        check(
+          Object.keys(manifest).every((key) => cursorFields.has(key)),
+          'cursor: plugin.json has fields outside the Cursor plugin schema',
+        );
+        check(sameJson(manifest, cursorManifest(target, version)), 'cursor: plugin.json is out of date');
+      }
+      if (existsSync(marketplaceFile)) {
+        check(
+          sameJson(readJson(marketplaceFile), cursorMarketplace(target)),
+          'cursor: marketplace entry is out of date',
+        );
+      }
+    } else {
+      check(false, `${target.id}: no native manifest verifier is defined`);
     }
   }
 

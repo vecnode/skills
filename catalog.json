@@ -3,7 +3,7 @@
   "license": "MIT",
   "dshVersion": "0.3.0-rc.4",
   "counts": {
-    "plugins": 43,
+    "plugins": 44,
     "skills": 69
   },
   "targets": [
@@ -15,6 +15,12 @@
     },
     {
       "id": "codex",
+      "status": "ready",
+      "pluginCount": 1,
+      "skillCount": 69
+    },
+    {
+      "id": "cursor",
       "status": "ready",
       "pluginCount": 1,
       "skillCount": 69
@@ -732,6 +738,87 @@
         "wordcraft-documents",
         "wordcraft-export"
       ]
+    },
+    {
+      "name": "vecnode-skills",
+      "kind": "cursor-plugin",
+      "version": "0.1.0-82a7aed90fa4",
+      "path": "plugins/cursor/vecnode-skills",
+      "marketplace": ".cursor-plugin/marketplace.json",
+      "targets": [
+        "cursor"
+      ],
+      "skills": [
+        "app-tour",
+        "comfyui-api",
+        "comfyui-cli",
+        "comfyui-fundamentals",
+        "comfyui-node-class",
+        "comfyui-projects",
+        "comfyui-workflow-json",
+        "deckcraft-commands",
+        "deckcraft-deck",
+        "deckcraft-export",
+        "diagram-design",
+        "docker-cli",
+        "ffmpeg-cli",
+        "ffprobe-cli",
+        "fragment-shaders",
+        "frontend-craft",
+        "glsl-fundamentals",
+        "gridcraft-commands",
+        "gridcraft-export",
+        "gridcraft-sheets",
+        "html-ui-animation",
+        "huggingface-cache",
+        "huggingface-hub",
+        "hyperframes-composition",
+        "hyperframes-render",
+        "image-upscale",
+        "mermaid-diagrams",
+        "ollama-api",
+        "ollama-inference-metrics",
+        "ollama-python",
+        "openframeworks-prototypes",
+        "p5js-prototypes",
+        "paper-figures",
+        "paper-tables",
+        "pdf-analysis",
+        "rea-ethics",
+        "rea-investigate",
+        "rea-javascript",
+        "rea-native",
+        "rea-rebuild",
+        "readme-media",
+        "research-ethics",
+        "research-formats",
+        "research-methods",
+        "research-project",
+        "research-review",
+        "research-sources",
+        "research-verification",
+        "research-writing",
+        "rust-debugging",
+        "rust-diagnostics",
+        "rust-ui-apps",
+        "rust-workspaces",
+        "screenshot-surfaces",
+        "shader-debugging",
+        "shader-isf-ffgl",
+        "shader-web",
+        "sql-script-ingest",
+        "sql-server-ops",
+        "supercollider-language",
+        "supercollider-live-coding",
+        "supercollider-projects",
+        "supercollider-scout-docs",
+        "supercollider-synthdefs",
+        "tikz-diagrams",
+        "web-render",
+        "wordcraft-commands",
+        "wordcraft-documents",
+        "wordcraft-export"
+      ]
     }
   ],
   "skills": [
@@ -743,6 +830,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -754,6 +842,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -765,6 +854,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -776,6 +866,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -787,6 +878,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -798,6 +890,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -809,6 +902,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -820,6 +914,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -831,6 +926,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -842,6 +938,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -853,6 +950,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -864,6 +962,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -875,6 +974,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -886,6 +986,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -897,6 +998,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -908,6 +1010,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -919,6 +1022,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -930,6 +1034,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -941,6 +1046,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -952,6 +1058,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -963,6 +1070,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -974,6 +1082,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -985,6 +1094,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -996,6 +1106,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1007,6 +1118,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1018,6 +1130,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1029,6 +1142,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1040,6 +1154,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1051,6 +1166,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1062,6 +1178,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1073,6 +1190,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1084,6 +1202,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1095,6 +1214,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1106,6 +1226,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1117,6 +1238,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1128,6 +1250,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1139,6 +1262,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1150,6 +1274,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1161,6 +1286,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1172,6 +1298,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1183,6 +1310,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1194,6 +1322,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1205,6 +1334,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1216,6 +1346,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1227,6 +1358,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1238,6 +1370,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1249,6 +1382,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1260,6 +1394,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1271,6 +1406,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1282,6 +1418,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1293,6 +1430,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1304,6 +1442,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1315,6 +1454,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1326,6 +1466,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1337,6 +1478,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1348,6 +1490,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1359,6 +1502,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1370,6 +1514,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1381,6 +1526,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1392,6 +1538,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1403,6 +1550,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1414,6 +1562,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1425,6 +1574,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1436,6 +1586,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1447,6 +1598,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1458,6 +1610,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1469,6 +1622,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1480,6 +1634,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     },
@@ -1491,6 +1646,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "cursor",
         "dsh"
       ]
     }

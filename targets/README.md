@@ -8,9 +8,10 @@ scripts are intentionally not included.
 | `dsh` | Ready | All 41 mirrored DSH bundles, installed through DSH's native bundle mechanism. |
 | `codex` | Ready | Native Agent Plugins package at `plugins/codex/vecnode-skills/`, exposed by `.agents/plugins/marketplace.json`. |
 | `claude-code` | Ready | Native Claude Code plugin at `plugins/claude-code/vecnode-skills/`, exposed by `.claude-plugin/marketplace.json`. |
+| `cursor` | Ready | Native Cursor plugin at `plugins/cursor/vecnode-skills/`, exposed by `.cursor-plugin/marketplace.json`. |
 
 Every target reuses the same skill folders. DSH receives them inside its bundles;
-Codex and Claude Code receive generated copies inside their standard plugin
+Codex, Claude Code and Cursor receive generated copies inside their standard plugin
 layouts. Skills that call DeepSeek Harness-specific tools still require those
 tools.
 

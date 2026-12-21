@@ -1,16 +1,18 @@
 # Skills
 
 <!-- badges:start -->
-![Platforms: Windows, macOS, Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-4D4D4D?style=flat-square) ![Skills: 69](https://img.shields.io/badge/skills-69-2F6FEB?style=flat-square) ![Plugins: 43](https://img.shields.io/badge/plugins-43-8250DF?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
+![Platforms: Windows, macOS, Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-4D4D4D?style=flat-square) ![Skills: 69](https://img.shields.io/badge/skills-69-2F6FEB?style=flat-square) ![Plugins: 44](https://img.shields.io/badge/plugins-44-8250DF?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
 <!-- badges:end -->
 
 A distribution of agent plugins and skills for professional work.
 
-[vn-code](https://github.com/vecnode/vn-code) is the authoring source for the DeepSeek Harness pack. The same skills are packaged here as standard Codex and Claude Code plugins.
+[vn-code](https://github.com/vecnode/vn-code) is the authoring source for the DeepSeek Harness pack. The same skills are packaged here as native Codex, Claude Code and Cursor plugins.
 
 ## Use
 
-The DSH bundles are installed through DeepSeek Harness's native bundle mechanism. The Codex and Claude Code plugins use each assistant's marketplace format:
+The DSH bundles are installed through DeepSeek Harness's native bundle mechanism. The Codex, Claude Code and Cursor plugins use each assistant's native marketplace format.
+
+Codex and Claude Code are installed from a shell:
 
 ```sh
 # Codex
@@ -22,7 +24,15 @@ claude plugin marketplace add vecnode/skills
 claude plugin install vecnode-skills@vecnode
 ```
 
-The Codex and Claude Code plugins reuse every skill from `skills/`. Skills that call DeepSeek Harness-specific tools still require those tools.
+Cursor's marketplace is added inside an interactive Cursor agent session:
+
+```text
+/plugin marketplace add https://github.com/vecnode/skills
+```
+
+Install `vecnode-skills` from `/plugin` after adding the marketplace, or import the repository as a marketplace from **Customize → Plugins** in the app.
+
+The Codex, Claude Code and Cursor plugins reuse every skill from `skills/`. Skills that call DeepSeek Harness-specific tools still require those tools.
 
 ## Sync
 
@@ -33,7 +43,7 @@ node scripts/sync-from-vn-code.mjs --source ../vn-code
 node scripts/verify.mjs
 ```
 
-Sync copies the DSH packages and skills, regenerates `skills/`, both native plugins, both marketplaces, the catalog and this README's badge counts. It never edits vn-code.
+Sync copies the DSH packages and skills, regenerates `skills/`, the native plugins and marketplaces, the catalog and this README's badge counts. It never edits vn-code.
 
 ## License
 

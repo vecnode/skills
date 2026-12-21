@@ -14,6 +14,6 @@
     "Only DSH packages and their skill bundles are copied; the rest of vn-code is omitted.",
     "License metadata for vecnode-authored material is changed from AGPL-3.0-only to MIT in this distribution.",
     "Third-party components retain their original licenses and notices.",
-    "Codex and Claude Code plugins are generated from the copied skills using each host-specific standard plugin layout."
+    "Codex, Claude Code and Cursor plugins are generated from the copied skills using each host-specific standard plugin layout."
   ]
 }
