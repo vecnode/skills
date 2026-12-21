@@ -358,7 +358,7 @@ function main() {
   writeFileSync(join(repoRoot, 'THIRD-PARTY-NOTICES.md'), notices, 'utf8');
 
   const readmeFile = join(repoRoot, 'README.md');
-  const readme = readFileSync(readmeFile, 'utf8');
+  const readme = readFileSync(readmeFile, 'utf8').replaceAll('\r\n', '\n');
   const badgePattern = /<!-- badges:start -->[\s\S]*?<!-- badges:end -->/;
   if (!badgePattern.test(readme)) throw new Error('README.md has no badge block');
   writeFileSync(readmeFile, readme.replace(badgePattern, badgeBlock(counts)), 'utf8');
