@@ -16,6 +16,8 @@ import {
   claudeMarketplace,
   codexManifest,
   codexMarketplace,
+  cursorManifest,
+  cursorMarketplace,
   snapshotVersion,
 } from './lib/plugin-formats.mjs';
 import { badgeBlock, compareText, readJson, repoRoot, writeJson } from './lib/repo.mjs';
@@ -33,6 +35,11 @@ const NATIVE_LAYOUTS = {
     kind: 'claude-code-plugin',
     pluginRoot: 'plugins/claude-code',
     marketplacePath: '.claude-plugin/marketplace.json',
+  },
+  cursor: {
+    kind: 'cursor-plugin',
+    pluginRoot: 'plugins/cursor',
+    marketplacePath: '.cursor-plugin/marketplace.json',
   },
 };
 
@@ -297,9 +304,14 @@ function main() {
     if (target.id === 'codex') {
       writeJson(join(pluginDirectory, 'plugin.json'), codexManifest(target, version));
       writeJson(resolve(repoRoot, target.marketplace.path), codexMarketplace(target));
-    } else {
+    } else if (target.id === 'claude-code') {
       writeJson(join(pluginDirectory, '.claude-plugin', 'plugin.json'), claudeManifest(target, version));
       writeJson(resolve(repoRoot, target.marketplace.path), claudeMarketplace(target));
+    } else if (target.id === 'cursor') {
+      writeJson(join(pluginDirectory, '.cursor-plugin', 'plugin.json'), cursorManifest(target, version));
+      writeJson(resolve(repoRoot, target.marketplace.path), cursorMarketplace(target));
+    } else {
+      throw new Error(`No manifest writer for target: ${target.id}`);
     }
 
     nativePlugins.push({
@@ -347,7 +359,7 @@ function main() {
       'Only DSH packages and their skill bundles are copied; the rest of vn-code is omitted.',
       'License metadata for vecnode-authored material is changed from AGPL-3.0-only to MIT in this distribution.',
       'Third-party components retain their original licenses and notices.',
-      'Codex and Claude Code plugins are generated from the copied skills using each host-specific standard plugin layout.',
+      'Codex, Claude Code and Cursor plugins are generated from the copied skills using each host-specific standard plugin layout.',
     ],
   };
 

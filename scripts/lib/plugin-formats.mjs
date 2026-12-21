@@ -74,3 +74,41 @@ export function claudeMarketplace(target) {
     ],
   };
 }
+
+export function cursorManifest(target, version) {
+  const plugin = target.plugin;
+  return {
+    name: plugin.name,
+    displayName: plugin.displayName,
+    version,
+    description: plugin.description,
+    author: {
+      name: plugin.author.name,
+    },
+    homepage: plugin.homepage,
+    repository: plugin.repository,
+    license: plugin.license,
+    keywords: plugin.keywords,
+    category: plugin.category,
+  };
+}
+
+export function cursorMarketplace(target) {
+  const plugin = target.plugin;
+  return {
+    name: target.marketplace.name,
+    owner: {
+      name: plugin.author.name,
+    },
+    metadata: {
+      description: target.marketplace.description,
+    },
+    plugins: [
+      {
+        name: plugin.name,
+        source: `./${plugin.path}`,
+        description: plugin.description,
+      },
+    ],
+  };
+}
