@@ -1,18 +1,33 @@
 {
   "id": "codex",
   "name": "Codex",
-  "status": "planned",
-  "default": false,
-  "skillDelivery": "links",
+  "status": "ready",
+  "default": true,
+  "skillDelivery": "plugin",
   "installer": null,
-  "discovery": {
-    "user": "~/.agents/skills",
-    "project": ".agents/skills"
+  "plugin": {
+    "name": "vecnode-skills",
+    "displayName": "Vecnode Skills",
+    "versionBase": "0.1.0",
+    "path": "plugins/codex/vecnode-skills",
+    "description": "A distribution of agent plugins and skills for professional work.",
+    "author": {
+      "name": "vecnode",
+      "url": "https://github.com/vecnode"
+    },
+    "homepage": "https://github.com/vecnode/skills",
+    "repository": "https://github.com/vecnode/skills",
+    "license": "MIT",
+    "keywords": [
+      "agent-skills",
+      "plugins",
+      "professional-work"
+    ],
+    "category": "Productivity"
   },
-  "enabledSkills": [],
-  "notes": [
-    "No skills are enabled for this target yet.",
-    "Enable only skills that do not depend on DSH-specific tools.",
-    "DSH also reads the user-level shared skill root, so an installer must avoid duplicate DSH registration."
-  ]
+  "marketplace": {
+    "name": "vecnode",
+    "displayName": "Vecnode Skills",
+    "path": ".agents/plugins/marketplace.json"
+  }
 }

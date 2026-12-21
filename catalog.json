@@ -3,29 +3,33 @@
   "license": "MIT",
   "dshVersion": "0.3.0-rc.4",
   "counts": {
-    "plugins": 41,
+    "plugins": 43,
     "skills": 69
   },
   "targets": [
     {
       "id": "claude-code",
-      "status": "planned",
-      "skillCount": 0
+      "status": "ready",
+      "pluginCount": 1,
+      "skillCount": 69
     },
     {
       "id": "codex",
-      "status": "planned",
-      "skillCount": 0
+      "status": "ready",
+      "pluginCount": 1,
+      "skillCount": 69
     },
     {
       "id": "dsh",
       "status": "ready",
+      "pluginCount": 41,
       "skillCount": 69
     }
   ],
   "plugins": [
     {
       "name": "dsh-audio",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.9",
       "path": "plugins/dsh/dsh-audio",
       "upstream": "packages/dsh-audio",
@@ -36,6 +40,7 @@
     },
     {
       "name": "dsh-browser",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-browser",
       "upstream": "packages/dsh-browser",
@@ -48,6 +53,7 @@
     },
     {
       "name": "dsh-cmdbar",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.17",
       "path": "plugins/dsh/dsh-cmdbar",
       "upstream": "packages/dsh-cmdbar",
@@ -58,6 +64,7 @@
     },
     {
       "name": "dsh-comfyui",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-comfyui",
       "upstream": "packages/dsh-comfyui",
@@ -75,6 +82,7 @@
     },
     {
       "name": "dsh-deckcraft",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-deckcraft",
       "upstream": "packages/dsh-deckcraft",
@@ -89,6 +97,7 @@
     },
     {
       "name": "dsh-deliverables",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-deliverables",
       "upstream": "packages/dsh-deliverables",
@@ -99,6 +108,7 @@
     },
     {
       "name": "dsh-diagrams",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.9",
       "path": "plugins/dsh/dsh-diagrams",
       "upstream": "packages/dsh-diagrams",
@@ -114,6 +124,7 @@
     },
     {
       "name": "dsh-docker",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-docker",
       "upstream": "packages/dsh-docker",
@@ -126,6 +137,7 @@
     },
     {
       "name": "dsh-editor",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.16",
       "path": "plugins/dsh/dsh-editor",
       "upstream": "packages/dsh-editor",
@@ -136,6 +148,7 @@
     },
     {
       "name": "dsh-frontend-craft",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.2",
       "path": "plugins/dsh/dsh-frontend-craft",
       "upstream": "packages/dsh-frontend-craft",
@@ -148,6 +161,7 @@
     },
     {
       "name": "dsh-gittree",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.6",
       "path": "plugins/dsh/dsh-gittree",
       "upstream": "packages/dsh-gittree",
@@ -158,6 +172,7 @@
     },
     {
       "name": "dsh-gridcraft",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-gridcraft",
       "upstream": "packages/dsh-gridcraft",
@@ -172,6 +187,7 @@
     },
     {
       "name": "dsh-huggingface",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-huggingface",
       "upstream": "packages/dsh-huggingface",
@@ -185,6 +201,7 @@
     },
     {
       "name": "dsh-hyperframes",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-hyperframes",
       "upstream": "packages/dsh-hyperframes",
@@ -199,6 +216,7 @@
     },
     {
       "name": "dsh-image",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.3",
       "path": "plugins/dsh/dsh-image",
       "upstream": "packages/dsh-image",
@@ -209,6 +227,7 @@
     },
     {
       "name": "dsh-image-upscale",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-image-upscale",
       "upstream": "packages/dsh-image-upscale",
@@ -221,6 +240,7 @@
     },
     {
       "name": "dsh-media",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.4",
       "path": "plugins/dsh/dsh-media",
       "upstream": "packages/dsh-media",
@@ -234,6 +254,7 @@
     },
     {
       "name": "dsh-modal",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.4",
       "path": "plugins/dsh/dsh-modal",
       "upstream": "packages/dsh-modal",
@@ -244,6 +265,7 @@
     },
     {
       "name": "dsh-ocr",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-ocr",
       "upstream": "packages/dsh-ocr",
@@ -254,6 +276,7 @@
     },
     {
       "name": "dsh-ollama",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-ollama",
       "upstream": "packages/dsh-ollama",
@@ -268,6 +291,7 @@
     },
     {
       "name": "dsh-open-in-app",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-open-in-app",
       "upstream": "packages/dsh-open-in-app",
@@ -278,6 +302,7 @@
     },
     {
       "name": "dsh-openframeworks",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-openframeworks",
       "upstream": "packages/dsh-openframeworks",
@@ -290,6 +315,7 @@
     },
     {
       "name": "dsh-p5js",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-p5js",
       "upstream": "packages/dsh-p5js",
@@ -302,6 +328,7 @@
     },
     {
       "name": "dsh-pdf",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.10",
       "path": "plugins/dsh/dsh-pdf",
       "upstream": "packages/dsh-pdf",
@@ -314,6 +341,7 @@
     },
     {
       "name": "dsh-rea",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-rea",
       "upstream": "packages/dsh-rea",
@@ -330,6 +358,7 @@
     },
     {
       "name": "dsh-research",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.6",
       "path": "plugins/dsh/dsh-research",
       "upstream": "packages/dsh-research",
@@ -349,6 +378,7 @@
     },
     {
       "name": "dsh-rightbar",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.7",
       "path": "plugins/dsh/dsh-rightbar",
       "upstream": "packages/dsh-rightbar",
@@ -359,6 +389,7 @@
     },
     {
       "name": "dsh-rightbar-files",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-rightbar-files",
       "upstream": "packages/dsh-rightbar-files",
@@ -369,6 +400,7 @@
     },
     {
       "name": "dsh-rust-dev",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-rust-dev",
       "upstream": "packages/dsh-rust-dev",
@@ -384,6 +416,7 @@
     },
     {
       "name": "dsh-screenshot",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-screenshot",
       "upstream": "packages/dsh-screenshot",
@@ -398,6 +431,7 @@
     },
     {
       "name": "dsh-shaders",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-shaders",
       "upstream": "packages/dsh-shaders",
@@ -414,6 +448,7 @@
     },
     {
       "name": "dsh-skills",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.4",
       "path": "plugins/dsh/dsh-skills",
       "upstream": "packages/dsh-skills",
@@ -424,6 +459,7 @@
     },
     {
       "name": "dsh-sql-server",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-sql-server",
       "upstream": "packages/dsh-sql-server",
@@ -437,6 +473,7 @@
     },
     {
       "name": "dsh-supercollider",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.3",
       "path": "plugins/dsh/dsh-supercollider",
       "upstream": "packages/dsh-supercollider",
@@ -453,6 +490,7 @@
     },
     {
       "name": "dsh-tables",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-tables",
       "upstream": "packages/dsh-tables",
@@ -465,6 +503,7 @@
     },
     {
       "name": "dsh-themes",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.36",
       "path": "plugins/dsh/dsh-themes",
       "upstream": "packages/dsh-themes",
@@ -475,6 +514,7 @@
     },
     {
       "name": "dsh-ui-state",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.2",
       "path": "plugins/dsh/dsh-ui-state",
       "upstream": "packages/dsh-ui-state",
@@ -485,6 +525,7 @@
     },
     {
       "name": "dsh-video",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.3",
       "path": "plugins/dsh/dsh-video",
       "upstream": "packages/dsh-video",
@@ -495,6 +536,7 @@
     },
     {
       "name": "dsh-wordcraft",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-wordcraft",
       "upstream": "packages/dsh-wordcraft",
@@ -509,6 +551,7 @@
     },
     {
       "name": "dsh-wsl",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
       "path": "plugins/dsh/dsh-wsl",
       "upstream": "packages/dsh-wsl",
@@ -519,6 +562,7 @@
     },
     {
       "name": "dsh-vn-master",
+      "kind": "dsh-bundle",
       "version": "0.1.0-alpha.3",
       "path": "plugins/dsh/dsh-vn-master",
       "upstream": "packages/dsh-vn-master",
@@ -526,6 +570,168 @@
         "dsh"
       ],
       "skills": []
+    },
+    {
+      "name": "vecnode-skills",
+      "kind": "claude-code-plugin",
+      "version": "0.1.0-82a7aed90fa4",
+      "path": "plugins/claude-code/vecnode-skills",
+      "marketplace": ".claude-plugin/marketplace.json",
+      "targets": [
+        "claude-code"
+      ],
+      "skills": [
+        "app-tour",
+        "comfyui-api",
+        "comfyui-cli",
+        "comfyui-fundamentals",
+        "comfyui-node-class",
+        "comfyui-projects",
+        "comfyui-workflow-json",
+        "deckcraft-commands",
+        "deckcraft-deck",
+        "deckcraft-export",
+        "diagram-design",
+        "docker-cli",
+        "ffmpeg-cli",
+        "ffprobe-cli",
+        "fragment-shaders",
+        "frontend-craft",
+        "glsl-fundamentals",
+        "gridcraft-commands",
+        "gridcraft-export",
+        "gridcraft-sheets",
+        "html-ui-animation",
+        "huggingface-cache",
+        "huggingface-hub",
+        "hyperframes-composition",
+        "hyperframes-render",
+        "image-upscale",
+        "mermaid-diagrams",
+        "ollama-api",
+        "ollama-inference-metrics",
+        "ollama-python",
+        "openframeworks-prototypes",
+        "p5js-prototypes",
+        "paper-figures",
+        "paper-tables",
+        "pdf-analysis",
+        "rea-ethics",
+        "rea-investigate",
+        "rea-javascript",
+        "rea-native",
+        "rea-rebuild",
+        "readme-media",
+        "research-ethics",
+        "research-formats",
+        "research-methods",
+        "research-project",
+        "research-review",
+        "research-sources",
+        "research-verification",
+        "research-writing",
+        "rust-debugging",
+        "rust-diagnostics",
+        "rust-ui-apps",
+        "rust-workspaces",
+        "screenshot-surfaces",
+        "shader-debugging",
+        "shader-isf-ffgl",
+        "shader-web",
+        "sql-script-ingest",
+        "sql-server-ops",
+        "supercollider-language",
+        "supercollider-live-coding",
+        "supercollider-projects",
+        "supercollider-scout-docs",
+        "supercollider-synthdefs",
+        "tikz-diagrams",
+        "web-render",
+        "wordcraft-commands",
+        "wordcraft-documents",
+        "wordcraft-export"
+      ]
+    },
+    {
+      "name": "vecnode-skills",
+      "kind": "codex-plugin",
+      "version": "0.1.0-82a7aed90fa4",
+      "path": "plugins/codex/vecnode-skills",
+      "marketplace": ".agents/plugins/marketplace.json",
+      "targets": [
+        "codex"
+      ],
+      "skills": [
+        "app-tour",
+        "comfyui-api",
+        "comfyui-cli",
+        "comfyui-fundamentals",
+        "comfyui-node-class",
+        "comfyui-projects",
+        "comfyui-workflow-json",
+        "deckcraft-commands",
+        "deckcraft-deck",
+        "deckcraft-export",
+        "diagram-design",
+        "docker-cli",
+        "ffmpeg-cli",
+        "ffprobe-cli",
+        "fragment-shaders",
+        "frontend-craft",
+        "glsl-fundamentals",
+        "gridcraft-commands",
+        "gridcraft-export",
+        "gridcraft-sheets",
+        "html-ui-animation",
+        "huggingface-cache",
+        "huggingface-hub",
+        "hyperframes-composition",
+        "hyperframes-render",
+        "image-upscale",
+        "mermaid-diagrams",
+        "ollama-api",
+        "ollama-inference-metrics",
+        "ollama-python",
+        "openframeworks-prototypes",
+        "p5js-prototypes",
+        "paper-figures",
+        "paper-tables",
+        "pdf-analysis",
+        "rea-ethics",
+        "rea-investigate",
+        "rea-javascript",
+        "rea-native",
+        "rea-rebuild",
+        "readme-media",
+        "research-ethics",
+        "research-formats",
+        "research-methods",
+        "research-project",
+        "research-review",
+        "research-sources",
+        "research-verification",
+        "research-writing",
+        "rust-debugging",
+        "rust-diagnostics",
+        "rust-ui-apps",
+        "rust-workspaces",
+        "screenshot-surfaces",
+        "shader-debugging",
+        "shader-isf-ffgl",
+        "shader-web",
+        "sql-script-ingest",
+        "sql-server-ops",
+        "supercollider-language",
+        "supercollider-live-coding",
+        "supercollider-projects",
+        "supercollider-scout-docs",
+        "supercollider-synthdefs",
+        "tikz-diagrams",
+        "web-render",
+        "wordcraft-commands",
+        "wordcraft-documents",
+        "wordcraft-export"
+      ]
     }
   ],
   "skills": [
@@ -535,6 +741,8 @@
       "path": "skills/app-tour",
       "upstream": "packages/dsh-screenshot/skills/app-tour",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -544,6 +752,8 @@
       "path": "skills/comfyui-api",
       "upstream": "packages/dsh-comfyui/skills/comfyui-api",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -553,6 +763,8 @@
       "path": "skills/comfyui-cli",
       "upstream": "packages/dsh-comfyui/skills/comfyui-cli",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -562,6 +774,8 @@
       "path": "skills/comfyui-fundamentals",
       "upstream": "packages/dsh-comfyui/skills/comfyui-fundamentals",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -571,6 +785,8 @@
       "path": "skills/comfyui-node-class",
       "upstream": "packages/dsh-comfyui/skills/comfyui-node-class",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -580,6 +796,8 @@
       "path": "skills/comfyui-projects",
       "upstream": "packages/dsh-comfyui/skills/comfyui-projects",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -589,6 +807,8 @@
       "path": "skills/comfyui-workflow-json",
       "upstream": "packages/dsh-comfyui/skills/comfyui-workflow-json",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -598,6 +818,8 @@
       "path": "skills/deckcraft-commands",
       "upstream": "packages/dsh-deckcraft/skills/deckcraft-commands",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -607,6 +829,8 @@
       "path": "skills/deckcraft-deck",
       "upstream": "packages/dsh-deckcraft/skills/deckcraft-deck",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -616,6 +840,8 @@
       "path": "skills/deckcraft-export",
       "upstream": "packages/dsh-deckcraft/skills/deckcraft-export",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -625,6 +851,8 @@
       "path": "skills/diagram-design",
       "upstream": "packages/dsh-diagrams/skills/diagram-design",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -634,6 +862,8 @@
       "path": "skills/docker-cli",
       "upstream": "packages/dsh-docker/skills/docker-cli",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -643,6 +873,8 @@
       "path": "skills/ffmpeg-cli",
       "upstream": "packages/dsh-media/skills/ffmpeg-cli",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -652,6 +884,8 @@
       "path": "skills/ffprobe-cli",
       "upstream": "packages/dsh-media/skills/ffprobe-cli",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -661,6 +895,8 @@
       "path": "skills/fragment-shaders",
       "upstream": "packages/dsh-shaders/skills/fragment-shaders",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -670,6 +906,8 @@
       "path": "skills/frontend-craft",
       "upstream": "packages/dsh-frontend-craft/skills/frontend-craft",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -679,6 +917,8 @@
       "path": "skills/glsl-fundamentals",
       "upstream": "packages/dsh-shaders/skills/glsl-fundamentals",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -688,6 +928,8 @@
       "path": "skills/gridcraft-commands",
       "upstream": "packages/dsh-gridcraft/skills/gridcraft-commands",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -697,6 +939,8 @@
       "path": "skills/gridcraft-export",
       "upstream": "packages/dsh-gridcraft/skills/gridcraft-export",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -706,6 +950,8 @@
       "path": "skills/gridcraft-sheets",
       "upstream": "packages/dsh-gridcraft/skills/gridcraft-sheets",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -715,6 +961,8 @@
       "path": "skills/html-ui-animation",
       "upstream": "packages/dsh-hyperframes/skills/html-ui-animation",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -724,6 +972,8 @@
       "path": "skills/huggingface-cache",
       "upstream": "packages/dsh-huggingface/skills/huggingface-cache",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -733,6 +983,8 @@
       "path": "skills/huggingface-hub",
       "upstream": "packages/dsh-huggingface/skills/huggingface-hub",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -742,6 +994,8 @@
       "path": "skills/hyperframes-composition",
       "upstream": "packages/dsh-hyperframes/skills/hyperframes-composition",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -751,6 +1005,8 @@
       "path": "skills/hyperframes-render",
       "upstream": "packages/dsh-hyperframes/skills/hyperframes-render",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -760,6 +1016,8 @@
       "path": "skills/image-upscale",
       "upstream": "packages/dsh-image-upscale/skills/image-upscale",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -769,6 +1027,8 @@
       "path": "skills/mermaid-diagrams",
       "upstream": "packages/dsh-diagrams/skills/mermaid-diagrams",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -778,6 +1038,8 @@
       "path": "skills/ollama-api",
       "upstream": "packages/dsh-ollama/skills/ollama-api",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -787,6 +1049,8 @@
       "path": "skills/ollama-inference-metrics",
       "upstream": "packages/dsh-ollama/skills/ollama-inference-metrics",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -796,6 +1060,8 @@
       "path": "skills/ollama-python",
       "upstream": "packages/dsh-ollama/skills/ollama-python",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -805,6 +1071,8 @@
       "path": "skills/openframeworks-prototypes",
       "upstream": "packages/dsh-openframeworks/skills/openframeworks-prototypes",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -814,6 +1082,8 @@
       "path": "skills/p5js-prototypes",
       "upstream": "packages/dsh-p5js/skills/p5js-prototypes",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -823,6 +1093,8 @@
       "path": "skills/paper-figures",
       "upstream": "packages/dsh-diagrams/skills/paper-figures",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -832,6 +1104,8 @@
       "path": "skills/paper-tables",
       "upstream": "packages/dsh-tables/skills/paper-tables",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -841,6 +1115,8 @@
       "path": "skills/pdf-analysis",
       "upstream": "packages/dsh-pdf/skills/pdf-analysis",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -850,6 +1126,8 @@
       "path": "skills/rea-ethics",
       "upstream": "packages/dsh-rea/skills/rea-ethics",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -859,6 +1137,8 @@
       "path": "skills/rea-investigate",
       "upstream": "packages/dsh-rea/skills/rea-investigate",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -868,6 +1148,8 @@
       "path": "skills/rea-javascript",
       "upstream": "packages/dsh-rea/skills/rea-javascript",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -877,6 +1159,8 @@
       "path": "skills/rea-native",
       "upstream": "packages/dsh-rea/skills/rea-native",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -886,6 +1170,8 @@
       "path": "skills/rea-rebuild",
       "upstream": "packages/dsh-rea/skills/rea-rebuild",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -895,6 +1181,8 @@
       "path": "skills/readme-media",
       "upstream": "packages/dsh-screenshot/skills/readme-media",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -904,6 +1192,8 @@
       "path": "skills/research-ethics",
       "upstream": "packages/dsh-research/skills/research-ethics",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -913,6 +1203,8 @@
       "path": "skills/research-formats",
       "upstream": "packages/dsh-research/skills/research-formats",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -922,6 +1214,8 @@
       "path": "skills/research-methods",
       "upstream": "packages/dsh-research/skills/research-methods",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -931,6 +1225,8 @@
       "path": "skills/research-project",
       "upstream": "packages/dsh-research/skills/research-project",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -940,6 +1236,8 @@
       "path": "skills/research-review",
       "upstream": "packages/dsh-research/skills/research-review",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -949,6 +1247,8 @@
       "path": "skills/research-sources",
       "upstream": "packages/dsh-research/skills/research-sources",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -958,6 +1258,8 @@
       "path": "skills/research-verification",
       "upstream": "packages/dsh-research/skills/research-verification",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -967,6 +1269,8 @@
       "path": "skills/research-writing",
       "upstream": "packages/dsh-research/skills/research-writing",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -976,6 +1280,8 @@
       "path": "skills/rust-debugging",
       "upstream": "packages/dsh-rust-dev/skills/rust-debugging",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -985,6 +1291,8 @@
       "path": "skills/rust-diagnostics",
       "upstream": "packages/dsh-rust-dev/skills/rust-diagnostics",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -994,6 +1302,8 @@
       "path": "skills/rust-ui-apps",
       "upstream": "packages/dsh-rust-dev/skills/rust-ui-apps",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1003,6 +1313,8 @@
       "path": "skills/rust-workspaces",
       "upstream": "packages/dsh-rust-dev/skills/rust-workspaces",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1012,6 +1324,8 @@
       "path": "skills/screenshot-surfaces",
       "upstream": "packages/dsh-screenshot/skills/screenshot-surfaces",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1021,6 +1335,8 @@
       "path": "skills/shader-debugging",
       "upstream": "packages/dsh-shaders/skills/shader-debugging",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1030,6 +1346,8 @@
       "path": "skills/shader-isf-ffgl",
       "upstream": "packages/dsh-shaders/skills/shader-isf-ffgl",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1039,6 +1357,8 @@
       "path": "skills/shader-web",
       "upstream": "packages/dsh-shaders/skills/shader-web",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1048,6 +1368,8 @@
       "path": "skills/sql-script-ingest",
       "upstream": "packages/dsh-sql-server/skills/sql-script-ingest",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1057,6 +1379,8 @@
       "path": "skills/sql-server-ops",
       "upstream": "packages/dsh-sql-server/skills/sql-server-ops",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1066,6 +1390,8 @@
       "path": "skills/supercollider-language",
       "upstream": "packages/dsh-supercollider/skills/supercollider-language",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1075,6 +1401,8 @@
       "path": "skills/supercollider-live-coding",
       "upstream": "packages/dsh-supercollider/skills/supercollider-live-coding",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1084,6 +1412,8 @@
       "path": "skills/supercollider-projects",
       "upstream": "packages/dsh-supercollider/skills/supercollider-projects",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1093,6 +1423,8 @@
       "path": "skills/supercollider-scout-docs",
       "upstream": "packages/dsh-supercollider/skills/supercollider-scout-docs",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1102,6 +1434,8 @@
       "path": "skills/supercollider-synthdefs",
       "upstream": "packages/dsh-supercollider/skills/supercollider-synthdefs",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1111,6 +1445,8 @@
       "path": "skills/tikz-diagrams",
       "upstream": "packages/dsh-diagrams/skills/tikz-diagrams",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1120,6 +1456,8 @@
       "path": "skills/web-render",
       "upstream": "packages/dsh-browser/skills/web-render",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1129,6 +1467,8 @@
       "path": "skills/wordcraft-commands",
       "upstream": "packages/dsh-wordcraft/skills/wordcraft-commands",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1138,6 +1478,8 @@
       "path": "skills/wordcraft-documents",
       "upstream": "packages/dsh-wordcraft/skills/wordcraft-documents",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     },
@@ -1147,6 +1489,8 @@
       "path": "skills/wordcraft-export",
       "upstream": "packages/dsh-wordcraft/skills/wordcraft-export",
       "targets": [
+        "claude-code",
+        "codex",
         "dsh"
       ]
     }

@@ -12,6 +12,6 @@
   "enabledSkills": [],
   "notes": [
     "Document the discovery paths and verify them against the assistant's documentation.",
-    "Enable only skills that work without DSH-specific tools."
+    "Native plugins use skillDelivery=plugin plus plugin and marketplace descriptors."
   ]
 }

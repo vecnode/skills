@@ -1,12 +1,16 @@
 # Codex
 
-Status: planned; installer not included.
+Status: ready.
 
-Codex discovers repository skills under `.agents/skills` and user-level skills
-under `~/.agents/skills`. See the
-[Codex skills documentation](https://developers.openai.com/codex/skills).
+The plugin lives at [`plugins/codex/vecnode-skills/`](../../plugins/codex/vecnode-skills/).
+It uses the portable [Agent Plugins layout](https://developers.openai.com/plugins/build/plugins):
+a root `plugin.json` and all skills under root `skills/`. The repository
+marketplace is [`.agents/plugins/marketplace.json`](../../.agents/plugins/marketplace.json).
 
-The target starts with no enabled skills. Before adding one to
-`enabledSkills`, check that it works without DSH-specific tools and resources.
-DSH also scans `~/.agents/skills`, so a future installer must avoid registering
-the same DSH skill twice.
+```sh
+codex plugin marketplace add vecnode/skills
+codex plugin add vecnode-skills@vecnode
+```
+
+The plugin reuses the shared skill set as-is; skills that call DeepSeek
+Harness-specific tools still require those tools.

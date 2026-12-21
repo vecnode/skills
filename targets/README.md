@@ -1,19 +1,20 @@
 # Targets
 
-Each target describes where an assistant looks for skills or plugins. The
-descriptors are installation metadata; installer scripts are intentionally not
-included yet.
+Each target describes how an assistant receives the shared skills. Installer
+scripts are intentionally not included.
 
 | Target | Status | Delivery |
 |---|---|---|
-| `dsh` | Ready | Install the mirrored DSH bundles through DSH's bundle mechanism. Skills arrive inside the bundles. |
-| `codex` | Planned | Link audited, non-DSH-only skills into its user or project skill root. |
-| `claude-code` | Planned | Link audited, non-DSH-only skills into its user or project skill root. |
+| `dsh` | Ready | All 41 mirrored DSH bundles, installed through DSH's native bundle mechanism. |
+| `codex` | Ready | Native Agent Plugins package at `plugins/codex/vecnode-skills/`, exposed by `.agents/plugins/marketplace.json`. |
+| `claude-code` | Ready | Native Claude Code plugin at `plugins/claude-code/vecnode-skills/`, exposed by `.claude-plugin/marketplace.json`. |
 
-The `dsh` target receives every skill because each skill ships with its DSH
-bundle. Other targets start with an empty `enabledSkills` list: a skill is
-enabled there only after its instructions are checked for DSH-only tools.
+Every target reuses the same skill folders. DSH receives them inside its bundles;
+Codex and Claude Code receive generated copies inside their standard plugin
+layouts. Skills that call DeepSeek Harness-specific tools still require those
+tools.
 
 To add an assistant, copy [`_template/target.json`](_template/target.json) into a
-new folder, set its `id` to the folder name, document its discovery locations,
-and add only verified skills to `enabledSkills`.
+new folder, set its `id` to the folder name, and document its discovery
+locations. A future native plugin needs a manifest builder in
+`scripts/lib/plugin-formats.mjs` and a verification branch.

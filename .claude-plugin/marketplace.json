@@ -1,0 +1,16 @@
+{
+  "name": "vecnode",
+  "description": "A distribution of agent plugins and skills for professional work.",
+  "owner": {
+    "name": "vecnode",
+    "url": "https://github.com/vecnode"
+  },
+  "plugins": [
+    {
+      "name": "vecnode-skills",
+      "source": "./plugins/claude-code/vecnode-skills",
+      "description": "A distribution of agent plugins and skills for professional work.",
+      "category": "Productivity"
+    }
+  ]
+}

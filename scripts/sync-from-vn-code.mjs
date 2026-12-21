@@ -11,11 +11,30 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
+import {
+  claudeManifest,
+  claudeMarketplace,
+  codexManifest,
+  codexMarketplace,
+  snapshotVersion,
+} from './lib/plugin-formats.mjs';
 import { badgeBlock, compareText, readJson, repoRoot, writeJson } from './lib/repo.mjs';
 
 const SOURCE_URL = 'https://github.com/vecnode/vn-code';
 const LICENSE_FILE = /\.(?:json|md|txt|ya?ml)$/i;
 const UPSTREAM_LICENSE = 'AGPL-3.0-only';
+const NATIVE_LAYOUTS = {
+  codex: {
+    kind: 'codex-plugin',
+    pluginRoot: 'plugins/codex',
+    marketplacePath: '.agents/plugins/marketplace.json',
+  },
+  'claude-code': {
+    kind: 'claude-code-plugin',
+    pluginRoot: 'plugins/claude-code',
+    marketplacePath: '.claude-plugin/marketplace.json',
+  },
+};
 
 function option(name) {
   const index = process.argv.indexOf(name);
@@ -114,8 +133,34 @@ function noticesFrom(sourceText) {
 }
 
 function targetSupports(target, skillName) {
-  if (target.skillDelivery === 'bundles') return target.id === 'dsh';
+  if (target.skillDelivery === 'bundles' || target.skillDelivery === 'plugin') return true;
   return Array.isArray(target.enabledSkills) && target.enabledSkills.includes(skillName);
+}
+
+function inside(parent, child, label) {
+  const from = resolve(parent) + sep;
+  if (!resolve(child).startsWith(from)) {
+    throw new Error(`${label} escapes ${parent}: ${child}`);
+  }
+  return resolve(child);
+}
+
+function validateNativeTarget(target) {
+  const layout = NATIVE_LAYOUTS[target.id];
+  if (!layout) throw new Error(`No plugin generator for target: ${target.id}`);
+  if (target.plugin?.name !== 'vecnode-skills') {
+    throw new Error(`${target.id}: unexpected plugin name`);
+  }
+  if (typeof target.plugin.path !== 'string' || !target.plugin.path.startsWith(`${layout.pluginRoot}/`)) {
+    throw new Error(`${target.id}: plugin path must be inside ${layout.pluginRoot}/`);
+  }
+  if (!/^\d+\.\d+\.\d+$/.test(target.plugin.versionBase ?? '')) {
+    throw new Error(`${target.id}: plugin versionBase must be a three-part version`);
+  }
+  if (target.marketplace?.path !== layout.marketplacePath) {
+    throw new Error(`${target.id}: marketplace path must be ${layout.marketplacePath}`);
+  }
+  return layout;
 }
 
 function main() {
@@ -123,7 +168,7 @@ function main() {
   const sourcePackages = join(source, 'packages');
   const pinFile = join(source, '.dsh-version.json');
 
-  if (!existsSync(join(source, 'packages')) || !existsSync(pinFile)) {
+  if (!existsSync(sourcePackages) || !existsSync(pinFile)) {
     throw new Error(`Not a vn-code checkout: ${source}. Pass --source <path> or set VN_CODE_DIR.`);
   }
 
@@ -155,10 +200,40 @@ function main() {
     }
   }
 
-  const pluginRoot = join(repoRoot, 'plugins', 'dsh');
+  const targetsRoot = join(repoRoot, 'targets');
+  const targets = listDirs(targetsRoot)
+    .filter((name) => !name.startsWith('_'))
+    .map((name) => {
+      const target = readJson(join(targetsRoot, name, 'target.json'));
+      if (target.id !== name) throw new Error(`Target folder/id mismatch: ${name} vs ${target.id}`);
+      return target;
+    });
+
+  const dsh = targets.find((target) => target.id === 'dsh');
+  if (!dsh) throw new Error('targets/dsh/target.json is missing');
+  if (JSON.stringify(dsh.bundleOrder) !== JSON.stringify(bundleOrder)) {
+    throw new Error('targets/dsh/target.json bundleOrder does not match the vn-code bundle order');
+  }
+
+  const nativeTargets = targets
+    .filter((target) => target.skillDelivery === 'plugin')
+    .map((target) => ({ target, layout: validateNativeTarget(target) }));
+  const nativeIds = new Set(nativeTargets.map(({ target }) => target.id));
+  for (const target of targets) {
+    if (NATIVE_LAYOUTS[target.id] && !nativeIds.has(target.id)) {
+      throw new Error(`${target.id}: skillDelivery must be plugin`);
+    }
+  }
+
+  const pluginRoot = inside(join(repoRoot, 'plugins'), join(repoRoot, 'plugins', 'dsh'), 'DSH plugin root');
   const skillRoot = join(repoRoot, 'skills');
-  rmSync(pluginRoot, { recursive: true, force: true });
-  rmSync(skillRoot, { recursive: true, force: true });
+  const generatedRoots = [pluginRoot, skillRoot];
+  for (const { target, layout } of nativeTargets) {
+    inside(join(repoRoot, 'plugins'), resolve(repoRoot, target.plugin.path), 'plugin path');
+    generatedRoots.push(resolve(repoRoot, layout.pluginRoot));
+    rmSync(resolve(repoRoot, target.marketplace.path), { force: true });
+  }
+  for (const directory of generatedRoots) rmSync(directory, { recursive: true, force: true });
   mkdirSync(pluginRoot, { recursive: true });
   mkdirSync(skillRoot, { recursive: true });
 
@@ -189,21 +264,6 @@ function main() {
   }
   skills.sort((a, b) => compareText(a.name, b.name));
 
-  const targetsRoot = join(repoRoot, 'targets');
-  const targetDirs = listDirs(targetsRoot).filter((name) => !name.startsWith('_'));
-  const targets = targetDirs.map((name) => {
-    const target = readJson(join(targetsRoot, name, 'target.json'));
-    if (target.id !== name) throw new Error(`Target folder/id mismatch: ${name} vs ${target.id}`);
-    return target;
-  });
-  targets.sort((a, b) => compareText(a.id, b.id));
-
-  const dsh = targets.find((target) => target.id === 'dsh');
-  if (!dsh) throw new Error('targets/dsh/target.json is missing');
-  if (JSON.stringify(dsh.bundleOrder) !== JSON.stringify(bundleOrder)) {
-    throw new Error('targets/dsh/target.json bundleOrder does not match the vn-code bundle order');
-  }
-
   const skillNames = new Set(skills.map((skill) => skill.name));
   for (const target of targets) {
     if (!Array.isArray(target.enabledSkills)) continue;
@@ -212,11 +272,12 @@ function main() {
     }
   }
 
-  const plugins = bundleOrder.map((name) => {
+  const dshPlugins = bundleOrder.map((name) => {
     const manifest = readJson(join(pluginRoot, name, 'package.json'));
     if (manifest.license !== 'MIT') throw new Error(`${name} license was not normalized to MIT`);
     return {
       name,
+      kind: 'dsh-bundle',
       version: manifest.version,
       path: `plugins/dsh/${name}`,
       upstream: `packages/${name}`,
@@ -225,6 +286,34 @@ function main() {
     };
   });
 
+  const nativePlugins = [];
+  for (const { target, layout } of nativeTargets) {
+    const spec = target.plugin;
+    const pluginDirectory = inside(join(repoRoot, 'plugins'), resolve(repoRoot, spec.path), 'plugin path');
+    const version = snapshotVersion(spec, commit);
+    mkdirSync(pluginDirectory, { recursive: true });
+    cpSync(skillRoot, join(pluginDirectory, 'skills'), { recursive: true });
+
+    if (target.id === 'codex') {
+      writeJson(join(pluginDirectory, 'plugin.json'), codexManifest(target, version));
+      writeJson(resolve(repoRoot, target.marketplace.path), codexMarketplace(target));
+    } else {
+      writeJson(join(pluginDirectory, '.claude-plugin', 'plugin.json'), claudeManifest(target, version));
+      writeJson(resolve(repoRoot, target.marketplace.path), claudeMarketplace(target));
+    }
+
+    nativePlugins.push({
+      name: spec.name,
+      kind: layout.kind,
+      version,
+      path: spec.path,
+      marketplace: target.marketplace.path,
+      targets: [target.id],
+      skills: skills.map((skill) => skill.name),
+    });
+  }
+
+  const plugins = [...dshPlugins, ...nativePlugins];
   const catalogSkills = skills.map((skill) => ({
     ...skill,
     targets: targets.filter((target) => targetSupports(target, skill.name)).map((target) => target.id),
@@ -239,6 +328,7 @@ function main() {
     targets: targets.map((target) => ({
       id: target.id,
       status: target.status,
+      pluginCount: plugins.filter((plugin) => plugin.targets.includes(target.id)).length,
       skillCount: catalogSkills.filter((skill) => skill.targets.includes(target.id)).length,
     })),
     plugins,
@@ -257,6 +347,7 @@ function main() {
       'Only DSH packages and their skill bundles are copied; the rest of vn-code is omitted.',
       'License metadata for vecnode-authored material is changed from AGPL-3.0-only to MIT in this distribution.',
       'Third-party components retain their original licenses and notices.',
+      'Codex and Claude Code plugins are generated from the copied skills using each host-specific standard plugin layout.',
     ],
   };
 
@@ -273,7 +364,9 @@ function main() {
   writeFileSync(readmeFile, readme.replace(badgePattern, badgeBlock(counts)), 'utf8');
 
   console.log(`Synced vn-code ${commit.slice(0, 12)}${dirty ? ' (dirty working tree)' : ''}`);
-  console.log(`  ${counts.plugins} DSH bundles, ${counts.skills} skills`);
+  console.log(
+    `  ${dshPlugins.length} DSH bundles, ${nativePlugins.length} native agent plugins, ${counts.skills} skills`,
+  );
   console.log(`  ${normalizedFiles.length} snapshot files normalized to MIT`);
   console.log('  catalog.json, upstream.json, THIRD-PARTY-NOTICES.md and README.md badges updated');
 }

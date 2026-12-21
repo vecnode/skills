@@ -1,19 +1,73 @@
 #!/usr/bin/env node
 
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join, relative, resolve, sep } from 'node:path';
 import {
-  existsSync,
-  readFileSync,
-  readdirSync,
-  statSync,
-} from 'node:fs';
-import { join, relative, sep } from 'node:path';
+  claudeManifest,
+  claudeMarketplace,
+  CODEX_PLUGIN_SCHEMA,
+  codexManifest,
+  codexMarketplace,
+  snapshotVersion,
+} from './lib/plugin-formats.mjs';
 import { badgeBlock, compareText, readJson, repoRoot } from './lib/repo.mjs';
 
 const failures = [];
 const textExtensions = /\.(?:json|md|txt|ya?ml|js|mjs|cjs)$/i;
+const pluginKinds = new Set(['dsh-bundle', 'codex-plugin', 'claude-code-plugin']);
+const nativeLayouts = {
+  codex: {
+    kind: 'codex-plugin',
+    pluginRoot: 'plugins/codex',
+    marketplacePath: '.agents/plugins/marketplace.json',
+  },
+  'claude-code': {
+    kind: 'claude-code-plugin',
+    pluginRoot: 'plugins/claude-code',
+    marketplacePath: '.claude-plugin/marketplace.json',
+  },
+};
+const codexFields = new Set([
+  '$schema',
+  'name',
+  'version',
+  'description',
+  'author',
+  'homepage',
+  'repository',
+  'license',
+  'keywords',
+]);
+const claudeFields = new Set([
+  'name',
+  'displayName',
+  'version',
+  'description',
+  'author',
+  'homepage',
+  'repository',
+  'license',
+  'keywords',
+]);
 
 function check(condition, message) {
   if (!condition) failures.push(message);
+}
+
+function stable(value) {
+  if (Array.isArray(value)) return value.map(stable);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.keys(value)
+        .sort(compareText)
+        .map((key) => [key, stable(value[key])]),
+    );
+  }
+  return value;
+}
+
+function sameJson(left, right) {
+  return JSON.stringify(stable(left)) === JSON.stringify(stable(right));
 }
 
 function listDirs(path) {
@@ -54,6 +108,7 @@ function main() {
   const catalog = readJson(join(repoRoot, 'catalog.json'));
   const upstream = readJson(join(repoRoot, 'upstream.json'));
   const pluginRoot = join(repoRoot, 'plugins', 'dsh');
+  const allPluginsRoot = join(repoRoot, 'plugins');
   const skillRoot = join(repoRoot, 'skills');
   const targetsRoot = join(repoRoot, 'targets');
 
@@ -76,34 +131,40 @@ function main() {
 
   const plugins = catalog.plugins ?? [];
   const skills = catalog.skills ?? [];
+  const dshPlugins = plugins.filter((plugin) => plugin.kind === 'dsh-bundle');
+  const nativePlugins = plugins.filter((plugin) => plugin.kind !== 'dsh-bundle');
+  const allSkillNames = skills.map((skill) => skill.name).sort(compareText);
 
   check(catalog.counts?.plugins === plugins.length, 'catalog.json: plugin count mismatch');
   check(catalog.counts?.skills === skills.length, 'catalog.json: skill count mismatch');
   check(plugins.length > 0, 'catalog.json: no plugins listed');
   check(skills.length > 0, 'catalog.json: no skills listed');
+  for (const plugin of plugins) {
+    check(pluginKinds.has(plugin.kind), `${plugin.name}: unknown plugin kind ${plugin.kind}`);
+  }
 
   const actualPluginDirs = listDirs(pluginRoot);
   check(
-    JSON.stringify(actualPluginDirs) === JSON.stringify(plugins.map((plugin) => plugin.name).sort(compareText)),
-    'plugins/dsh does not match the plugins listed in catalog.json',
+    JSON.stringify(actualPluginDirs) === JSON.stringify(dshPlugins.map((plugin) => plugin.name).sort(compareText)),
+    'plugins/dsh does not match the DSH bundles listed in catalog.json',
   );
 
   const actualSkillDirs = listDirs(skillRoot);
   check(
-    JSON.stringify(actualSkillDirs) === JSON.stringify(skills.map((skill) => skill.name).sort(compareText)),
+    JSON.stringify(actualSkillDirs) === JSON.stringify(allSkillNames),
     'skills/ does not match the skills listed in catalog.json',
   );
 
   const dsh = targets.find((target) => target.id === 'dsh');
   check(Boolean(dsh), 'Missing DSH target descriptor');
   check(
-    JSON.stringify(dsh?.bundleOrder) === JSON.stringify(plugins.map((plugin) => plugin.name)),
-    'DSH bundleOrder does not match catalog.json plugin order',
+    JSON.stringify(dsh?.bundleOrder) === JSON.stringify(dshPlugins.map((plugin) => plugin.name)),
+    'DSH bundleOrder does not match catalog.json bundle order',
   );
-  check(plugins.at(-1)?.name === 'dsh-vn-master', 'dsh-vn-master must be the final DSH bundle');
+  check(dshPlugins.at(-1)?.name === 'dsh-vn-master', 'dsh-vn-master must be the final DSH bundle');
 
   const embeddedSkills = [];
-  for (const plugin of plugins) {
+  for (const plugin of dshPlugins) {
     check(plugin.path === `plugins/dsh/${plugin.name}`, `${plugin.name}: unexpected snapshot path`);
     check(plugin.upstream === `packages/${plugin.name}`, `${plugin.name}: unexpected upstream path`);
     check(JSON.stringify(plugin.targets) === JSON.stringify(['dsh']), `${plugin.name}: targets must be [dsh]`);
@@ -130,11 +191,96 @@ function main() {
   embeddedSkills.sort((a, b) => compareText(a.name, b.name) || compareText(a.package, b.package));
   check(
     JSON.stringify(embeddedSkills) ===
-      JSON.stringify(skills.map((skill) => ({ package: skill.package, name: skill.name })).sort(
-        (a, b) => compareText(a.name, b.name) || compareText(a.package, b.package),
-      )),
+      JSON.stringify(
+        skills
+          .map((skill) => ({ package: skill.package, name: skill.name }))
+          .sort((a, b) => compareText(a.name, b.name) || compareText(a.package, b.package)),
+      ),
     'The skills under plugins/dsh do not match the catalogued skills',
   );
+
+  for (const target of targets.filter((item) => item.skillDelivery === 'plugin')) {
+    const layout = nativeLayouts[target.id];
+    check(Boolean(layout), `${target.id}: no native plugin layout is defined`);
+    if (!layout) continue;
+
+    const spec = target.plugin;
+    const version = snapshotVersion(spec, upstream.commit);
+    const targetPlugins = plugins.filter((plugin) => plugin.targets?.includes(target.id));
+    check(targetPlugins.length === 1, `${target.id}: expected one catalogued plugin`);
+    check(target.marketplace?.path === layout.marketplacePath, `${target.id}: unexpected marketplace path`);
+
+    const plugin = targetPlugins[0];
+    if (plugin) {
+      check(plugin.kind === layout.kind, `${target.id}: wrong plugin kind`);
+      check(plugin.name === spec.name, `${target.id}: wrong plugin name`);
+      check(plugin.path === spec.path, `${target.id}: wrong plugin path`);
+      check(plugin.version === version, `${target.id}: plugin version is stale`);
+      check(JSON.stringify(plugin.targets) === JSON.stringify([target.id]), `${target.id}: wrong plugin targets`);
+      check(
+        JSON.stringify(plugin.skills) === JSON.stringify(allSkillNames),
+        `${target.id}: native plugin does not list every skill`,
+      );
+    }
+
+    const directory = resolve(repoRoot, spec.path);
+    const layoutRoot = join(repoRoot, layout.pluginRoot);
+    check(existsSync(directory), `${target.id}: plugin directory missing`);
+    check(
+      JSON.stringify(listDirs(layoutRoot)) === JSON.stringify([spec.name]),
+      `${layout.pluginRoot}: unexpected generated plugin folders`,
+    );
+    if (existsSync(directory)) {
+      const embedded = join(directory, 'skills');
+      check(existsSync(embedded), `${target.id}: plugin skills/ missing`);
+      if (existsSync(embedded)) {
+        check(sameTree(skillRoot, embedded), `${target.id}: plugin skills differ from skills/`);
+      }
+    }
+
+    const marketplaceFile = resolve(repoRoot, target.marketplace.path);
+    check(existsSync(marketplaceFile), `${target.id}: marketplace file missing`);
+
+    if (target.id === 'codex') {
+      const manifestFile = join(directory, 'plugin.json');
+      check(existsSync(manifestFile), 'codex: plugin.json missing');
+      if (existsSync(manifestFile)) {
+        const manifest = readJson(manifestFile);
+        check(manifest.$schema === CODEX_PLUGIN_SCHEMA, 'codex: unexpected plugin schema URL');
+        check(
+          Object.keys(manifest).every((key) => codexFields.has(key)),
+          'codex: plugin.json has fields outside the portable Agent Plugins schema',
+        );
+        check(sameJson(manifest, codexManifest(target, version)), 'codex: plugin.json is out of date');
+      }
+      if (existsSync(marketplaceFile)) {
+        check(
+          sameJson(readJson(marketplaceFile), codexMarketplace(target)),
+          'codex: marketplace entry is out of date',
+        );
+      }
+    } else {
+      const manifestFile = join(directory, '.claude-plugin', 'plugin.json');
+      check(existsSync(manifestFile), 'claude-code: .claude-plugin/plugin.json missing');
+      if (existsSync(manifestFile)) {
+        const manifest = readJson(manifestFile);
+        check(
+          Object.keys(manifest).every((key) => claudeFields.has(key)),
+          'claude-code: plugin.json has unknown fields',
+        );
+        check(sameJson(manifest, claudeManifest(target, version)), 'claude-code: plugin.json is out of date');
+      }
+      if (existsSync(marketplaceFile)) {
+        check(
+          sameJson(readJson(marketplaceFile), claudeMarketplace(target)),
+          'claude-code: marketplace entry is out of date',
+        );
+      }
+    }
+  }
+
+  const expectedNativeCount = Object.keys(nativeLayouts).length;
+  check(nativePlugins.length === expectedNativeCount, 'catalog.json: native plugin count mismatch');
 
   for (const skill of skills) {
     check(skill.path === `skills/${skill.name}`, `${skill.name}: unexpected skill path`);
@@ -162,10 +308,11 @@ function main() {
     }
 
     const expectedTargets = targets
-      .filter((target) =>
-        target.skillDelivery === 'bundles'
-          ? target.id === 'dsh'
-          : Array.isArray(target.enabledSkills) && target.enabledSkills.includes(skill.name),
+      .filter(
+        (target) =>
+          target.skillDelivery === 'bundles' ||
+          target.skillDelivery === 'plugin' ||
+          (Array.isArray(target.enabledSkills) && target.enabledSkills.includes(skill.name)),
       )
       .map((target) => target.id)
       .sort(compareText);
@@ -185,6 +332,7 @@ function main() {
   const expectedTargetCounts = targets.map((target) => ({
     id: target.id,
     status: target.status,
+    pluginCount: plugins.filter((plugin) => plugin.targets.includes(target.id)).length,
     skillCount: skills.filter((skill) => skill.targets.includes(target.id)).length,
   }));
   check(
@@ -224,6 +372,7 @@ function main() {
 
   const staleLicenseFiles = [];
   function scanLicenseText(directory) {
+    if (!existsSync(directory)) return;
     for (const entry of readdirSync(directory, { withFileTypes: true })) {
       const full = join(directory, entry.name);
       if (entry.isDirectory()) scanLicenseText(full);
@@ -234,7 +383,7 @@ function main() {
       }
     }
   }
-  scanLicenseText(pluginRoot);
+  scanLicenseText(allPluginsRoot);
   check(staleLicenseFiles.length === 0, `Snapshot still mentions AGPL-3.0-only: ${staleLicenseFiles.join(', ')}`);
 
   if (failures.length > 0) {
@@ -243,8 +392,10 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`Verified ${plugins.length} DSH plugins, ${skills.length} skills, ${targets.length} targets.`);
-  console.log('License, metadata, skill integrity, target lists and README badges are consistent.');
+  console.log(
+    `Verified ${plugins.length} plugins (${dshPlugins.length} DSH bundles + ${nativePlugins.length} native), ${skills.length} skills, ${targets.length} targets.`,
+  );
+  console.log('License, metadata, skill integrity, plugin manifests, marketplaces and README badges are consistent.');
 }
 
 try {
