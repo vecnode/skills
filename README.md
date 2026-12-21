@@ -8,20 +8,6 @@ A distribution of agent plugins and skills for professional work.
 
 [vn-code](https://github.com/vecnode/vn-code) is the authoring source for the DeepSeek Harness pack. The same skills are packaged here as standard Codex and Claude Code plugins.
 
-## Layout
-
-| Path | Purpose |
-|---|---|
-| [`plugins/dsh/`](plugins/dsh/) | All 41 DeepSeek Harness bundles, copied from vn-code. |
-| [`plugins/codex/vecnode-skills/`](plugins/codex/vecnode-skills/) | Codex plugin: portable `plugin.json` and the shared skills. |
-| [`plugins/claude-code/vecnode-skills/`](plugins/claude-code/vecnode-skills/) | Claude Code plugin: `.claude-plugin/plugin.json` and the shared skills. |
-| [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) | Repository marketplace for Codex. |
-| [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Marketplace for Claude Code. |
-| [`skills/`](skills/) | Flat, generated copy of every skill. |
-| [`targets/`](targets/) | Per-assistant descriptions and delivery notes. |
-| [`catalog.json`](catalog.json) | Generated index of plugins, skills, versions and target support. |
-| [`scripts/`](scripts/) | Sync and verification only. Installer scripts are not included yet. |
-
 ## Use
 
 The DSH bundles are installed through DeepSeek Harness's native bundle mechanism. The Codex and Claude Code plugins use each assistant's marketplace format:
