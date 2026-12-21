@@ -17,15 +17,12 @@ jobs:
     name: verify
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - name: Check out pull request
+        run: |
+          git init --quiet .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --quiet --depth=1 origin "refs/pull/${{ github.event.pull_request.number }}/head"
+          git checkout --quiet --detach FETCH_HEAD
 
       - name: Verify generated repository
         run: node scripts/verify.mjs
