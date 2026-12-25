@@ -110,8 +110,11 @@ const LIST_PAGE_COUNT_FILES = 12
 /** Directory names the workspace index never descends into. */
 const LIST_SKIP_DIRECTORIES = new Set(['node_modules', '.git', '.svn', '.hg', '__pycache__', '.venv', 'venv', '.next', '.cache'])
 
-/** The bundled skill, as a file beside this module. */
-const SKILL_FILES = [{ name: 'pdf-analysis', file: '../skills/pdf-analysis/SKILL.md' }]
+/** The bundled skills, as files beside this module. */
+const SKILL_FILES = [
+  { name: 'pdf-analysis', file: '../skills/pdf-analysis/SKILL.md' },
+  { name: 'pdf-table-extraction', file: '../skills/pdf-table-extraction/SKILL.md' },
+]
 
 /** The vendored engine's own record (also what the state route reports). */
 function vendoredVersion() {
@@ -411,7 +414,7 @@ export function parseSkillFile(text) {
 export function registerSkills(ctx, log) {
   const skills = typeof ctx.get === 'function' ? ctx.get('skills') : undefined
   if (!skills || typeof skills.register !== 'function') {
-    log.warn('skill registry unavailable - the bundled PDF skill was not registered')
+    log.warn('skill registry unavailable - the bundled PDF skills were not registered')
     return 0
   }
   let count = 0

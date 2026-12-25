@@ -2,8 +2,8 @@
 
 **The Hub as a surface the agent can interrogate before it downloads.** Five
 `hf_*` tools over the machine's own `hf` CLI and the cache on this disk:
-`hf_status`, `hf_search`, `hf_repo`, `hf_cache`, `hf_download`. Plus the two
-skills that teach the CLI and the cache layout.
+`hf_status`, `hf_search`, `hf_repo`, `hf_cache`, `hf_download`. Plus the three
+skills that teach the CLI, the cache layout and model selection.
 
 Why it earns a row: a Hub repo is a directory like any other, so a listing says
 `models--lukey03--Qwen3.5-9B-abliterated` and stops. It does not say that the
@@ -84,7 +84,7 @@ fixed both, and the answer names where the dtype came from.
 | engine | the user's own `hf` (huggingface_hub); `DSH_HF_CLI` pins a binary PATH does not carry |
 | transport | argv-only child processes, a deadline per call, a byte cap per stream; **no socket in this package** |
 | state | none on disk; only the resolved CLI is cached per boot |
-| skills | `huggingface-hub`, `huggingface-cache` - registered at boot, copied into `$DSH_HOME/skills` by both installers |
+| skills | `huggingface-hub`, `huggingface-cache`, `huggingface-model-selection` - registered at boot, copied into `$DSH_HOME/skills` by both installers |
 | credentials | none read: `HF_TOKEN` / the stored token file are reported as *present*, never read back |
 
 ## Limits

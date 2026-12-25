@@ -3,7 +3,7 @@
 //
 //  What this proves:
 //
-//   1. THE SURFACE. Six tools, four skills, one row, and the version in
+//   1. THE SURFACE. Six tools, five skills, one row, and the version in
 //      `lib/index.js` still matches `package.json` (the manifest check reads both).
 //   2. THE PARSERS, against output CAPTURED from a real cargo on this machine:
 //      `cargo check --message-format=json` from a crate that does not compile,
@@ -63,7 +63,7 @@ const pkgJson = JSON.parse(fs.readFileSync(path.join(pkg, 'package.json'), 'utf8
 check('the version in lib/index.js matches package.json', lib.PLUGIN_VERSION, pkgJson.version)
 check('the row is named for the package', lib.name, pkgJson.name)
 check('six tools are declared', lib.CAPABILITIES.tools.length, 6)
-check('four skills are declared', lib.CAPABILITIES.skills.length, 4)
+  check('five skills are declared', lib.CAPABILITIES.skills.length, 5)
 for (const file of lib.SKILL_FILES) {
   const full = path.join(pkg, 'skills', path.basename(path.dirname(file.file)), 'SKILL.md')
   ok('skill file exists: ' + file.name, fs.existsSync(full))

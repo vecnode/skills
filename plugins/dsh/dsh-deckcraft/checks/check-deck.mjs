@@ -108,8 +108,8 @@ check('the settings folder is DeckCraft\'s documented one', settings, path.join(
 
 // --------------------------------------------------------------- the skills
 const skillsRoot = path.join(here, '..', 'skills')
-const skills = ['deckcraft-deck', 'deckcraft-commands', 'deckcraft-export']
-check('three skills ship', skills.every((name) => existsSync(path.join(skillsRoot, name, 'SKILL.md'))), true)
+const skills = ['deckcraft-deck', 'deckcraft-commands', 'deckcraft-export', 'deckcraft-accessibility']
+check('four skills ship', skills.every((name) => existsSync(path.join(skillsRoot, name, 'SKILL.md'))), true)
 for (const name of skills) {
   const text = readFileSync(path.join(skillsRoot, name, 'SKILL.md'), 'utf8')
   const front = /^---\nname: ([\w-]+)\ndescription: (.+)\nwhenToUse: (.+)\n---/m.exec(text)

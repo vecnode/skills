@@ -245,7 +245,7 @@ process.env.DSH_HOME = home
 index.apply(ctx)
 check('seven tools registered', tools.length, 7)
 check('tool names', tools.map((tool) => tool.name).sort().join(','), index.CAPABILITIES.tools.slice().sort().join(','))
-check('five skills registered', skills.length, 5)
+check('six skills registered', skills.length, 6)
 check('six routes registered', routes.size, 6)
 check('route paths match the capability list', [...routes.keys()].sort().join(','), index.CAPABILITIES.routes.slice().sort().join(','))
 check('routes only use GET/HEAD/POST', [...routes.values()].every((route) => route.methods.every((method) => ['GET', 'HEAD', 'POST'].includes(method))), true)

@@ -2,7 +2,7 @@
 //  packages/dsh-rust-dev/checks/check-rust-examples.mjs - every fenced example
 //  in the shipped skills, compiled.
 //
-//  The rule the four skills are written to: a ```rust fence is the ENTIRE
+//  The rule the five skills are written to: a ```rust fence is the ENTIRE
 //  contents of a `src/lib.rs` in a crate with NO dependencies, compiled offline
 //  with `cargo check`. So an example cannot drift into something that used to
 //  compile - if it is tagged ```rust, it compiles here or this check fails.
@@ -34,7 +34,7 @@ const failures = []
 const notes = []
 const fail = (message) => failures.push(message)
 
-const SKILLS = ['rust-workspaces', 'rust-diagnostics', 'rust-debugging', 'rust-ui-apps']
+const SKILLS = ['rust-workspaces', 'rust-diagnostics', 'rust-debugging', 'rust-ui-apps', 'rust-async']
 const IGNORE_BUDGET = 6
 const IGNORE_ALLOWED_IN = new Set(['rust-ui-apps'])
 
@@ -183,7 +183,7 @@ if (!hasCargo) {
 }
 
 // ---------------------------------------------------------------------------
-console.log('check-rust-examples: the four skills, their fences and their examples')
+  console.log('check-rust-examples: the five skills, their fences and their examples')
 console.log(
   '  fences: ' + all.length + ' total - ' + rust.length + ' rust, ' + ignored.length + ' rust,ignore, ' + toml.length + ' toml, ' + shell.length + ' shell',
 )

@@ -1,6 +1,6 @@
 # dsh-docker (alpha.1)
 
-**Docker — or Podman, which speaks the same dialect — as a surface for the agent.** Nine `docker_*` tools over the machine's own CLI plus the `docker-cli` and `docker-compose` skills. **Host-only:** the Docker tab was removed on request, so there is no browser half. A **Docker Desktop that is closed** — the normal state on Windows 11 after a reboot — is an answer, not an error: `docker_start` launches the app and waits for its daemon.
+**Docker — or Podman, which speaks the same dialect — as a surface for the agent.** Nine `docker_*` tools over the machine's own CLI plus the `docker-cli`, `docker-compose` and `docker-image-hardening` skills. **Host-only:** the Docker tab was removed on request, so there is no browser half. A **Docker Desktop that is closed** — the normal state on Windows 11 after a reboot — is an answer, not an error: `docker_start` launches the app and waits for its daemon.
 
 The CLI is the API: no socket to `dockerd`, no HTTP client, no re-implementation of contexts. `DOCKER_HOST`, `docker context use` and a rootless socket therefore keep working the way the person configured them, and Podman is a dialect rather than a port.
 
@@ -10,7 +10,7 @@ The CLI is the API: no socket to `dockerd`, no HTTP client, no re-implementation
 - **`docker_start`.** On Windows it launches `Docker Desktop.exe` (found under `%ProgramFiles%`, `%ProgramFiles(x86)%` or `%LOCALAPPDATA%`), on macOS `open -a Docker`, on Linux the installed Docker Desktop; for Podman it runs `podman machine start`. It then polls the **daemon**, not the app, for up to 90 s. Where it cannot start the engine (a Linux engine that needs sudo, no Desktop installed, no podman machine) the answer is the command a person runs — this plugin never asks for sudo.
 - **The lists and one thing's facts.** `docker_ps`, `docker_images`, `docker_inspect` (bounded facts, not the 400 KB document) and `docker_logs` (`tail`, `since`, streams kept apart).
 - **The writes, with a confirm.** `docker_pull`, `docker_run` (validated schema), `docker_action` (`start`, `stop`, `restart`, `pause`, `unpause`, `remove`, `prune`). A removal needs `confirm` set to the same id or name; a prune needs the word `prune`.
-- **Two skills.** `docker-cli` teaches the call order, the removal protocol and what the tools deliberately cannot do. `docker-compose` joins that tool surface to Compose projects: read the compose model first, use the shell for Compose lifecycle under approval, then verify with `docker_*`. Both are registered from the package and copied into `$DSH_HOME/skills` by both installers.
+- **Three skills.** `docker-cli` teaches the call order, the removal protocol and what the tools deliberately cannot do. `docker-compose` joins that tool surface to Compose projects: read the compose model first, use the shell for Compose lifecycle under approval, then verify with `docker_*`. `docker-image-hardening` reviews Dockerfiles and images for reproducibility, secrets, least privilege and layer hygiene. All are registered from the package and copied into `$DSH_HOME/skills` by both installers.
 
 ## No tab
 

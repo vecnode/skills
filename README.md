@@ -1,7 +1,7 @@
 # Skills /~ 🔨
 
 <!-- badges:start -->
-![Platforms: Windows, macOS, Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2E7D32?style=flat-square) ![Skills: 77](https://img.shields.io/badge/skills-77-2F6FEB?style=flat-square) ![Plugins: 29](https://img.shields.io/badge/plugins-29-8250DF?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
+![Platforms: Windows, macOS, Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2E7D32?style=flat-square) ![Skills: 86](https://img.shields.io/badge/skills-86-2F6FEB?style=flat-square) ![Plugins: 29](https://img.shields.io/badge/plugins-29-8250DF?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
 <!-- badges:end -->
 
 A distribution of agent plugins and skills for professional work.
@@ -11,27 +11,27 @@ A distribution of agent plugins and skills for professional work.
 | Package | Skills |
 |---|---|
 | `comfyui` | `comfyui-api`, `comfyui-cli`, `comfyui-fundamentals`, `comfyui-node-class`, `comfyui-projects`, `comfyui-workflow-json` |
-| `deckcraft` | `deckcraft-commands`, `deckcraft-deck`, `deckcraft-export` |
+| `deckcraft` | `deckcraft-accessibility`, `deckcraft-commands`, `deckcraft-deck`, `deckcraft-export` |
 | `diagrams` | `diagram-design`, `mermaid-diagrams`, `paper-figures`, `tikz-diagrams` |
-| `docker` | `docker-cli`, `docker-compose` |
+| `docker` | `docker-cli`, `docker-compose`, `docker-image-hardening` |
 | `frontend-craft` | `frontend-craft` |
 | `gridcraft` | `gridcraft-commands`, `gridcraft-export`, `gridcraft-sheets` |
-| `huggingface` | `huggingface-cache`, `huggingface-hub` |
+| `huggingface` | `huggingface-cache`, `huggingface-hub`, `huggingface-model-selection` |
 | `hyperframes` | `html-ui-animation`, `hyperframes-composition`, `hyperframes-render` |
 | `image-upscale` | `image-upscale` |
-| `media` | `ffmpeg-cli`, `ffprobe-cli` |
-| `ocr` | `ocr-reading` |
+| `media` | `ffmpeg-cli`, `ffprobe-cli`, `subtitle-localization` |
+| `ocr` | `ocr-reading`, `ocr-structured-extraction` |
 | `ollama` | `ollama-api`, `ollama-inference-metrics`, `ollama-model-operations`, `ollama-python` |
 | `openframeworks` | `openframeworks-prototypes` |
 | `p5js` | `p5js-prototypes` |
-| `pdf` | `pdf-analysis` |
+| `pdf` | `pdf-analysis`, `pdf-table-extraction` |
 | `rea` | `rea-ethics`, `rea-investigate`, `rea-javascript`, `rea-native`, `rea-rebuild` |
 | `research` | `research-ethics`, `research-formats`, `research-methods`, `research-project`, `research-review`, `research-sources`, `research-verification`, `research-writing` |
-| `rust-dev` | `rust-debugging`, `rust-diagnostics`, `rust-ui-apps`, `rust-workspaces` |
+| `rust-dev` | `rust-async`, `rust-debugging`, `rust-diagnostics`, `rust-ui-apps`, `rust-workspaces` |
 | `screenshot` | `app-tour`, `readme-media`, `screenshot-surfaces` |
 | `sculta` | `sculta-delivery`, `sculta-engineering-checks`, `sculta-modeling`, `sculta-visual-refinement` |
-| `shaders` | `fragment-shaders`, `glsl-fundamentals`, `shader-debugging`, `shader-isf-ffgl`, `shader-web` |
-| `sql-server` | `sql-query-review`, `sql-script-ingest`, `sql-server-ops` |
+| `shaders` | `fragment-shaders`, `glsl-fundamentals`, `shader-debugging`, `shader-isf-ffgl`, `shader-performance`, `shader-web` |
+| `sql-server` | `sql-migration-review`, `sql-query-review`, `sql-script-ingest`, `sql-server-ops` |
 | `supercollider` | `supercollider-language`, `supercollider-live-coding`, `supercollider-projects`, `supercollider-scout-docs`, `supercollider-synthdefs` |
 | `tables` | `paper-tables`, `table-qa` |
 | `wordcraft` | `wordcraft-commands`, `wordcraft-documents`, `wordcraft-export` |

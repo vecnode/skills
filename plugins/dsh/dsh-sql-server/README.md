@@ -97,6 +97,9 @@ the answer to the question.
   confirm the database and schema first, handle the `sqlcmd` grid and row limits,
   verify results against the source tables, and use transaction boundaries for
   changes.
+- **`sql-migration-review`** — planning and reviewing schema or data migrations:
+  expand-contract rollout, idempotent guards, bounded backfills, locking, rollback
+  and verification against the running application.
 
 ## Checks
 

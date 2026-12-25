@@ -39,7 +39,7 @@ the engine it and the agent share.
   BEFORE anything is executed (a mismatch deletes it and installs nothing), unpacking through
   the host's own `tar`, each binary copied in under a `.partial` name and RENAMED, `chmod
   0o755` on POSIX, and an `install.json` stamp.
-- **Two skills** (`skills/ffmpeg-cli/SKILL.md`, `skills/ffprobe-cli/SKILL.md`) registered at
+- **Three skills** (`skills/ffmpeg-cli/SKILL.md`, `skills/ffprobe-cli/SKILL.md`, `skills/subtitle-localization/SKILL.md`) registered at
   runtime from the package folder **and** copied into `$DSH_HOME/skills` by both installers
   under a `.vncode-dsh-media` marker; every example in them is parsed and the runnable ones
   really run by `check-media-examples.mjs`.

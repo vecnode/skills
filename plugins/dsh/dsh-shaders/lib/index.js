@@ -1,7 +1,7 @@
 /**
  * dsh-shaders — Node half.
  *
- * One row owns everything: the seven `shader_*` tools, the five bundled skills,
+ * One row owns everything: the seven `shader_*` tools, the six bundled skills,
  * this conversation's shader store plus the shared library, a content-addressed
  * cache of rendered frames, and six authenticated routes - so it ships its
  * browser half with the Loader entry.
@@ -35,13 +35,14 @@ export const inject = ['tools']
 /** Kept in step with package.json by the tracked check. */
 export const PLUGIN_VERSION = '0.1.0-alpha.1'
 
-/** The five skills, as files beside this module. */
+/** The six skills, as files beside this module. */
 export const SKILL_FILES = [
   { name: 'glsl-fundamentals', file: '../skills/glsl-fundamentals/SKILL.md' },
   { name: 'fragment-shaders', file: '../skills/fragment-shaders/SKILL.md' },
   { name: 'shader-web', file: '../skills/shader-web/SKILL.md' },
   { name: 'shader-isf-ffgl', file: '../skills/shader-isf-ffgl/SKILL.md' },
   { name: 'shader-debugging', file: '../skills/shader-debugging/SKILL.md' },
+  { name: 'shader-performance', file: '../skills/shader-performance/SKILL.md' },
 ]
 
 /** What this row offers, for the README and the package check. */
@@ -130,7 +131,7 @@ export function parseSkillFile(text) {
 export function registerSkills(ctx, log) {
   const skills = typeof ctx.get === 'function' ? ctx.get('skills') : undefined
   if (skills === null || skills === undefined || typeof skills.register !== 'function') {
-    log.warn('skill registry unavailable - the five bundled shader skills were not registered')
+    log.warn('skill registry unavailable - the six bundled shader skills were not registered')
     return 0
   }
   let count = 0

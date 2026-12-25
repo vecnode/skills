@@ -2,7 +2,7 @@
 
 GLSL that **compiles for real**, on a machine with no GPU, and says how far it got.
 
-Seven `shader_*` tools, one small **support tab** with a live WebGL preview, five
+Seven `shader_*` tools, one small **support tab** with a live WebGL preview, six
 skills, and a vendored corpus of **106 Radiant pages (79 fragment sources)** plus
 **shader-skills' 20 GLSL modules, 11 templates, 11 finished pieces and 14 written
 references**, and a curated index of 48 links. Zero npm dependencies, no network at
@@ -83,8 +83,8 @@ is how a shader arrives that compiles and shows nothing:
 5. `shader_target target=web` and open it in the browser that will run it.
 
 The skills carry the same loop with the reasoning (`fragment-shaders`,
-`shader-debugging`), and every GLSL example in them is compiled by a check, so the
-path they teach is the path that passes.
+`shader-debugging`, `shader-performance`), and every GLSL example in them is
+compiled by a check, so the path they teach is the path that passes.
 
 ## What it will not do
 

@@ -614,7 +614,7 @@ for (const name of ['hf_status', 'hf_search', 'hf_repo', 'hf_cache', 'hf_downloa
   apply(ctx)
   check('activation registers five tools', registered.length, 5)
   check('...all of them hf_*', registered.every((name) => name.startsWith('hf_')), true)
-  check('...and two skills', skills.length, 2)
+  check('...and three skills', skills.length, 3)
   check('the activation line names the cache root', __internals.activationLine({ env: { HF_HUB_CACHE: '/x' } }).includes(resolveCacheRoot({ HF_HUB_CACHE: '/x' }).root), true)
 
   const bare = { logger: { info() {}, warn() {} }, tools: { register() {} }, get: () => undefined, effect: (fn) => fn() }

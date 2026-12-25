@@ -1,7 +1,7 @@
 {
   "name": "dsh-shaders",
   "version": "0.1.0-alpha.1",
-  "description": "Shaders: seven `shader_*` tools that compile GLSL for real in a disposable headless browser and name the rung they reached - fragment/vertex sources in ES 1.00, ES 3.00, Shadertoy and desktop dialects, a corpus of 106 Radiant shaders and 56 shader-skills GLSL files, emit for web/.frag/ISF/FFGL/Shadertoy, a Shaders tab with live WebGL preview, and five skills whose every example a check compiles.",
+  "description": "Shaders: seven `shader_*` tools that compile GLSL for real in a disposable headless browser and name the rung they reached - fragment/vertex sources in ES 1.00, ES 3.00, Shadertoy and desktop dialects, a corpus of 106 Radiant shaders and 56 shader-skills GLSL files, emit for web/.frag/ISF/FFGL/Shadertoy, a Shaders tab with live WebGL preview, and six skills whose every example a check compiles.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
