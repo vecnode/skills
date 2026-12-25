@@ -1,7 +1,7 @@
 # dsh-deckcraft
 
 Slides from the chat, over the user's own [DeckCraft](https://github.com/storytold/deckcraft)
-CLI (MIT OR Apache-2.0, alpha). Four tools, three skills, no engine bundled.
+CLI (MIT OR Apache-2.0, alpha). Four tools, four skills, no engine bundled.
 
 ## Why the CLI and not an MCP bridge
 
@@ -38,7 +38,9 @@ be re-verified at every release.
 `deckcraft-deck` (layouts, placeholders, themes — why content goes into a layout
 and not into a text box), `deckcraft-commands` (the command contract, batching,
 what to do when one entry fails), `deckcraft-export` (render/PDF/PPTX, and the
-checks that make a deck "done").
+checks that make a deck "done"), and `deckcraft-accessibility` (contrast, type
+size, reading order, alt text, chart descriptions and accessibility checks on
+the rendered/exported deck).
 
 ## Vendored reference
 

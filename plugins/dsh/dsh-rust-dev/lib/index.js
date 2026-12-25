@@ -35,12 +35,13 @@ export const inject = ['tools']
 /** Kept in step with package.json. */
 export const PLUGIN_VERSION = '0.1.0-alpha.1'
 
-/** The four skills, as files beside this module. */
+/** The five skills, as files beside this module. */
 export const SKILL_FILES = [
   { name: 'rust-workspaces', file: '../skills/rust-workspaces/SKILL.md' },
   { name: 'rust-diagnostics', file: '../skills/rust-diagnostics/SKILL.md' },
   { name: 'rust-debugging', file: '../skills/rust-debugging/SKILL.md' },
   { name: 'rust-ui-apps', file: '../skills/rust-ui-apps/SKILL.md' },
+  { name: 'rust-async', file: '../skills/rust-async/SKILL.md' },
 ]
 
 /** What this row offers, for the README and the package check. */
@@ -88,7 +89,7 @@ export function createDeps(ctx, options = {}) {
  */
 export function activationLine() {
   return (
-    'active: six rust_* / cargo_* tools over this machine\'s own cargo, rustc and rustup, plus four skills; ' +
+    'active: six rust_* / cargo_* tools over this machine\'s own cargo, rustc and rustup, plus five skills; ' +
     'nothing is built, fetched or installed until a tool is called - ask `rust_status` first'
   )
 }
@@ -116,7 +117,7 @@ export function parseSkillFile(text) {
 export function registerSkills(ctx, log) {
   const skills = typeof ctx.get === 'function' ? ctx.get('skills') : undefined
   if (skills === null || skills === undefined || typeof skills.register !== 'function') {
-    log.warn('skill registry unavailable - the four bundled rust skills were not registered')
+    log.warn('skill registry unavailable - the five bundled rust skills were not registered')
     return 0
   }
   let count = 0

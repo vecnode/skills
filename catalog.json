@@ -4,38 +4,38 @@
   "dshVersion": "0.3.0-rc.4",
   "counts": {
     "plugins": 29,
-    "skills": 77
+    "skills": 86
   },
   "targets": [
     {
       "id": "claude-code",
       "status": "ready",
       "pluginCount": 1,
-      "skillCount": 77
+      "skillCount": 86
     },
     {
       "id": "codex",
       "status": "ready",
       "pluginCount": 1,
-      "skillCount": 77
+      "skillCount": 86
     },
     {
       "id": "copilot",
       "status": "ready",
       "pluginCount": 1,
-      "skillCount": 77
+      "skillCount": 86
     },
     {
       "id": "cursor",
       "status": "ready",
       "pluginCount": 1,
-      "skillCount": 77
+      "skillCount": 86
     },
     {
       "id": "dsh",
       "status": "ready",
       "pluginCount": 25,
-      "skillCount": 77
+      "skillCount": 86
     }
   ],
   "plugins": [
@@ -67,6 +67,7 @@
         "dsh"
       ],
       "skills": [
+        "deckcraft-accessibility",
         "deckcraft-commands",
         "deckcraft-deck",
         "deckcraft-export"
@@ -99,7 +100,8 @@
       ],
       "skills": [
         "docker-cli",
-        "docker-compose"
+        "docker-compose",
+        "docker-image-hardening"
       ]
     },
     {
@@ -141,7 +143,8 @@
       ],
       "skills": [
         "huggingface-cache",
-        "huggingface-hub"
+        "huggingface-hub",
+        "huggingface-model-selection"
       ]
     },
     {
@@ -183,7 +186,8 @@
       ],
       "skills": [
         "ffmpeg-cli",
-        "ffprobe-cli"
+        "ffprobe-cli",
+        "subtitle-localization"
       ]
     },
     {
@@ -196,7 +200,8 @@
         "dsh"
       ],
       "skills": [
-        "ocr-reading"
+        "ocr-reading",
+        "ocr-structured-extraction"
       ]
     },
     {
@@ -251,7 +256,8 @@
         "dsh"
       ],
       "skills": [
-        "pdf-analysis"
+        "pdf-analysis",
+        "pdf-table-extraction"
       ]
     },
     {
@@ -301,6 +307,7 @@
         "dsh"
       ],
       "skills": [
+        "rust-async",
         "rust-debugging",
         "rust-diagnostics",
         "rust-ui-apps",
@@ -352,6 +359,7 @@
         "glsl-fundamentals",
         "shader-debugging",
         "shader-isf-ffgl",
+        "shader-performance",
         "shader-web"
       ]
     },
@@ -365,6 +373,7 @@
         "dsh"
       ],
       "skills": [
+        "sql-migration-review",
         "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops"
@@ -419,7 +428,7 @@
     {
       "name": "vecnode-skills",
       "kind": "claude-code-plugin",
-      "version": "0.1.0-3b7603434145",
+      "version": "0.2.0-3b7603434145",
       "path": "plugins/claude-code/vecnode-skills",
       "marketplace": ".claude-plugin/marketplace.json",
       "targets": [
@@ -433,12 +442,14 @@
         "comfyui-node-class",
         "comfyui-projects",
         "comfyui-workflow-json",
+        "deckcraft-accessibility",
         "deckcraft-commands",
         "deckcraft-deck",
         "deckcraft-export",
         "diagram-design",
         "docker-cli",
         "docker-compose",
+        "docker-image-hardening",
         "ffmpeg-cli",
         "ffprobe-cli",
         "fragment-shaders",
@@ -450,11 +461,13 @@
         "html-ui-animation",
         "huggingface-cache",
         "huggingface-hub",
+        "huggingface-model-selection",
         "hyperframes-composition",
         "hyperframes-render",
         "image-upscale",
         "mermaid-diagrams",
         "ocr-reading",
+        "ocr-structured-extraction",
         "ollama-api",
         "ollama-inference-metrics",
         "ollama-model-operations",
@@ -464,6 +477,7 @@
         "paper-figures",
         "paper-tables",
         "pdf-analysis",
+        "pdf-table-extraction",
         "rea-ethics",
         "rea-investigate",
         "rea-javascript",
@@ -478,6 +492,7 @@
         "research-sources",
         "research-verification",
         "research-writing",
+        "rust-async",
         "rust-debugging",
         "rust-diagnostics",
         "rust-ui-apps",
@@ -489,10 +504,13 @@
         "sculta-visual-refinement",
         "shader-debugging",
         "shader-isf-ffgl",
+        "shader-performance",
         "shader-web",
+        "sql-migration-review",
         "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops",
+        "subtitle-localization",
         "supercollider-language",
         "supercollider-live-coding",
         "supercollider-projects",
@@ -508,7 +526,7 @@
     {
       "name": "vecnode-skills",
       "kind": "codex-plugin",
-      "version": "0.1.0-3b7603434145",
+      "version": "0.2.0-3b7603434145",
       "path": "plugins/codex/vecnode-skills",
       "marketplace": ".agents/plugins/marketplace.json",
       "targets": [
@@ -522,12 +540,14 @@
         "comfyui-node-class",
         "comfyui-projects",
         "comfyui-workflow-json",
+        "deckcraft-accessibility",
         "deckcraft-commands",
         "deckcraft-deck",
         "deckcraft-export",
         "diagram-design",
         "docker-cli",
         "docker-compose",
+        "docker-image-hardening",
         "ffmpeg-cli",
         "ffprobe-cli",
         "fragment-shaders",
@@ -539,11 +559,13 @@
         "html-ui-animation",
         "huggingface-cache",
         "huggingface-hub",
+        "huggingface-model-selection",
         "hyperframes-composition",
         "hyperframes-render",
         "image-upscale",
         "mermaid-diagrams",
         "ocr-reading",
+        "ocr-structured-extraction",
         "ollama-api",
         "ollama-inference-metrics",
         "ollama-model-operations",
@@ -553,6 +575,7 @@
         "paper-figures",
         "paper-tables",
         "pdf-analysis",
+        "pdf-table-extraction",
         "rea-ethics",
         "rea-investigate",
         "rea-javascript",
@@ -567,6 +590,7 @@
         "research-sources",
         "research-verification",
         "research-writing",
+        "rust-async",
         "rust-debugging",
         "rust-diagnostics",
         "rust-ui-apps",
@@ -578,10 +602,13 @@
         "sculta-visual-refinement",
         "shader-debugging",
         "shader-isf-ffgl",
+        "shader-performance",
         "shader-web",
+        "sql-migration-review",
         "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops",
+        "subtitle-localization",
         "supercollider-language",
         "supercollider-live-coding",
         "supercollider-projects",
@@ -597,7 +624,7 @@
     {
       "name": "vecnode-skills",
       "kind": "copilot-plugin",
-      "version": "0.1.0-3b7603434145",
+      "version": "0.2.0-3b7603434145",
       "path": "plugins/copilot/vecnode-skills",
       "marketplace": ".github/plugin/marketplace.json",
       "targets": [
@@ -611,12 +638,14 @@
         "comfyui-node-class",
         "comfyui-projects",
         "comfyui-workflow-json",
+        "deckcraft-accessibility",
         "deckcraft-commands",
         "deckcraft-deck",
         "deckcraft-export",
         "diagram-design",
         "docker-cli",
         "docker-compose",
+        "docker-image-hardening",
         "ffmpeg-cli",
         "ffprobe-cli",
         "fragment-shaders",
@@ -628,11 +657,13 @@
         "html-ui-animation",
         "huggingface-cache",
         "huggingface-hub",
+        "huggingface-model-selection",
         "hyperframes-composition",
         "hyperframes-render",
         "image-upscale",
         "mermaid-diagrams",
         "ocr-reading",
+        "ocr-structured-extraction",
         "ollama-api",
         "ollama-inference-metrics",
         "ollama-model-operations",
@@ -642,6 +673,7 @@
         "paper-figures",
         "paper-tables",
         "pdf-analysis",
+        "pdf-table-extraction",
         "rea-ethics",
         "rea-investigate",
         "rea-javascript",
@@ -656,6 +688,7 @@
         "research-sources",
         "research-verification",
         "research-writing",
+        "rust-async",
         "rust-debugging",
         "rust-diagnostics",
         "rust-ui-apps",
@@ -667,10 +700,13 @@
         "sculta-visual-refinement",
         "shader-debugging",
         "shader-isf-ffgl",
+        "shader-performance",
         "shader-web",
+        "sql-migration-review",
         "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops",
+        "subtitle-localization",
         "supercollider-language",
         "supercollider-live-coding",
         "supercollider-projects",
@@ -686,7 +722,7 @@
     {
       "name": "vecnode-skills",
       "kind": "cursor-plugin",
-      "version": "0.1.0-3b7603434145",
+      "version": "0.2.0-3b7603434145",
       "path": "plugins/cursor/vecnode-skills",
       "marketplace": ".cursor-plugin/marketplace.json",
       "targets": [
@@ -700,12 +736,14 @@
         "comfyui-node-class",
         "comfyui-projects",
         "comfyui-workflow-json",
+        "deckcraft-accessibility",
         "deckcraft-commands",
         "deckcraft-deck",
         "deckcraft-export",
         "diagram-design",
         "docker-cli",
         "docker-compose",
+        "docker-image-hardening",
         "ffmpeg-cli",
         "ffprobe-cli",
         "fragment-shaders",
@@ -717,11 +755,13 @@
         "html-ui-animation",
         "huggingface-cache",
         "huggingface-hub",
+        "huggingface-model-selection",
         "hyperframes-composition",
         "hyperframes-render",
         "image-upscale",
         "mermaid-diagrams",
         "ocr-reading",
+        "ocr-structured-extraction",
         "ollama-api",
         "ollama-inference-metrics",
         "ollama-model-operations",
@@ -731,6 +771,7 @@
         "paper-figures",
         "paper-tables",
         "pdf-analysis",
+        "pdf-table-extraction",
         "rea-ethics",
         "rea-investigate",
         "rea-javascript",
@@ -745,6 +786,7 @@
         "research-sources",
         "research-verification",
         "research-writing",
+        "rust-async",
         "rust-debugging",
         "rust-diagnostics",
         "rust-ui-apps",
@@ -756,10 +798,13 @@
         "sculta-visual-refinement",
         "shader-debugging",
         "shader-isf-ffgl",
+        "shader-performance",
         "shader-web",
+        "sql-migration-review",
         "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops",
+        "subtitle-localization",
         "supercollider-language",
         "supercollider-live-coding",
         "supercollider-projects",
@@ -866,6 +911,19 @@
       ]
     },
     {
+      "name": "deckcraft-accessibility",
+      "package": "dsh-deckcraft",
+      "path": "skills/deckcraft-accessibility",
+      "upstream": "packages/dsh-deckcraft/skills/deckcraft-accessibility",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
       "name": "deckcraft-commands",
       "package": "dsh-deckcraft",
       "path": "skills/deckcraft-commands",
@@ -935,6 +993,19 @@
       "package": "dsh-docker",
       "path": "skills/docker-compose",
       "upstream": "packages/dsh-docker/skills/docker-compose",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "docker-image-hardening",
+      "package": "dsh-docker",
+      "path": "skills/docker-image-hardening",
+      "upstream": "packages/dsh-docker/skills/docker-image-hardening",
       "targets": [
         "claude-code",
         "codex",
@@ -1087,6 +1158,19 @@
       ]
     },
     {
+      "name": "huggingface-model-selection",
+      "package": "dsh-huggingface",
+      "path": "skills/huggingface-model-selection",
+      "upstream": "packages/dsh-huggingface/skills/huggingface-model-selection",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
       "name": "hyperframes-composition",
       "package": "dsh-hyperframes",
       "path": "skills/hyperframes-composition",
@@ -1143,6 +1227,19 @@
       "package": "dsh-ocr",
       "path": "skills/ocr-reading",
       "upstream": "packages/dsh-ocr/skills/ocr-reading",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "ocr-structured-extraction",
+      "package": "dsh-ocr",
+      "path": "skills/ocr-structured-extraction",
+      "upstream": "packages/dsh-ocr/skills/ocr-structured-extraction",
       "targets": [
         "claude-code",
         "codex",
@@ -1260,6 +1357,19 @@
       "package": "dsh-pdf",
       "path": "skills/pdf-analysis",
       "upstream": "packages/dsh-pdf/skills/pdf-analysis",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "pdf-table-extraction",
+      "package": "dsh-pdf",
+      "path": "skills/pdf-table-extraction",
+      "upstream": "packages/dsh-pdf/skills/pdf-table-extraction",
       "targets": [
         "claude-code",
         "codex",
@@ -1451,6 +1561,19 @@
       ]
     },
     {
+      "name": "rust-async",
+      "package": "dsh-rust-dev",
+      "path": "skills/rust-async",
+      "upstream": "packages/dsh-rust-dev/skills/rust-async",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
       "name": "rust-debugging",
       "package": "dsh-rust-dev",
       "path": "skills/rust-debugging",
@@ -1594,10 +1717,36 @@
       ]
     },
     {
+      "name": "shader-performance",
+      "package": "dsh-shaders",
+      "path": "skills/shader-performance",
+      "upstream": "packages/dsh-shaders/skills/shader-performance",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
       "name": "shader-web",
       "package": "dsh-shaders",
       "path": "skills/shader-web",
       "upstream": "packages/dsh-shaders/skills/shader-web",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "sql-migration-review",
+      "package": "dsh-sql-server",
+      "path": "skills/sql-migration-review",
+      "upstream": "packages/dsh-sql-server/skills/sql-migration-review",
       "targets": [
         "claude-code",
         "codex",
@@ -1637,6 +1786,19 @@
       "package": "dsh-sql-server",
       "path": "skills/sql-server-ops",
       "upstream": "packages/dsh-sql-server/skills/sql-server-ops",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "subtitle-localization",
+      "package": "dsh-media",
+      "path": "skills/subtitle-localization",
+      "upstream": "packages/dsh-media/skills/subtitle-localization",
       "targets": [
         "claude-code",
         "codex",

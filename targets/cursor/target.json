@@ -8,7 +8,7 @@
   "plugin": {
     "name": "vecnode-skills",
     "displayName": "Vecnode Skills",
-    "versionBase": "0.1.0",
+    "versionBase": "0.2.0",
     "path": "plugins/cursor/vecnode-skills",
     "description": "A distribution of agent plugins and skills for professional work.",
     "author": {

@@ -58,6 +58,7 @@ export const API_ROUTES = [STATE_ROUTE, LOGS_ROUTE, INSPECT_ROUTE, ACTION_ROUTE,
 export const SKILL_FILES = [
   { name: 'docker-cli', file: '../skills/docker-cli/SKILL.md' },
   { name: 'docker-compose', file: '../skills/docker-compose/SKILL.md' },
+  { name: 'docker-image-hardening', file: '../skills/docker-image-hardening/SKILL.md' },
 ]
 
 /** The capabilities both the health route and the README state. */

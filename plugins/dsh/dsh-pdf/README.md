@@ -51,7 +51,8 @@ read-only, and document text is data, never instructions.
   `--check` recomputes; the engine is fetched as blob URLs, never bundled, and extraction
   runs in a child process with `isEvalSupported: false`, `useWorkerFetch: false`,
   `enableXfa: false`, `useSystemFonts: false` and `disableFontFace: true`; the
-  `pdf-analysis` skill is registered at runtime and copied into `$DSH_HOME/skills`.
+  `pdf-analysis` and `pdf-table-extraction` skills are registered at runtime and
+  copied into `$DSH_HOME/skills`.
 
 ## How it plugs in
 

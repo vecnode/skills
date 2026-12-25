@@ -1,7 +1,7 @@
 # dsh-rust-dev
 
 Rust development as a surface: six tools over **the machine's own** `cargo`,
-`rustc` and `rustup`, and four skills that teach the triage order.
+`rustc` and `rustup`, and five skills that teach the triage order.
 
 Host-only — one row (`rust-dev`), no route, no browser half, **zero npm
 dependencies**, nothing bundled, nothing downloaded. `cargo`, `rustc` and `rustup`
@@ -64,6 +64,7 @@ could not see.
 | `rust-diagnostics` | how a diagnostic is structured, the codes you meet weekly (`E0308`, `E0499`, `E0502`, `E0382`, `E0597`, …), clippy's named lints, lint levels, MSRV |
 | `rust-debugging` | panic vs `Result`, reading a backtrace, caught panics, `dbg!`/`tracing`/`RUST_LOG`, isolating one test, release-only failures |
 | `rust-ui-apps` | egui/eframe/wgpu: `App::update`, immediate mode, `Renderer::Wgpu` vs Glow, the dev-profile slowness and its fix, where the binary lands, cross-compiling, per-OS runtime needs |
+| `rust-async` | futures and runtimes, `Send`/`'static` across await points, blocking work, spawning and cancellation, timeouts, bounded channels, graceful shutdown and evidence-based diagnosis |
 
 Every ```rust example in them compiles as a whole `src/lib.rs` in a crate with no
 dependencies — `checks/check-rust-examples.mjs` proves it on every run. Examples

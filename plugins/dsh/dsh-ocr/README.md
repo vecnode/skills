@@ -1,6 +1,6 @@
 # dsh-ocr (alpha.1)
 
-**The agent can finally read a picture.** Core DSH has no OCR: `read_image` returns the picture to a model that has eyes, and a text-only model gets nothing from it, while `read` refuses a binary file. The PDF row's OCR needs `tesseract` **and** a rasterizer installed. So a screenshot, a photo of a page, a scanned TIFF - or a scanned PDF on a machine with neither - was unreadable. This is one host row with one tool, `ocr`, and the `ocr-reading` skill; it works on a stock Windows machine with **nothing installed at all**, because Windows has shipped a real OCR engine since Windows 10.
+**The agent can finally read a picture.** Core DSH has no OCR: `read_image` returns the picture to a model that has eyes, and a text-only model gets nothing from it, while `read` refuses a binary file. The PDF row's OCR needs `tesseract` **and** a rasterizer installed. So a screenshot, a photo of a page, a scanned TIFF - or a scanned PDF on a machine with neither - was unreadable. This is one host row with one tool, `ocr`, and two skills (`ocr-reading` and `ocr-structured-extraction`); it works on a stock Windows machine with **nothing installed at all**, because Windows has shipped a real OCR engine since Windows 10.
 
 ## What it adds
 
@@ -9,7 +9,7 @@
 - **The answer says what actually read the file**: the engine, the language tag it used, the pixel size, how many pages, and how long it took. A language this machine has no data for is refused **with the list of what it can read**.
 - **It is honest about what OCR is.** Every answer that contains text carries the transcription caveat and points at the tool that *extracts* text instead (`pdf_read` for a PDF with a text layer, `read` for anything textual). An engine that found nothing says the page may be blank or the type too small, and offers `dpi`.
 - **A mistake is named as one.** A page number past the end is "does not exist in this 3-page document", not "no text found"; `pages` on an image is "that is a single image, drop `pages`"; a text file is refused by what it *is* - its own first bytes, not its extension.
-- **One skill, `ocr-reading`.** It teaches choosing extraction versus OCR, the `path`/`lang`/`pages`/`psm`/`dpi` settings, a useful second pass for faint or empty pages, and how to report a transcription without overstating certainty. It is registered at boot and copied into `$DSH_HOME/skills` by both installers.
+- **Two skills.** `ocr-reading` teaches choosing extraction versus OCR, the `path`/`lang`/`pages`/`psm`/`dpi` settings, a useful second pass for faint or empty pages, and how to report a transcription without overstating certainty. `ocr-structured-extraction` turns the transcript into schema-checked receipts, invoices, forms or tables, preserving raw values and flagging uncertain fields. Both are registered at boot and copied into `$DSH_HOME/skills` by both installers.
 
 ## How it plugs in
 

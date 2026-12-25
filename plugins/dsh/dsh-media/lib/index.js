@@ -6,7 +6,7 @@
  *
  *   - **three tools** (`media_probe`, `media_run`, `media_frames`) built in
  *     `lib/tools.js`, all of them resolving ffmpeg/ffprobe through `lib/ffmpeg.js`;
- *   - **two skills** (`ffmpeg-cli`, `ffprobe-cli`) registered from this package's
+ *   - **three skills** (`ffmpeg-cli`, `ffprobe-cli`, `subtitle-localization`) registered from this package's
  *     own `skills/` folder and copied into `$DSH_HOME/skills` by both installers;
  *   - **the pinned copy**: `lib/binaries.json` names the exact static build to
  *     fetch per platform with its SHA-256, and `POST /provision` (or a tool
@@ -93,10 +93,11 @@ const MAX_JOBS = 2
 /** The cache of browser-playable copies. */
 const CACHE_MAX_BYTES = 8 * 1024 * 1024 * 1024
 
-/** The two skills this package ships, as files beside this module. */
+/** The three skills this package ships, as files beside this module. */
 const SKILL_FILES = [
   { name: 'ffmpeg-cli', file: '../skills/ffmpeg-cli/SKILL.md' },
   { name: 'ffprobe-cli', file: '../skills/ffprobe-cli/SKILL.md' },
+  { name: 'subtitle-localization', file: '../skills/subtitle-localization/SKILL.md' },
 ]
 
 /** One error's message, whatever was thrown. */
@@ -149,7 +150,7 @@ export function readSkill(entry) {
 export function registerSkills(ctx, log) {
   const skills = typeof ctx.get === 'function' ? ctx.get('skills') : undefined
   if (!skills || typeof skills.register !== 'function') {
-    log.warn('skill registry unavailable - the bundled ffmpeg/ffprobe skills were not registered')
+    log.warn('skill registry unavailable - the bundled media skills were not registered')
     return 0
   }
   let count = 0

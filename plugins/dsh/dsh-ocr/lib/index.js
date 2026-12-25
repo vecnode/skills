@@ -1,7 +1,7 @@
 /**
  * dsh-ocr — Node half.
  *
- * One row, one tool, one bundled skill, no browser surface and no route: `ocr` is a host question
+ * One row, one tool, two bundled skills, no browser surface and no route: `ocr` is a host question
  * ("what does this picture say?") and the answer is text, so there is nothing
  * for the right bar to draw and nothing to serve. What this row owns is the
  * engine resolution (`engines.js`), the file policy (`paths.js`) and the
@@ -30,8 +30,11 @@ export const inject = ['tools']
 /** Kept in step with package.json by the tracked check. */
 export const PLUGIN_VERSION = '0.1.0-alpha.1'
 
-/** The skill this row ships, as a file beside this module. */
-export const SKILL_FILES = [{ name: 'ocr-reading', file: '../skills/ocr-reading/SKILL.md' }]
+/** The skills this row ships, as files beside this module. */
+export const SKILL_FILES = [
+  { name: 'ocr-reading', file: '../skills/ocr-reading/SKILL.md' },
+  { name: 'ocr-structured-extraction', file: '../skills/ocr-structured-extraction/SKILL.md' },
+]
 
 /**
  * The plugin's shared dependencies, one per boot.
@@ -125,7 +128,7 @@ export function parseSkillFile(text) {
 export function registerSkills(ctx, log) {
   const skills = typeof ctx.get === 'function' ? ctx.get('skills') : undefined
   if (skills === null || skills === undefined || typeof skills.register !== 'function') {
-    log.warn('skill registry unavailable - the bundled ocr-reading skill was not registered')
+    log.warn('skill registry unavailable - the bundled OCR skills were not registered')
     return 0
   }
   let count = 0
