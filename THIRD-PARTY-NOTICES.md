@@ -1,10 +1,10 @@
 # Third-party notices
 
-This distribution is released under the **MIT License** (see [LICENSE](LICENSE)). It also
+Vecnode-authored skills and code in this repository are released under the **MIT License** (see [LICENSE](LICENSE)). The repository also
 **vendors** other people's work, because a bundle is installed as a live link and
 an engine the plugin needs on both sides of the app has to be on disk. Those
-components are **not relicensed** by this distribution: each one keeps its own license, and
-that license's own file travels beside its bytes inside the package.
+third-party components keep their own licenses, and each license's own file
+travels beside its bytes inside the package.
 
 This file exists so a reader can see the whole picture in one place. It is a
 notice, not a replacement for the files it names.
@@ -49,8 +49,8 @@ them, and their licenses are their own.
 
 ## What a redistributor owes
 
-1. **The MIT terms** for vecnode-authored code: keep the [LICENSE](LICENSE) and
-   copyright notice with copies of this distribution.
+1. **The MIT terms** for vecnode-authored skills and code: keep the [LICENSE](LICENSE)
+   and copyright notice with copies of this repository.
 2. **The notices above** for third-party components: their license files stay
    beside their bytes, Apache NOTICE files stay with their tree, and the LGPL
    p5.js keeps its source pointer.

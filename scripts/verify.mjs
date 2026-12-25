@@ -421,14 +421,17 @@ function main() {
   check(Boolean(upstream.source), 'upstream.json: source missing');
   check(/^[0-9a-f]{40}$/.test(upstream.commit ?? ''), 'upstream.json: commit must be a 40-character SHA');
   check(typeof upstream.sourceDirty === 'boolean', 'upstream.json: sourceDirty must be boolean');
-  check(upstream.snapshotLicense === 'MIT', 'upstream.json: snapshotLicense must be MIT');
-  check(upstream.upstreamLicense === 'AGPL-3.0-only', 'upstream.json: upstreamLicense must record AGPL-3.0-only');
+  check(upstream.license === 'MIT', 'upstream.json: license must be MIT');
   check(catalog.dshVersion === upstream.dshVersion, 'catalog.json and upstream.json disagree on the DSH version');
 
   const readme = readFileSync(join(repoRoot, 'README.md'), 'utf8').replaceAll('\r\n', '\n');
   const badgePattern = /<!-- badges:start -->[\s\S]*?<!-- badges:end -->/;
   const badgeMatch = readme.match(badgePattern);
   check(Boolean(badgeMatch), 'README.md: badge block missing');
+  check(
+    !/AGPL|vn-code project/i.test(readme),
+    'README.md: license wording should describe this repository as MIT-licensed',
+  );
   check(/^## Plugins$/m.test(readme), 'README.md: plugin table heading must be Plugins');
   check(
     /^## Third-party content the pack vendors$/m.test(readme),

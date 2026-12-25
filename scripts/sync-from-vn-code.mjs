@@ -317,14 +317,13 @@ function main() {
     commit,
     dshVersion: pin.dsh,
     sourceDirty: dirty,
-    snapshotLicense: 'MIT',
-    upstreamLicense: UPSTREAM_LICENSE,
+    license: 'MIT',
     scope: ['packages/dsh-*', 'packages/dsh-*/skills'],
     modifications: [
       'Only DSH packages and their skill bundles are copied; the rest of vn-code is omitted.',
-      'License metadata for vecnode-authored material is changed from AGPL-3.0-only to MIT in this distribution.',
+      'Vecnode-authored skills and plugin material in this repository are released under the MIT License.',
       'Third-party components retain their original licenses and notices.',
-      'THIRD-PARTY-NOTICES.md is maintained for the curated bundles included in this distribution.',
+      'THIRD-PARTY-NOTICES.md is maintained for the curated bundles included in this repository.',
       'Codex, Claude Code, Cursor and GitHub Copilot plugins are generated from the copied skills using each host-specific standard plugin layout.',
     ],
   };
