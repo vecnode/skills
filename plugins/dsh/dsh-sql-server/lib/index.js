@@ -1,7 +1,7 @@
 /**
  * dsh-sql-server — Node half.
  *
- * One row, seven tools, two bundled skills, no route and no browser tab. "Is there
+ * One row, seven tools, three bundled skills, no route and no browser tab. "Is there
  * a SQL Server on this machine, and which driver does the application connect
  * with" is a host question whose answer is prose and numbers, so there is nothing
  * for the right bar to draw: the same shape as `dsh-ollama` and `dsh-wsl`.
@@ -38,10 +38,11 @@ export const inject = ['tools']
 /** Kept in step with package.json by the tracked check. */
 export const PLUGIN_VERSION = '0.1.0-alpha.1'
 
-/** The two skills this row ships, as files beside this module. */
+/** The three skills this row ships, as files beside this module. */
 export const SKILL_FILES = [
   { name: 'sql-server-ops', file: '../skills/sql-server-ops/SKILL.md' },
   { name: 'sql-script-ingest', file: '../skills/sql-script-ingest/SKILL.md' },
+  { name: 'sql-query-review', file: '../skills/sql-query-review/SKILL.md' },
 ]
 
 /** What this row offers, for the README and the package check. */
@@ -128,7 +129,7 @@ export function parseSkillFile(text) {
 export function registerSkills(ctx, log) {
   const skills = typeof ctx.get === 'function' ? ctx.get('skills') : undefined
   if (skills === null || skills === undefined || typeof skills.register !== 'function') {
-    log.warn('skill registry unavailable - the two bundled sql skills were not registered')
+    log.warn('skill registry unavailable - the three bundled sql skills were not registered')
     return 0
   }
   let count = 0

@@ -3,8 +3,8 @@
 **Ollama as a measured surface.** Five tools over the machine's own daemon -
 `ollama_status`, `ollama_run`, `ollama_bench`, `ollama_models`, `ollama_embed` -
 that report what a model actually did here: how many tokens, how fast, after how
-long a load, with which digest and at which context. Plus the three skills that
-teach the REST API, the metric arithmetic and the Python client.
+long a load, with which digest and at which context. Plus four skills that
+teach the REST API, the metric arithmetic, the Python client and model operations.
 
 Why it earns a row: every other surface in this pack can **call** a model. None
 can tell a reader that `qwen2.5:7b` did 41.2 tok/s on this machine at 8k
@@ -68,7 +68,7 @@ another box is a real setup, but it is a decision a person makes once, not a
 default an agent inherits. (`OLLAMA_HOST=0.0.0.0:11434` is accepted - it is a
 local bind address, and it cannot reach another machine.)
 
-## The three skills
+## The four skills
 
 Each ships as `skills/<name>/SKILL.md` and is registered at boot, with its
 examples checked:
@@ -92,6 +92,10 @@ examples checked:
   timeouts and cancellation - and a project shape whose benchmark arithmetic is
   unit-tested against a **fake transport** while the live half skips loudly
   when no daemon answers.
+- **`ollama-model-operations`** - the model lifecycle on this machine: inventory
+  with `ollama_status`, inspect capabilities and architecture with
+  `ollama_models show`, preview and confirm a pull, unload with `keep_alive`,
+  benchmark a changed model, and delete only after an explicit confirmation.
 
 ## How it plugs in
 
@@ -102,7 +106,7 @@ examples checked:
 | transport | `globalThis.fetch` to `http://127.0.0.1:11434`, per-request `AbortSignal` deadline, response bodies capped (2 MiB JSON, 16 MiB stream, 500k stream items) |
 | process | exactly one: `ollama --version` for the CLI line, argv-only, 4 s, no shell |
 | state | none on disk; a 2-second in-memory model-list cache so one answer is one request |
-| skills | three, registered at boot and copied into `$DSH_HOME/skills` by both installers |
+| skills | four, registered at boot and copied into `$DSH_HOME/skills` by both installers |
 | credentials | none: no key, no token, no URL with a password (a credentialed `OLLAMA_HOST` is refused) |
 
 ## Limits

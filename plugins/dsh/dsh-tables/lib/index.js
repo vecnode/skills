@@ -36,8 +36,11 @@ export const CAPABILITIES = {
   notBuilt: ['a table editor', 'a spreadsheet import', 'a PDF of the whole paper', 'anything that reaches the network'],
 }
 
-/** The one skill, as a file beside this module. */
-export const SKILL_FILES = [{ name: 'paper-tables', file: '../skills/paper-tables/SKILL.md' }]
+/** The two skills, as files beside this module. */
+export const SKILL_FILES = [
+  { name: 'paper-tables', file: '../skills/paper-tables/SKILL.md' },
+  { name: 'table-qa', file: '../skills/table-qa/SKILL.md' },
+]
 
 /** One source's ceiling. A table is a document, not a dataset dump. */
 export const MAX_SOURCE_BYTES = 256 * 1024
@@ -289,11 +292,11 @@ export function buildTools(deps) {
   return [write, read]
 }
 
-/** Register the bundled skill on the skill registry, if there is one. */
+/** Register the bundled skills on the skill registry, if there is one. */
 export function registerSkills(ctx, log) {
   const skills = typeof ctx.get === 'function' ? ctx.get('skills') : undefined
   if (skills === null || skills === undefined || typeof skills.register !== 'function') {
-    log.warn('skill registry unavailable - the bundled table skill was not registered')
+    log.warn('skill registry unavailable - the bundled table skills were not registered')
     return 0
   }
   let count = 0
@@ -349,4 +352,3 @@ export const __internals = {
   slugify,
   CAPABILITIES,
 }
-

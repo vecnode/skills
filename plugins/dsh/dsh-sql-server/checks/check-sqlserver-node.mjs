@@ -131,7 +131,7 @@ const ctx = { logger: { info() {}, warn() {} }, get: () => undefined, effect: (f
   check('version matches package.json', PLUGIN_VERSION, pkg.version)
   ok('package.json declares the bundle patch', pkg.dsh !== undefined && pkg.dsh.bundle !== undefined && pkg.dsh.bundle.patch === './cordis.patch.yml')
   ok('zero runtime dependencies', pkg.dependencies === undefined)
-  check('two skills are declared', SKILL_FILES.length, 2)
+  check('three skills are declared', SKILL_FILES.length, 3)
   for (const entry of SKILL_FILES) {
     const text = readFileSync(path.resolve(packageDir, 'lib', entry.file), 'utf8')
     const parsed = parseSkillFile(text)

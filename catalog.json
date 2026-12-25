@@ -3,39 +3,39 @@
   "license": "MIT",
   "dshVersion": "0.3.0-rc.4",
   "counts": {
-    "plugins": 30,
-    "skills": 72
+    "plugins": 29,
+    "skills": 77
   },
   "targets": [
     {
       "id": "claude-code",
       "status": "ready",
       "pluginCount": 1,
-      "skillCount": 72
+      "skillCount": 77
     },
     {
       "id": "codex",
       "status": "ready",
       "pluginCount": 1,
-      "skillCount": 72
+      "skillCount": 77
     },
     {
       "id": "copilot",
       "status": "ready",
       "pluginCount": 1,
-      "skillCount": 72
+      "skillCount": 77
     },
     {
       "id": "cursor",
       "status": "ready",
       "pluginCount": 1,
-      "skillCount": 72
+      "skillCount": 77
     },
     {
       "id": "dsh",
       "status": "ready",
-      "pluginCount": 26,
-      "skillCount": 72
+      "pluginCount": 25,
+      "skillCount": 77
     }
   ],
   "plugins": [
@@ -73,17 +73,6 @@
       ]
     },
     {
-      "name": "dsh-deliverables",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.1",
-      "path": "plugins/dsh/dsh-deliverables",
-      "upstream": "packages/dsh-deliverables",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
-    },
-    {
       "name": "dsh-diagrams",
       "kind": "dsh-bundle",
       "version": "0.1.0-alpha.9",
@@ -109,7 +98,8 @@
         "dsh"
       ],
       "skills": [
-        "docker-cli"
+        "docker-cli",
+        "docker-compose"
       ]
     },
     {
@@ -205,7 +195,9 @@
       "targets": [
         "dsh"
       ],
-      "skills": []
+      "skills": [
+        "ocr-reading"
+      ]
     },
     {
       "name": "dsh-ollama",
@@ -219,6 +211,7 @@
       "skills": [
         "ollama-api",
         "ollama-inference-metrics",
+        "ollama-model-operations",
         "ollama-python"
       ]
     },
@@ -372,6 +365,7 @@
         "dsh"
       ],
       "skills": [
+        "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops"
       ]
@@ -403,7 +397,8 @@
         "dsh"
       ],
       "skills": [
-        "paper-tables"
+        "paper-tables",
+        "table-qa"
       ]
     },
     {
@@ -443,6 +438,7 @@
         "deckcraft-export",
         "diagram-design",
         "docker-cli",
+        "docker-compose",
         "ffmpeg-cli",
         "ffprobe-cli",
         "fragment-shaders",
@@ -458,8 +454,10 @@
         "hyperframes-render",
         "image-upscale",
         "mermaid-diagrams",
+        "ocr-reading",
         "ollama-api",
         "ollama-inference-metrics",
+        "ollama-model-operations",
         "ollama-python",
         "openframeworks-prototypes",
         "p5js-prototypes",
@@ -492,6 +490,7 @@
         "shader-debugging",
         "shader-isf-ffgl",
         "shader-web",
+        "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops",
         "supercollider-language",
@@ -499,6 +498,7 @@
         "supercollider-projects",
         "supercollider-scout-docs",
         "supercollider-synthdefs",
+        "table-qa",
         "tikz-diagrams",
         "wordcraft-commands",
         "wordcraft-documents",
@@ -527,6 +527,7 @@
         "deckcraft-export",
         "diagram-design",
         "docker-cli",
+        "docker-compose",
         "ffmpeg-cli",
         "ffprobe-cli",
         "fragment-shaders",
@@ -542,8 +543,10 @@
         "hyperframes-render",
         "image-upscale",
         "mermaid-diagrams",
+        "ocr-reading",
         "ollama-api",
         "ollama-inference-metrics",
+        "ollama-model-operations",
         "ollama-python",
         "openframeworks-prototypes",
         "p5js-prototypes",
@@ -576,6 +579,7 @@
         "shader-debugging",
         "shader-isf-ffgl",
         "shader-web",
+        "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops",
         "supercollider-language",
@@ -583,6 +587,7 @@
         "supercollider-projects",
         "supercollider-scout-docs",
         "supercollider-synthdefs",
+        "table-qa",
         "tikz-diagrams",
         "wordcraft-commands",
         "wordcraft-documents",
@@ -611,6 +616,7 @@
         "deckcraft-export",
         "diagram-design",
         "docker-cli",
+        "docker-compose",
         "ffmpeg-cli",
         "ffprobe-cli",
         "fragment-shaders",
@@ -626,8 +632,10 @@
         "hyperframes-render",
         "image-upscale",
         "mermaid-diagrams",
+        "ocr-reading",
         "ollama-api",
         "ollama-inference-metrics",
+        "ollama-model-operations",
         "ollama-python",
         "openframeworks-prototypes",
         "p5js-prototypes",
@@ -660,6 +668,7 @@
         "shader-debugging",
         "shader-isf-ffgl",
         "shader-web",
+        "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops",
         "supercollider-language",
@@ -667,6 +676,7 @@
         "supercollider-projects",
         "supercollider-scout-docs",
         "supercollider-synthdefs",
+        "table-qa",
         "tikz-diagrams",
         "wordcraft-commands",
         "wordcraft-documents",
@@ -695,6 +705,7 @@
         "deckcraft-export",
         "diagram-design",
         "docker-cli",
+        "docker-compose",
         "ffmpeg-cli",
         "ffprobe-cli",
         "fragment-shaders",
@@ -710,8 +721,10 @@
         "hyperframes-render",
         "image-upscale",
         "mermaid-diagrams",
+        "ocr-reading",
         "ollama-api",
         "ollama-inference-metrics",
+        "ollama-model-operations",
         "ollama-python",
         "openframeworks-prototypes",
         "p5js-prototypes",
@@ -744,6 +757,7 @@
         "shader-debugging",
         "shader-isf-ffgl",
         "shader-web",
+        "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops",
         "supercollider-language",
@@ -751,6 +765,7 @@
         "supercollider-projects",
         "supercollider-scout-docs",
         "supercollider-synthdefs",
+        "table-qa",
         "tikz-diagrams",
         "wordcraft-commands",
         "wordcraft-documents",
@@ -907,6 +922,19 @@
       "package": "dsh-docker",
       "path": "skills/docker-cli",
       "upstream": "packages/dsh-docker/skills/docker-cli",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "docker-compose",
+      "package": "dsh-docker",
+      "path": "skills/docker-compose",
+      "upstream": "packages/dsh-docker/skills/docker-compose",
       "targets": [
         "claude-code",
         "codex",
@@ -1111,6 +1139,19 @@
       ]
     },
     {
+      "name": "ocr-reading",
+      "package": "dsh-ocr",
+      "path": "skills/ocr-reading",
+      "upstream": "packages/dsh-ocr/skills/ocr-reading",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
       "name": "ollama-api",
       "package": "dsh-ollama",
       "path": "skills/ollama-api",
@@ -1128,6 +1169,19 @@
       "package": "dsh-ollama",
       "path": "skills/ollama-inference-metrics",
       "upstream": "packages/dsh-ollama/skills/ollama-inference-metrics",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "ollama-model-operations",
+      "package": "dsh-ollama",
+      "path": "skills/ollama-model-operations",
+      "upstream": "packages/dsh-ollama/skills/ollama-model-operations",
       "targets": [
         "claude-code",
         "codex",
@@ -1553,6 +1607,19 @@
       ]
     },
     {
+      "name": "sql-query-review",
+      "package": "dsh-sql-server",
+      "path": "skills/sql-query-review",
+      "upstream": "packages/dsh-sql-server/skills/sql-query-review",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
       "name": "sql-script-ingest",
       "package": "dsh-sql-server",
       "path": "skills/sql-script-ingest",
@@ -1635,6 +1702,19 @@
       "package": "dsh-supercollider",
       "path": "skills/supercollider-synthdefs",
       "upstream": "packages/dsh-supercollider/skills/supercollider-synthdefs",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "table-qa",
+      "package": "dsh-tables",
+      "path": "skills/table-qa",
+      "upstream": "packages/dsh-tables/skills/table-qa",
       "targets": [
         "claude-code",
         "codex",

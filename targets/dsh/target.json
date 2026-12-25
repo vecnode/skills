@@ -8,7 +8,6 @@
   "bundleOrder": [
     "dsh-comfyui",
     "dsh-deckcraft",
-    "dsh-deliverables",
     "dsh-diagrams",
     "dsh-docker",
     "dsh-frontend-craft",

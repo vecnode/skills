@@ -10,6 +10,7 @@
   },
   "files": [
     "lib",
+    "skills",
     "checks",
     "cordis.patch.yml"
   ],

@@ -1,7 +1,7 @@
 /**
  * dsh-ocr — Node half.
  *
- * One row, one tool, no browser surface and no route: `ocr` is a host question
+ * One row, one tool, one bundled skill, no browser surface and no route: `ocr` is a host question
  * ("what does this picture say?") and the answer is text, so there is nothing
  * for the right bar to draw and nothing to serve. What this row owns is the
  * engine resolution (`engines.js`), the file policy (`paths.js`) and the
@@ -17,6 +17,10 @@
  * Zero npm dependencies, no engine bundled, no network egress of its own: the
  * engines are the machine's own, resolved from PATH or from the OS install.
  */
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
 import { capabilities as probeCapabilities, probeEngines } from './engines.js'
 import { buildTools } from './tools.js'
 
@@ -25,6 +29,9 @@ export const inject = ['tools']
 
 /** Kept in step with package.json by the tracked check. */
 export const PLUGIN_VERSION = '0.1.0-alpha.1'
+
+/** The skill this row ships, as a file beside this module. */
+export const SKILL_FILES = [{ name: 'ocr-reading', file: '../skills/ocr-reading/SKILL.md' }]
 
 /**
  * The plugin's shared dependencies, one per boot.
@@ -85,6 +92,74 @@ export function engineLine(engines, platform) {
   return tesseract + '; ' + windows
 }
 
+// ---------------------------------------------------------------------------
+// Skills
+// ---------------------------------------------------------------------------
+/**
+ * Split one skill document into its frontmatter and its body.
+ *
+ * @param text - the file's contents.
+ * @returns `{ meta, content }`.
+ */
+export function parseSkillFile(text) {
+  const normalized = String(text).replace(/\r\n?/g, '\n')
+  const match = /^---\n([\s\S]*?)\n---\n?/.exec(normalized)
+  if (!match) return { meta: {}, content: normalized.trim() }
+  const meta = {}
+  for (const line of match[1].split('\n')) {
+    const entry = /^([A-Za-z][A-Za-z0-9_-]*):\s*(.*)$/.exec(line)
+    if (!entry) continue
+    let value = entry[2].trim()
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1, -1)
+    meta[entry[1]] = value
+  }
+  return { meta: meta, content: normalized.slice(match[0].length).trim() }
+}
+
+/**
+ * Register the bundled skill. The registry is resolved lazily; the installers
+ * also copy the folder into `$DSH_HOME/skills` for the filesystem provider.
+ *
+ * @returns the number of skills registered.
+ */
+export function registerSkills(ctx, log) {
+  const skills = typeof ctx.get === 'function' ? ctx.get('skills') : undefined
+  if (skills === null || skills === undefined || typeof skills.register !== 'function') {
+    log.warn('skill registry unavailable - the bundled ocr-reading skill was not registered')
+    return 0
+  }
+  let count = 0
+  for (const entry of SKILL_FILES) {
+    try {
+      const file = fileURLToPath(new URL(entry.file, import.meta.url))
+      const { meta, content } = parseSkillFile(readFileSync(file, 'utf8'))
+      if (content.length === 0) {
+        log.warn('skill file is empty: ' + entry.file)
+        continue
+      }
+      const skillName = typeof meta.name === 'string' && meta.name.length > 0 ? meta.name : entry.name
+      ctx.effect(
+        () =>
+          skills.register({
+            name: skillName,
+            description: typeof meta.description === 'string' ? meta.description : '',
+            whenToUse: typeof meta.whenToUse === 'string' ? meta.whenToUse : undefined,
+            content: content,
+            provider: 'dsh-ocr',
+            source: 'bundled',
+            path: file,
+            resourceBase: { kind: 'directory', path: path.dirname(file) },
+          }),
+        'dsh-ocr: skill ' + skillName,
+      )
+      count += 1
+    } catch (err) {
+      log.warn('could not register skill ' + entry.name + ': ' + (err && err.message ? err.message : String(err)))
+    }
+  }
+  return count
+}
+
 /**
  * Activate the row.
  *
@@ -93,6 +168,8 @@ export function engineLine(engines, platform) {
 export function apply(ctx) {
   const deps = createDeps(ctx)
   deps.log.info('active: ' + engineLine(deps.enginesNow(), deps.platform))
+  const skillCount = registerSkills(ctx, deps.log)
+  deps.log.info('registered ' + skillCount + ' bundled skill(s)')
   for (const tool of buildTools(deps)) {
     ctx.effect(() => ctx.tools.register(tool), 'dsh-ocr: tool ' + tool.name)
   }
@@ -102,7 +179,10 @@ export function apply(ctx) {
 export const __internals = {
   buildTools,
   createDeps,
+  registerSkills,
+  parseSkillFile,
   engineLine,
   probeEngines,
   probeCapabilities,
+  SKILL_FILES,
 }

@@ -438,7 +438,7 @@ try {
   check('...which refuses an option it does not declare', tool('ollama_run').parameters.properties.options.additionalProperties, false)
   check('no route is declared', __internals.CAPABILITIES.endpoints.every((entry) => entry.startsWith('/api/')), true)
   check('the capabilities name what is not built', __internals.CAPABILITIES.notBuilt.some((entry) => /daemon/i.test(entry)), true)
-  check('the three skills are listed', __internals.CAPABILITIES.skills.join(','), 'ollama-api,ollama-inference-metrics,ollama-python')
+  check('the four skills are listed', __internals.CAPABILITIES.skills.join(','), 'ollama-api,ollama-inference-metrics,ollama-python,ollama-model-operations')
 
   // -------------------------------------------------------------------------
   // ollama_status
@@ -683,7 +683,7 @@ try {
       }
     }
   }
-  check('the three skills ship as documents', new Set(docs.filter((doc) => doc.file.endsWith('SKILL.md')).map((doc) => doc.name)).size, 3)
+  check('the four skills ship as documents', new Set(docs.filter((doc) => doc.file.endsWith('SKILL.md')).map((doc) => doc.name)).size, 4)
 
   /** The fenced blocks of one document, with the no-check convention. */
   function fences(text) {

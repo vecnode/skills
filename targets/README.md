@@ -5,7 +5,7 @@ scripts are intentionally not included.
 
 | Target | Status | Delivery |
 |---|---|---|
-| `dsh` | Ready | 26 curated, general-purpose mirrored DSH bundles, installed through DSH's native bundle mechanism. |
+| `dsh` | Ready | 25 curated, general-purpose mirrored DSH bundles, installed through DSH's native bundle mechanism. |
 | `codex` | Ready | Native Agent Plugins package at `plugins/codex/vecnode-skills/`, exposed by `.agents/plugins/marketplace.json`. |
 | `claude-code` | Ready | Native Claude Code plugin at `plugins/claude-code/vecnode-skills/`, exposed by `.claude-plugin/marketplace.json`. |
 | `cursor` | Ready | Native Cursor plugin at `plugins/cursor/vecnode-skills/`, exposed by `.cursor-plugin/marketplace.json`. |
