@@ -1,0 +1,30 @@
+{
+  "name": "vecnode",
+  "owner": {
+    "name": "vecnode"
+  },
+  "metadata": {
+    "description": "A distribution of agent plugins and skills for professional work."
+  },
+  "plugins": [
+    {
+      "name": "vecnode-skills",
+      "source": "./plugins/copilot/vecnode-skills",
+      "description": "A distribution of agent plugins and skills for professional work.",
+      "version": "0.1.0-3b7603434145",
+      "author": {
+        "name": "vecnode",
+        "url": "https://github.com/vecnode"
+      },
+      "homepage": "https://github.com/vecnode/skills",
+      "repository": "https://github.com/vecnode/skills",
+      "license": "MIT",
+      "keywords": [
+        "agent-skills",
+        "plugins",
+        "professional-work"
+      ],
+      "category": "Productivity"
+    }
+  ]
+}

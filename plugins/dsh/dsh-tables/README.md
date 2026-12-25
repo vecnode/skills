@@ -14,8 +14,10 @@ process is the `pdflatex` (and `pdftoppm`) the machine already has.
   format and writes them beside the spec in `tables/<id>/`, stating the rung it
   reached. `table_read` lists the tables in the workspace or returns one's spec and
   build receipt.
-- **One skill**, `paper-tables`: the spec, the four facts that make a table, the
-  rung ladder, and what each output format cannot do.
+- **Two skills.** `paper-tables` teaches the spec, the four facts that make a
+  table, the rung ladder, and what each output format cannot do. `table-qa`
+  reviews the generated table against its source data and checks the grid,
+  winners, rung and cross-format parity before delivery.
 - **Five artifacts per table**: `spec.json`, `table.tex` (booktabs),
   `table.md` (GFM), `table.csv` (data, merged values repeated), `table.docx` (a real
   OOXML table with `gridSpan`, `vMerge`, shading and horizontal rules), and

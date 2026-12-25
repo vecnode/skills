@@ -1,0 +1,8 @@
+# A dimensioned five-hole mounting bracket, in millimetres.
+# The four mounting holes are 44 mm apart in X and 20 mm apart in Y.
+units("mm")
+
+bracket = box(60, 30, 4, z0=0)
+  | cut(cyl(3.2, 8), at=[(-22, -10, 2), (22, -10, 2), (-22, 10, 2), (22, 10, 2)])
+  | cut(cyl(9, 8), at=[(0, 0, 2)])
+  | mat("satin_aluminium", color=(0.62, 0.67, 0.72), metallic=0.85, roughness=0.3)

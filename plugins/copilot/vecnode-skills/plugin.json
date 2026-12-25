@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vecnode-skills",
+  "version": "0.1.0-3b7603434145",
+  "description": "A distribution of agent plugins and skills for professional work.",
+  "author": {
+    "name": "vecnode",
+    "url": "https://github.com/vecnode"
+  },
+  "homepage": "https://github.com/vecnode/skills",
+  "repository": "https://github.com/vecnode/skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "plugins",
+    "professional-work"
+  ]
+}

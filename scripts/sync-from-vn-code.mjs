@@ -16,6 +16,8 @@ import {
   claudeMarketplace,
   codexManifest,
   codexMarketplace,
+  copilotManifest,
+  copilotMarketplace,
   cursorManifest,
   cursorMarketplace,
   snapshotVersion,
@@ -40,6 +42,11 @@ const NATIVE_LAYOUTS = {
     kind: 'cursor-plugin',
     pluginRoot: 'plugins/cursor',
     marketplacePath: '.cursor-plugin/marketplace.json',
+  },
+  copilot: {
+    kind: 'copilot-plugin',
+    pluginRoot: 'plugins/copilot',
+    marketplacePath: '.github/plugin/marketplace.json',
   },
 };
 
@@ -68,13 +75,6 @@ function listDirs(path) {
     .sort(compareText);
 }
 
-function replaceRequired(text, before, after) {
-  if (!text.includes(before)) {
-    throw new Error(`vn-code changed; could not find: ${before.slice(0, 90)}`);
-  }
-  return text.replace(before, after);
-}
-
 function normalizeOwnLicense(directory) {
   const changed = [];
 
@@ -95,48 +95,6 @@ function normalizeOwnLicense(directory) {
 
   walk(directory);
   return changed.sort(compareText);
-}
-
-function noticesFrom(sourceText) {
-  let text = replaceRequired(
-    sourceText,
-    'vn-code is distributed under **AGPL-3.0-only** (see [LICENSE](LICENSE)). It also',
-    'This distribution is released under the **MIT License** (see [LICENSE](LICENSE)). It also',
-  );
-  text = replaceRequired(
-    text,
-    'components are **not relicensed** by vn-code:',
-    'components are **not relicensed** by this distribution:',
-  );
-  text = text.replaceAll('packages/dsh-', 'plugins/dsh/dsh-');
-
-  const marker = '## What a redistributor of vn-code owes';
-  const index = text.indexOf(marker);
-  if (index === -1) {
-    throw new Error('vn-code changed; could not find the redistributor section in THIRD-PARTY-NOTICES.md');
-  }
-
-  text =
-    text.slice(0, index) +
-    [
-      '## What a redistributor owes',
-      '',
-      '1. **The MIT terms** for vecnode-authored code: keep the [LICENSE](LICENSE) and',
-      '   copyright notice with copies of this distribution.',
-      '2. **The notices above** for third-party components: their license files stay',
-      '   beside their bytes, Apache NOTICE files stay with their tree, and the LGPL',
-      '   p5.js keeps its source pointer.',
-      '3. **No endorsement or relicensing** of third-party work under a different term.',
-      '',
-      'If you believe something here is included without its license, open an issue and',
-      'it will be corrected or removed.',
-      '',
-    ].join('\n');
-
-  if (text.includes(UPSTREAM_LICENSE)) {
-    throw new Error('The generated third-party notice still mentions the upstream license');
-  }
-  return text;
 }
 
 function targetSupports(target, skillName) {
@@ -189,16 +147,11 @@ function main() {
     throw new Error(`Unexpected vn-code commit id: ${commit}`);
   }
   const dirty =
-    git(source, ['status', '--porcelain', '--', 'packages', '.dsh-version.json', 'THIRD-PARTY-NOTICES.md'])
+    git(source, ['status', '--porcelain', '--', 'packages', '.dsh-version.json'])
       .length > 0;
 
   const packageDirs = listDirs(sourcePackages).filter((name) => name.startsWith('dsh-'));
   if (packageDirs.length === 0) throw new Error('No dsh-* packages found in vn-code');
-
-  const withoutMaster = packageDirs.filter((name) => name !== 'dsh-vn-master');
-  const bundleOrder = packageDirs.includes('dsh-vn-master')
-    ? [...withoutMaster, 'dsh-vn-master']
-    : withoutMaster;
 
   for (const name of packageDirs) {
     const manifest = readJson(join(sourcePackages, name, 'package.json'));
@@ -218,9 +171,18 @@ function main() {
 
   const dsh = targets.find((target) => target.id === 'dsh');
   if (!dsh) throw new Error('targets/dsh/target.json is missing');
-  if (JSON.stringify(dsh.bundleOrder) !== JSON.stringify(bundleOrder)) {
-    throw new Error('targets/dsh/target.json bundleOrder does not match the vn-code bundle order');
+  if (!Array.isArray(dsh.bundleOrder) || dsh.bundleOrder.length === 0) {
+    throw new Error('targets/dsh/target.json bundleOrder must be a non-empty array');
   }
+  if (new Set(dsh.bundleOrder).size !== dsh.bundleOrder.length) {
+    throw new Error('targets/dsh/target.json bundleOrder contains duplicates');
+  }
+  for (const name of dsh.bundleOrder) {
+    if (!packageDirs.includes(name)) {
+      throw new Error(`targets/dsh/target.json lists an unknown vn-code package: ${name}`);
+    }
+  }
+  const bundleOrder = dsh.bundleOrder;
 
   const nativeTargets = targets
     .filter((target) => target.skillDelivery === 'plugin')
@@ -310,6 +272,9 @@ function main() {
     } else if (target.id === 'cursor') {
       writeJson(join(pluginDirectory, '.cursor-plugin', 'plugin.json'), cursorManifest(target, version));
       writeJson(resolve(repoRoot, target.marketplace.path), cursorMarketplace(target));
+    } else if (target.id === 'copilot') {
+      writeJson(join(pluginDirectory, 'plugin.json'), copilotManifest(target, version));
+      writeJson(resolve(repoRoot, target.marketplace.path), copilotMarketplace(target, version));
     } else {
       throw new Error(`No manifest writer for target: ${target.id}`);
     }
@@ -352,22 +317,19 @@ function main() {
     commit,
     dshVersion: pin.dsh,
     sourceDirty: dirty,
-    snapshotLicense: 'MIT',
-    upstreamLicense: UPSTREAM_LICENSE,
-    scope: ['packages/dsh-*', 'packages/dsh-*/skills', 'THIRD-PARTY-NOTICES.md'],
+    license: 'MIT',
+    scope: ['packages/dsh-*', 'packages/dsh-*/skills'],
     modifications: [
       'Only DSH packages and their skill bundles are copied; the rest of vn-code is omitted.',
-      'License metadata for vecnode-authored material is changed from AGPL-3.0-only to MIT in this distribution.',
+      'Vecnode-authored skills and plugin material in this repository are released under the MIT License.',
       'Third-party components retain their original licenses and notices.',
-      'Codex, Claude Code and Cursor plugins are generated from the copied skills using each host-specific standard plugin layout.',
+      'THIRD-PARTY-NOTICES.md is maintained for the curated bundles included in this repository.',
+      'Codex, Claude Code, Cursor and GitHub Copilot plugins are generated from the copied skills using each host-specific standard plugin layout.',
     ],
   };
 
   writeJson(join(repoRoot, 'catalog.json'), catalog);
   writeJson(join(repoRoot, 'upstream.json'), upstream);
-
-  const notices = noticesFrom(readFileSync(join(source, 'THIRD-PARTY-NOTICES.md'), 'utf8'));
-  writeFileSync(join(repoRoot, 'THIRD-PARTY-NOTICES.md'), notices, 'utf8');
 
   const readmeFile = join(repoRoot, 'README.md');
   const readme = readFileSync(readmeFile, 'utf8').replaceAll('\r\n', '\n');
@@ -380,7 +342,7 @@ function main() {
     `  ${dshPlugins.length} DSH bundles, ${nativePlugins.length} native agent plugins, ${counts.skills} skills`,
   );
   console.log(`  ${normalizedFiles.length} snapshot files normalized to MIT`);
-  console.log('  catalog.json, upstream.json, THIRD-PARTY-NOTICES.md and README.md badges updated');
+  console.log('  catalog.json, upstream.json and README.md badges updated');
 }
 
 try {

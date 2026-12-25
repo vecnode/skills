@@ -19,7 +19,7 @@
  *     checked against a positive grammar, removals confirmed by repeating the
  *     target, and no `exec`, no `system prune` and no free-form `run`;
  *   - **host-only.** The Docker tab and its browser half were removed on request;
- *     the tools, routes and `docker-cli` skill remain.
+ *     the tools, routes and the `docker-cli` / `docker-compose` skills remain.
  *
  * The routes are `/api/dsh-docker/*`, exact paths, behind the harness's session
  * check (the connection service mounts them).
@@ -54,8 +54,11 @@ export const START_ROUTE = API_ROOT + '/start'
 export const HEALTH_ROUTE = API_ROOT + '/health'
 export const API_ROUTES = [STATE_ROUTE, LOGS_ROUTE, INSPECT_ROUTE, ACTION_ROUTE, PULL_ROUTE, RUN_ROUTE, START_ROUTE, HEALTH_ROUTE]
 
-/** The one skill this row ships, as a file beside this module. */
-const SKILL_FILES = [{ name: 'docker-cli', file: '../skills/docker-cli/SKILL.md' }]
+/** The skills this row ships, as files beside this module. */
+export const SKILL_FILES = [
+  { name: 'docker-cli', file: '../skills/docker-cli/SKILL.md' },
+  { name: 'docker-compose', file: '../skills/docker-compose/SKILL.md' },
+]
 
 /** The capabilities both the health route and the README state. */
 export const CAPABILITIES = {
@@ -135,8 +138,8 @@ export function parseSkillFile(text) {
 }
 
 /**
- * Register the bundled skill. The registry is resolved lazily (its absence only
- * skips the skill, never the tools) and the installers also copy the file into
+ * Register the bundled skills. The registry is resolved lazily (its absence only
+ * skips the skills, never the tools) and the installers also copy the files into
  * `$DSH_HOME/skills`, so a host without the registry still gets the entry from
  * the filesystem provider.
  *
@@ -145,7 +148,7 @@ export function parseSkillFile(text) {
 export function registerSkills(ctx, log) {
   const skills = typeof ctx.get === 'function' ? ctx.get('skills') : undefined
   if (skills === null || skills === undefined || typeof skills.register !== 'function') {
-    log.warn('skill registry unavailable - the bundled docker-cli skill was not registered')
+    log.warn('skill registry unavailable - the bundled docker skills were not registered')
     return 0
   }
   let count = 0

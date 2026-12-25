@@ -1,0 +1,83 @@
+---
+name: sculta-delivery
+description: Turn a checked Sculta model into a usable deliverable - choose PNG, SVG, GLB, OBJ, STL, 3MF or STEP, keep named parts and units straight, inspect exported files, and know the native-only and excluded conversions. Use when exporting, preparing a preview for another person, or handing a converted asset to another tool.
+whenToUse: Exporting a Sculta design, choosing a 3D or drawing format, converting an imported asset, checking what survived in an export, or explaining the limits of the delivered files.
+---
+
+# Deliver a Sculta model
+
+Keep the source as the thing that regenerates the deliverable. An export is a
+snapshot for a particular consumer, not a replacement for the `.sculta` file.
+Decide the consumer first - a human reviewer, a web viewer, a slicer, a CAD
+tool or a downstream asset pipeline - and then choose the format that fits.
+
+## A delivery check
+
+1. Evaluate the source strictly and resolve failures.
+2. Render a clean preview of the view that explains the object. Look at it.
+3. Export the intended scene or part with `sculta_export` or CLI `sculta eval`.
+4. Inspect the written file. Confirm it is non-empty, has the right format
+   header, and, where available, read it back with native `sculta inspect`.
+5. Report the actual file paths, units, part/assembly scope and what was
+   checked. Do not describe an export as verified more strongly than it is.
+
+With the plugin, `sculta_export` uses the destination extension and returns a
+header check plus a native read-back where the format supports it. With the
+CLI, the equivalent export plus check is:
+
+```sh
+sculta eval --strict --scene --no-fs --out out/part.glb model.sculta
+sculta inspect --json out/part.glb
+```
+
+The bare CLI exports only the last-modified part unless `--scene` is passed.
+The plugin's export defaults to the whole scene, which is usually what an
+assembly deliverable means, but a single named part can be requested by
+changing `scene` or the source.
+
+## Choose the format for the job
+
+| Deliverable | Use it for | Remember |
+|---|---|---|
+| **PNG preview** | A person reviewing shape and finish | It is a studio image, not a dimensioned drawing. Render the whole scene and actually look at it. |
+| **SVG blueprint** | An orthographic reference or a vector drawing to annotate | It is not a certification drawing or a manufacturing drawing by itself. |
+| **GLB** | A web/3D viewer or engine scene with named parts and materials | Read it back if you need to confirm the export. The GLB header also records its byte length. |
+| **OBJ** | Broad mesh interchange | Do not assume a material model or unit survives without checking. |
+| **STL** | Mesh handoff to a slicer or printer-oriented tool | It carries triangles, not the design intent or a unit guarantee. Record the unit separately; geometry validity is not a printability check. |
+| **3MF** | A multi-part mesh package for print-oriented tools | Check the actual consumer; a printable result still needs process-specific review. |
+| **STEP** | A CAD-facing deliverable | Sculta exports analytic B-Rep from its core. This plugin deliberately does not implement STEP input or the separate `sculta-cad` executable. |
+
+## Convert existing assets
+
+`sculta_convert` (native CLI `sculta convert`) is for an existing asset in the
+workspace. It can import and export many mesh and 2D formats, scale units,
+convert the up-axis, preserve or merge named parts, heal a known mesh problem
+with `repair`, extrude an SVG/DXF profile, cut a section or render a preview.
+Every option is typed in the tool; do not invent flags.
+
+The boundary matters:
+
+- The npm/WASM CLI has neither `convert` nor `inspect`. Use a native install
+  for those actions and report the missing capability plainly.
+- Do not use this surface for `.blend` or `.fbx`: the Blender bridge is out
+  of scope and would launch another program implicitly.
+- Use `sculta_export` for a `.sculta` source. `convert` here refuses `.sculta`
+  input and STEP input. Convert STEP to another mesh with `sculta-cad` outside
+  this plugin if that is the task.
+- Do not pass `merge` when named parts must survive, and do not pass `repair`
+  just to hide a topology problem created by the source model.
+- After a conversion that changes units, axis, part count or topology, inspect
+  the output and compare size, volume and part names with the input.
+
+## Static and temporary engine files
+
+The engine installed by `sculta_engine` lives in the OS temporary folder, not
+in the project and not on PATH. Removing it with `action: "remove"` deletes
+that plugin-managed copy only; model sources and exports stay where they are.
+If the project needs another person to rebuild it, they need their own Sculta
+installation - the `.sculta` source is portable, the temporary binary is not a
+deliverable. Do not add the temporary engine to version control.
+
+Before finishing, list the primary deliverable paths and the one preview worth
+opening first. State what was generated by Sculta, what was checked, and any
+format-specific limitation that matters to the recipient.

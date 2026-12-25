@@ -93,6 +93,10 @@ the answer to the question.
   (with the measurement), dropping the dump's own `CREATE DATABASE` header, when one
   bad batch must not stop the load, verifying with row counts, and the tables a
   "complete" dump turns out not to contain.
+- **`sql-query-review`** — writing and reviewing a bounded T-SQL query or write:
+  confirm the database and schema first, handle the `sqlcmd` grid and row limits,
+  verify results against the source tables, and use transaction boundaries for
+  changes.
 
 ## Checks
 

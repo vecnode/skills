@@ -1,7 +1,7 @@
 # dsh-ollama bundle layer (alpha).
 #
 # One row ('ollama') owns the whole plugin: its Node half registers FIVE tools
-# over the machine's own Ollama daemon and three bundled skills - `ollama_status`
+# over the machine's own Ollama daemon and four bundled skills - `ollama_status`
 # (which models are on disk, which are loaded, whether the daemon answers, and
 # the command that starts one), `ollama_run` (ONE bounded inference with the
 # daemon's own token counts and nanosecond durations), `ollama_bench` (3+ runs,

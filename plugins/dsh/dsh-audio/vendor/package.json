@@ -1,9 +1,0 @@
-{
-  "name": "dsh-audio-vendor",
-  "private": true,
-  "description": "Build root for the vendored WaveSurfer.js library. Run `node build.mjs` from this folder (see packages/dsh-audio/README.md).",
-  "type": "module",
-  "dependencies": {
-    "wavesurfer.js": "8.1.2"
-  }
-}

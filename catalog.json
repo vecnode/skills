@@ -3,71 +3,42 @@
   "license": "MIT",
   "dshVersion": "0.3.0-rc.4",
   "counts": {
-    "plugins": 44,
-    "skills": 69
+    "plugins": 29,
+    "skills": 77
   },
   "targets": [
     {
       "id": "claude-code",
       "status": "ready",
       "pluginCount": 1,
-      "skillCount": 69
+      "skillCount": 77
     },
     {
       "id": "codex",
       "status": "ready",
       "pluginCount": 1,
-      "skillCount": 69
+      "skillCount": 77
+    },
+    {
+      "id": "copilot",
+      "status": "ready",
+      "pluginCount": 1,
+      "skillCount": 77
     },
     {
       "id": "cursor",
       "status": "ready",
       "pluginCount": 1,
-      "skillCount": 69
+      "skillCount": 77
     },
     {
       "id": "dsh",
       "status": "ready",
-      "pluginCount": 41,
-      "skillCount": 69
+      "pluginCount": 25,
+      "skillCount": 77
     }
   ],
   "plugins": [
-    {
-      "name": "dsh-audio",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.9",
-      "path": "plugins/dsh/dsh-audio",
-      "upstream": "packages/dsh-audio",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
-    },
-    {
-      "name": "dsh-browser",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.1",
-      "path": "plugins/dsh/dsh-browser",
-      "upstream": "packages/dsh-browser",
-      "targets": [
-        "dsh"
-      ],
-      "skills": [
-        "web-render"
-      ]
-    },
-    {
-      "name": "dsh-cmdbar",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.17",
-      "path": "plugins/dsh/dsh-cmdbar",
-      "upstream": "packages/dsh-cmdbar",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
-    },
     {
       "name": "dsh-comfyui",
       "kind": "dsh-bundle",
@@ -102,17 +73,6 @@
       ]
     },
     {
-      "name": "dsh-deliverables",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.1",
-      "path": "plugins/dsh/dsh-deliverables",
-      "upstream": "packages/dsh-deliverables",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
-    },
-    {
       "name": "dsh-diagrams",
       "kind": "dsh-bundle",
       "version": "0.1.0-alpha.9",
@@ -138,19 +98,9 @@
         "dsh"
       ],
       "skills": [
-        "docker-cli"
+        "docker-cli",
+        "docker-compose"
       ]
-    },
-    {
-      "name": "dsh-editor",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.16",
-      "path": "plugins/dsh/dsh-editor",
-      "upstream": "packages/dsh-editor",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
     },
     {
       "name": "dsh-frontend-craft",
@@ -164,17 +114,6 @@
       "skills": [
         "frontend-craft"
       ]
-    },
-    {
-      "name": "dsh-gittree",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.6",
-      "path": "plugins/dsh/dsh-gittree",
-      "upstream": "packages/dsh-gittree",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
     },
     {
       "name": "dsh-gridcraft",
@@ -221,17 +160,6 @@
       ]
     },
     {
-      "name": "dsh-image",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.3",
-      "path": "plugins/dsh/dsh-image",
-      "upstream": "packages/dsh-image",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
-    },
-    {
       "name": "dsh-image-upscale",
       "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
@@ -259,17 +187,6 @@
       ]
     },
     {
-      "name": "dsh-modal",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.4",
-      "path": "plugins/dsh/dsh-modal",
-      "upstream": "packages/dsh-modal",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
-    },
-    {
       "name": "dsh-ocr",
       "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
@@ -278,7 +195,9 @@
       "targets": [
         "dsh"
       ],
-      "skills": []
+      "skills": [
+        "ocr-reading"
+      ]
     },
     {
       "name": "dsh-ollama",
@@ -292,19 +211,9 @@
       "skills": [
         "ollama-api",
         "ollama-inference-metrics",
+        "ollama-model-operations",
         "ollama-python"
       ]
-    },
-    {
-      "name": "dsh-open-in-app",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.1",
-      "path": "plugins/dsh/dsh-open-in-app",
-      "upstream": "packages/dsh-open-in-app",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
     },
     {
       "name": "dsh-openframeworks",
@@ -383,28 +292,6 @@
       ]
     },
     {
-      "name": "dsh-rightbar",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.7",
-      "path": "plugins/dsh/dsh-rightbar",
-      "upstream": "packages/dsh-rightbar",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
-    },
-    {
-      "name": "dsh-rightbar-files",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.1",
-      "path": "plugins/dsh/dsh-rightbar-files",
-      "upstream": "packages/dsh-rightbar-files",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
-    },
-    {
       "name": "dsh-rust-dev",
       "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
@@ -436,6 +323,22 @@
       ]
     },
     {
+      "name": "dsh-sculta",
+      "kind": "dsh-bundle",
+      "version": "0.1.0-alpha.1",
+      "path": "plugins/dsh/dsh-sculta",
+      "upstream": "packages/dsh-sculta",
+      "targets": [
+        "dsh"
+      ],
+      "skills": [
+        "sculta-delivery",
+        "sculta-engineering-checks",
+        "sculta-modeling",
+        "sculta-visual-refinement"
+      ]
+    },
+    {
       "name": "dsh-shaders",
       "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
@@ -453,17 +356,6 @@
       ]
     },
     {
-      "name": "dsh-skills",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.4",
-      "path": "plugins/dsh/dsh-skills",
-      "upstream": "packages/dsh-skills",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
-    },
-    {
       "name": "dsh-sql-server",
       "kind": "dsh-bundle",
       "version": "0.1.0-alpha.1",
@@ -473,6 +365,7 @@
         "dsh"
       ],
       "skills": [
+        "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops"
       ]
@@ -504,41 +397,9 @@
         "dsh"
       ],
       "skills": [
-        "paper-tables"
+        "paper-tables",
+        "table-qa"
       ]
-    },
-    {
-      "name": "dsh-themes",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.36",
-      "path": "plugins/dsh/dsh-themes",
-      "upstream": "packages/dsh-themes",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
-    },
-    {
-      "name": "dsh-ui-state",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.2",
-      "path": "plugins/dsh/dsh-ui-state",
-      "upstream": "packages/dsh-ui-state",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
-    },
-    {
-      "name": "dsh-video",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.3",
-      "path": "plugins/dsh/dsh-video",
-      "upstream": "packages/dsh-video",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
     },
     {
       "name": "dsh-wordcraft",
@@ -556,31 +417,9 @@
       ]
     },
     {
-      "name": "dsh-wsl",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.1",
-      "path": "plugins/dsh/dsh-wsl",
-      "upstream": "packages/dsh-wsl",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
-    },
-    {
-      "name": "dsh-vn-master",
-      "kind": "dsh-bundle",
-      "version": "0.1.0-alpha.3",
-      "path": "plugins/dsh/dsh-vn-master",
-      "upstream": "packages/dsh-vn-master",
-      "targets": [
-        "dsh"
-      ],
-      "skills": []
-    },
-    {
       "name": "vecnode-skills",
       "kind": "claude-code-plugin",
-      "version": "0.1.0-82a7aed90fa4",
+      "version": "0.1.0-3b7603434145",
       "path": "plugins/claude-code/vecnode-skills",
       "marketplace": ".claude-plugin/marketplace.json",
       "targets": [
@@ -599,6 +438,7 @@
         "deckcraft-export",
         "diagram-design",
         "docker-cli",
+        "docker-compose",
         "ffmpeg-cli",
         "ffprobe-cli",
         "fragment-shaders",
@@ -614,8 +454,10 @@
         "hyperframes-render",
         "image-upscale",
         "mermaid-diagrams",
+        "ocr-reading",
         "ollama-api",
         "ollama-inference-metrics",
+        "ollama-model-operations",
         "ollama-python",
         "openframeworks-prototypes",
         "p5js-prototypes",
@@ -641,9 +483,14 @@
         "rust-ui-apps",
         "rust-workspaces",
         "screenshot-surfaces",
+        "sculta-delivery",
+        "sculta-engineering-checks",
+        "sculta-modeling",
+        "sculta-visual-refinement",
         "shader-debugging",
         "shader-isf-ffgl",
         "shader-web",
+        "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops",
         "supercollider-language",
@@ -651,8 +498,8 @@
         "supercollider-projects",
         "supercollider-scout-docs",
         "supercollider-synthdefs",
+        "table-qa",
         "tikz-diagrams",
-        "web-render",
         "wordcraft-commands",
         "wordcraft-documents",
         "wordcraft-export"
@@ -661,7 +508,7 @@
     {
       "name": "vecnode-skills",
       "kind": "codex-plugin",
-      "version": "0.1.0-82a7aed90fa4",
+      "version": "0.1.0-3b7603434145",
       "path": "plugins/codex/vecnode-skills",
       "marketplace": ".agents/plugins/marketplace.json",
       "targets": [
@@ -680,6 +527,7 @@
         "deckcraft-export",
         "diagram-design",
         "docker-cli",
+        "docker-compose",
         "ffmpeg-cli",
         "ffprobe-cli",
         "fragment-shaders",
@@ -695,8 +543,10 @@
         "hyperframes-render",
         "image-upscale",
         "mermaid-diagrams",
+        "ocr-reading",
         "ollama-api",
         "ollama-inference-metrics",
+        "ollama-model-operations",
         "ollama-python",
         "openframeworks-prototypes",
         "p5js-prototypes",
@@ -722,9 +572,14 @@
         "rust-ui-apps",
         "rust-workspaces",
         "screenshot-surfaces",
+        "sculta-delivery",
+        "sculta-engineering-checks",
+        "sculta-modeling",
+        "sculta-visual-refinement",
         "shader-debugging",
         "shader-isf-ffgl",
         "shader-web",
+        "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops",
         "supercollider-language",
@@ -732,8 +587,97 @@
         "supercollider-projects",
         "supercollider-scout-docs",
         "supercollider-synthdefs",
+        "table-qa",
         "tikz-diagrams",
-        "web-render",
+        "wordcraft-commands",
+        "wordcraft-documents",
+        "wordcraft-export"
+      ]
+    },
+    {
+      "name": "vecnode-skills",
+      "kind": "copilot-plugin",
+      "version": "0.1.0-3b7603434145",
+      "path": "plugins/copilot/vecnode-skills",
+      "marketplace": ".github/plugin/marketplace.json",
+      "targets": [
+        "copilot"
+      ],
+      "skills": [
+        "app-tour",
+        "comfyui-api",
+        "comfyui-cli",
+        "comfyui-fundamentals",
+        "comfyui-node-class",
+        "comfyui-projects",
+        "comfyui-workflow-json",
+        "deckcraft-commands",
+        "deckcraft-deck",
+        "deckcraft-export",
+        "diagram-design",
+        "docker-cli",
+        "docker-compose",
+        "ffmpeg-cli",
+        "ffprobe-cli",
+        "fragment-shaders",
+        "frontend-craft",
+        "glsl-fundamentals",
+        "gridcraft-commands",
+        "gridcraft-export",
+        "gridcraft-sheets",
+        "html-ui-animation",
+        "huggingface-cache",
+        "huggingface-hub",
+        "hyperframes-composition",
+        "hyperframes-render",
+        "image-upscale",
+        "mermaid-diagrams",
+        "ocr-reading",
+        "ollama-api",
+        "ollama-inference-metrics",
+        "ollama-model-operations",
+        "ollama-python",
+        "openframeworks-prototypes",
+        "p5js-prototypes",
+        "paper-figures",
+        "paper-tables",
+        "pdf-analysis",
+        "rea-ethics",
+        "rea-investigate",
+        "rea-javascript",
+        "rea-native",
+        "rea-rebuild",
+        "readme-media",
+        "research-ethics",
+        "research-formats",
+        "research-methods",
+        "research-project",
+        "research-review",
+        "research-sources",
+        "research-verification",
+        "research-writing",
+        "rust-debugging",
+        "rust-diagnostics",
+        "rust-ui-apps",
+        "rust-workspaces",
+        "screenshot-surfaces",
+        "sculta-delivery",
+        "sculta-engineering-checks",
+        "sculta-modeling",
+        "sculta-visual-refinement",
+        "shader-debugging",
+        "shader-isf-ffgl",
+        "shader-web",
+        "sql-query-review",
+        "sql-script-ingest",
+        "sql-server-ops",
+        "supercollider-language",
+        "supercollider-live-coding",
+        "supercollider-projects",
+        "supercollider-scout-docs",
+        "supercollider-synthdefs",
+        "table-qa",
+        "tikz-diagrams",
         "wordcraft-commands",
         "wordcraft-documents",
         "wordcraft-export"
@@ -742,7 +686,7 @@
     {
       "name": "vecnode-skills",
       "kind": "cursor-plugin",
-      "version": "0.1.0-82a7aed90fa4",
+      "version": "0.1.0-3b7603434145",
       "path": "plugins/cursor/vecnode-skills",
       "marketplace": ".cursor-plugin/marketplace.json",
       "targets": [
@@ -761,6 +705,7 @@
         "deckcraft-export",
         "diagram-design",
         "docker-cli",
+        "docker-compose",
         "ffmpeg-cli",
         "ffprobe-cli",
         "fragment-shaders",
@@ -776,8 +721,10 @@
         "hyperframes-render",
         "image-upscale",
         "mermaid-diagrams",
+        "ocr-reading",
         "ollama-api",
         "ollama-inference-metrics",
+        "ollama-model-operations",
         "ollama-python",
         "openframeworks-prototypes",
         "p5js-prototypes",
@@ -803,9 +750,14 @@
         "rust-ui-apps",
         "rust-workspaces",
         "screenshot-surfaces",
+        "sculta-delivery",
+        "sculta-engineering-checks",
+        "sculta-modeling",
+        "sculta-visual-refinement",
         "shader-debugging",
         "shader-isf-ffgl",
         "shader-web",
+        "sql-query-review",
         "sql-script-ingest",
         "sql-server-ops",
         "supercollider-language",
@@ -813,8 +765,8 @@
         "supercollider-projects",
         "supercollider-scout-docs",
         "supercollider-synthdefs",
+        "table-qa",
         "tikz-diagrams",
-        "web-render",
         "wordcraft-commands",
         "wordcraft-documents",
         "wordcraft-export"
@@ -830,6 +782,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -842,6 +795,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -854,6 +808,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -866,6 +821,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -878,6 +834,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -890,6 +847,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -902,6 +860,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -914,6 +873,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -926,6 +886,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -938,6 +899,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -950,6 +912,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -962,6 +925,20 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "docker-compose",
+      "package": "dsh-docker",
+      "path": "skills/docker-compose",
+      "upstream": "packages/dsh-docker/skills/docker-compose",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -974,6 +951,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -986,6 +964,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -998,6 +977,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1010,6 +990,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1022,6 +1003,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1034,6 +1016,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1046,6 +1029,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1058,6 +1042,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1070,6 +1055,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1082,6 +1068,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1094,6 +1081,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1106,6 +1094,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1118,6 +1107,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1130,6 +1120,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1142,6 +1133,20 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "ocr-reading",
+      "package": "dsh-ocr",
+      "path": "skills/ocr-reading",
+      "upstream": "packages/dsh-ocr/skills/ocr-reading",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1154,6 +1159,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1166,6 +1172,20 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "ollama-model-operations",
+      "package": "dsh-ollama",
+      "path": "skills/ollama-model-operations",
+      "upstream": "packages/dsh-ollama/skills/ollama-model-operations",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1178,6 +1198,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1190,6 +1211,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1202,6 +1224,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1214,6 +1237,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1226,6 +1250,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1238,6 +1263,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1250,6 +1276,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1262,6 +1289,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1274,6 +1302,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1286,6 +1315,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1298,6 +1328,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1310,6 +1341,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1322,6 +1354,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1334,6 +1367,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1346,6 +1380,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1358,6 +1393,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1370,6 +1406,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1382,6 +1419,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1394,6 +1432,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1406,6 +1445,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1418,6 +1458,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1430,6 +1471,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1442,6 +1484,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1454,6 +1497,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1466,6 +1510,59 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "sculta-delivery",
+      "package": "dsh-sculta",
+      "path": "skills/sculta-delivery",
+      "upstream": "packages/dsh-sculta/skills/sculta-delivery",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "sculta-engineering-checks",
+      "package": "dsh-sculta",
+      "path": "skills/sculta-engineering-checks",
+      "upstream": "packages/dsh-sculta/skills/sculta-engineering-checks",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "sculta-modeling",
+      "package": "dsh-sculta",
+      "path": "skills/sculta-modeling",
+      "upstream": "packages/dsh-sculta/skills/sculta-modeling",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "sculta-visual-refinement",
+      "package": "dsh-sculta",
+      "path": "skills/sculta-visual-refinement",
+      "upstream": "packages/dsh-sculta/skills/sculta-visual-refinement",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1478,6 +1575,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1490,6 +1588,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1502,6 +1601,20 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "sql-query-review",
+      "package": "dsh-sql-server",
+      "path": "skills/sql-query-review",
+      "upstream": "packages/dsh-sql-server/skills/sql-query-review",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1514,6 +1627,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1526,6 +1640,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1538,6 +1653,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1550,6 +1666,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1562,6 +1679,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1574,6 +1692,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1586,6 +1705,20 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
+        "cursor",
+        "dsh"
+      ]
+    },
+    {
+      "name": "table-qa",
+      "package": "dsh-tables",
+      "path": "skills/table-qa",
+      "upstream": "packages/dsh-tables/skills/table-qa",
+      "targets": [
+        "claude-code",
+        "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1598,18 +1731,7 @@
       "targets": [
         "claude-code",
         "codex",
-        "cursor",
-        "dsh"
-      ]
-    },
-    {
-      "name": "web-render",
-      "package": "dsh-browser",
-      "path": "skills/web-render",
-      "upstream": "packages/dsh-browser/skills/web-render",
-      "targets": [
-        "claude-code",
-        "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1622,6 +1744,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1634,6 +1757,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]
@@ -1646,6 +1770,7 @@
       "targets": [
         "claude-code",
         "codex",
+        "copilot",
         "cursor",
         "dsh"
       ]

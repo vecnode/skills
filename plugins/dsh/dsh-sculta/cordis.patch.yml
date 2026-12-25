@@ -1,0 +1,11 @@
+# dsh-sculta bundle layer (alpha).
+#
+# One host-only row: eight sculta_* tools over the machine's own Sculta CLI, or
+# an official native release the user explicitly downloads into OS temp with
+# sculta_engine. Four bundled skills teach the modeling loop.
+#
+# No dsh.client, no tab, no slot registrations, no routes, no vendored engine.
+# Nothing is downloaded when this row starts; no other tool reaches the network.
+- insert:
+    - id: sculta
+      name: 'dsh-sculta'

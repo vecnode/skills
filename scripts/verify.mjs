@@ -8,6 +8,8 @@ import {
   CODEX_PLUGIN_SCHEMA,
   codexManifest,
   codexMarketplace,
+  copilotManifest,
+  copilotMarketplace,
   cursorManifest,
   cursorMarketplace,
   snapshotVersion,
@@ -16,7 +18,13 @@ import { badgeBlock, compareText, readJson, repoRoot } from './lib/repo.mjs';
 
 const failures = [];
 const textExtensions = /\.(?:json|md|txt|ya?ml|js|mjs|cjs)$/i;
-const pluginKinds = new Set(['dsh-bundle', 'codex-plugin', 'claude-code-plugin', 'cursor-plugin']);
+const pluginKinds = new Set([
+  'dsh-bundle',
+  'codex-plugin',
+  'claude-code-plugin',
+  'cursor-plugin',
+  'copilot-plugin',
+]);
 const nativeLayouts = {
   codex: {
     kind: 'codex-plugin',
@@ -32,6 +40,11 @@ const nativeLayouts = {
     kind: 'cursor-plugin',
     pluginRoot: 'plugins/cursor',
     marketplacePath: '.cursor-plugin/marketplace.json',
+  },
+  copilot: {
+    kind: 'copilot-plugin',
+    pluginRoot: 'plugins/copilot',
+    marketplacePath: '.github/plugin/marketplace.json',
   },
 };
 const codexFields = new Set([
@@ -191,8 +204,6 @@ function main() {
     JSON.stringify(dsh?.bundleOrder) === JSON.stringify(dshPlugins.map((plugin) => plugin.name)),
     'DSH bundleOrder does not match catalog.json bundle order',
   );
-  check(dshPlugins.at(-1)?.name === 'dsh-vn-master', 'dsh-vn-master must be the final DSH bundle');
-
   const embeddedSkills = [];
   for (const plugin of dshPlugins) {
     check(plugin.path === `plugins/dsh/${plugin.name}`, `${plugin.name}: unexpected snapshot path`);
@@ -323,6 +334,24 @@ function main() {
           'cursor: marketplace entry is out of date',
         );
       }
+    } else if (target.id === 'copilot') {
+      const manifestFile = join(directory, 'plugin.json');
+      check(existsSync(manifestFile), 'copilot: plugin.json missing');
+      if (existsSync(manifestFile)) {
+        const manifest = readJson(manifestFile);
+        check(manifest.$schema === CODEX_PLUGIN_SCHEMA, 'copilot: unexpected plugin schema URL');
+        check(
+          Object.keys(manifest).every((key) => codexFields.has(key)),
+          'copilot: plugin.json has fields outside the Agent Plugins 1.0 schema',
+        );
+        check(sameJson(manifest, copilotManifest(target, version)), 'copilot: plugin.json is out of date');
+      }
+      if (existsSync(marketplaceFile)) {
+        check(
+          sameJson(readJson(marketplaceFile), copilotMarketplace(target, version)),
+          'copilot: marketplace entry is out of date',
+        );
+      }
     } else {
       check(false, `${target.id}: no native manifest verifier is defined`);
     }
@@ -392,14 +421,26 @@ function main() {
   check(Boolean(upstream.source), 'upstream.json: source missing');
   check(/^[0-9a-f]{40}$/.test(upstream.commit ?? ''), 'upstream.json: commit must be a 40-character SHA');
   check(typeof upstream.sourceDirty === 'boolean', 'upstream.json: sourceDirty must be boolean');
-  check(upstream.snapshotLicense === 'MIT', 'upstream.json: snapshotLicense must be MIT');
-  check(upstream.upstreamLicense === 'AGPL-3.0-only', 'upstream.json: upstreamLicense must record AGPL-3.0-only');
+  check(upstream.license === 'MIT', 'upstream.json: license must be MIT');
   check(catalog.dshVersion === upstream.dshVersion, 'catalog.json and upstream.json disagree on the DSH version');
 
   const readme = readFileSync(join(repoRoot, 'README.md'), 'utf8').replaceAll('\r\n', '\n');
   const badgePattern = /<!-- badges:start -->[\s\S]*?<!-- badges:end -->/;
   const badgeMatch = readme.match(badgePattern);
   check(Boolean(badgeMatch), 'README.md: badge block missing');
+  check(
+    !/AGPL|vn-code project/i.test(readme),
+    'README.md: license wording should describe this repository as MIT-licensed',
+  );
+  check(/^## Plugins$/m.test(readme), 'README.md: plugin table heading must be Plugins');
+  check(
+    /^## Third-party content the pack vendors$/m.test(readme),
+    'README.md: third-party vendor notice section missing',
+  );
+  check(
+    readme.includes('[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)'),
+    'README.md: third-party notice should link to THIRD-PARTY-NOTICES.md',
+  );
   if (badgeMatch) {
     check(
       badgeMatch[0] === badgeBlock(catalog.counts),
