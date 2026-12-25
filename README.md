@@ -1,7 +1,7 @@
 # Skills /~ 🔨
 
 <!-- badges:start -->
-![Platforms: Windows, macOS, Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-4D4D4D?style=flat-square) ![Skills: 77](https://img.shields.io/badge/skills-77-2F6FEB?style=flat-square) ![Plugins: 29](https://img.shields.io/badge/plugins-29-8250DF?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
+![Platforms: Windows, macOS, Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-brightgreen?style=flat-square) ![Skills: 77](https://img.shields.io/badge/skills-77-2F6FEB?style=flat-square) ![Plugins: 29](https://img.shields.io/badge/plugins-29-8250DF?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
 <!-- badges:end -->
 
 A distribution of agent plugins and skills for professional work.
@@ -10,31 +10,31 @@ A distribution of agent plugins and skills for professional work.
 
 | Package | Skills |
 |---|---|
-| `dsh-comfyui` | `comfyui-api`, `comfyui-cli`, `comfyui-fundamentals`, `comfyui-node-class`, `comfyui-projects`, `comfyui-workflow-json` |
-| `dsh-deckcraft` | `deckcraft-commands`, `deckcraft-deck`, `deckcraft-export` |
-| `dsh-diagrams` | `diagram-design`, `mermaid-diagrams`, `paper-figures`, `tikz-diagrams` |
-| `dsh-docker` | `docker-cli`, `docker-compose` |
-| `dsh-frontend-craft` | `frontend-craft` |
-| `dsh-gridcraft` | `gridcraft-commands`, `gridcraft-export`, `gridcraft-sheets` |
-| `dsh-huggingface` | `huggingface-cache`, `huggingface-hub` |
-| `dsh-hyperframes` | `html-ui-animation`, `hyperframes-composition`, `hyperframes-render` |
-| `dsh-image-upscale` | `image-upscale` |
-| `dsh-media` | `ffmpeg-cli`, `ffprobe-cli` |
-| `dsh-ocr` | `ocr-reading` |
-| `dsh-ollama` | `ollama-api`, `ollama-inference-metrics`, `ollama-model-operations`, `ollama-python` |
-| `dsh-openframeworks` | `openframeworks-prototypes` |
-| `dsh-p5js` | `p5js-prototypes` |
-| `dsh-pdf` | `pdf-analysis` |
-| `dsh-rea` | `rea-ethics`, `rea-investigate`, `rea-javascript`, `rea-native`, `rea-rebuild` |
-| `dsh-research` | `research-ethics`, `research-formats`, `research-methods`, `research-project`, `research-review`, `research-sources`, `research-verification`, `research-writing` |
-| `dsh-rust-dev` | `rust-debugging`, `rust-diagnostics`, `rust-ui-apps`, `rust-workspaces` |
-| `dsh-screenshot` | `app-tour`, `readme-media`, `screenshot-surfaces` |
-| `dsh-sculta` | `sculta-delivery`, `sculta-engineering-checks`, `sculta-modeling`, `sculta-visual-refinement` |
-| `dsh-shaders` | `fragment-shaders`, `glsl-fundamentals`, `shader-debugging`, `shader-isf-ffgl`, `shader-web` |
-| `dsh-sql-server` | `sql-query-review`, `sql-script-ingest`, `sql-server-ops` |
-| `dsh-supercollider` | `supercollider-language`, `supercollider-live-coding`, `supercollider-projects`, `supercollider-scout-docs`, `supercollider-synthdefs` |
-| `dsh-tables` | `paper-tables`, `table-qa` |
-| `dsh-wordcraft` | `wordcraft-commands`, `wordcraft-documents`, `wordcraft-export` |
+| `comfyui` | `comfyui-api`, `comfyui-cli`, `comfyui-fundamentals`, `comfyui-node-class`, `comfyui-projects`, `comfyui-workflow-json` |
+| `deckcraft` | `deckcraft-commands`, `deckcraft-deck`, `deckcraft-export` |
+| `diagrams` | `diagram-design`, `mermaid-diagrams`, `paper-figures`, `tikz-diagrams` |
+| `docker` | `docker-cli`, `docker-compose` |
+| `frontend-craft` | `frontend-craft` |
+| `gridcraft` | `gridcraft-commands`, `gridcraft-export`, `gridcraft-sheets` |
+| `huggingface` | `huggingface-cache`, `huggingface-hub` |
+| `hyperframes` | `html-ui-animation`, `hyperframes-composition`, `hyperframes-render` |
+| `image-upscale` | `image-upscale` |
+| `media` | `ffmpeg-cli`, `ffprobe-cli` |
+| `ocr` | `ocr-reading` |
+| `ollama` | `ollama-api`, `ollama-inference-metrics`, `ollama-model-operations`, `ollama-python` |
+| `openframeworks` | `openframeworks-prototypes` |
+| `p5js` | `p5js-prototypes` |
+| `pdf` | `pdf-analysis` |
+| `rea` | `rea-ethics`, `rea-investigate`, `rea-javascript`, `rea-native`, `rea-rebuild` |
+| `research` | `research-ethics`, `research-formats`, `research-methods`, `research-project`, `research-review`, `research-sources`, `research-verification`, `research-writing` |
+| `rust-dev` | `rust-debugging`, `rust-diagnostics`, `rust-ui-apps`, `rust-workspaces` |
+| `screenshot` | `app-tour`, `readme-media`, `screenshot-surfaces` |
+| `sculta` | `sculta-delivery`, `sculta-engineering-checks`, `sculta-modeling`, `sculta-visual-refinement` |
+| `shaders` | `fragment-shaders`, `glsl-fundamentals`, `shader-debugging`, `shader-isf-ffgl`, `shader-web` |
+| `sql-server` | `sql-query-review`, `sql-script-ingest`, `sql-server-ops` |
+| `supercollider` | `supercollider-language`, `supercollider-live-coding`, `supercollider-projects`, `supercollider-scout-docs`, `supercollider-synthdefs` |
+| `tables` | `paper-tables`, `table-qa` |
+| `wordcraft` | `wordcraft-commands`, `wordcraft-documents`, `wordcraft-export` |
 
 ## Use
 
@@ -107,4 +107,4 @@ rebuild, review the diff, run the package's own check.
 
 ## License
 
-Vecnode-authored skills, plugin code, and documentation in this repository are released under the [MIT License](LICENSE). Third-party components vendored inside the bundles keep their original licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and the license files retained beside those components, such as the [Impeccable license](plugins/dsh/dsh-frontend-craft/lib/vendor/impeccable/LICENSE) and the [pdf.js license](plugins/dsh/dsh-pdf/lib/vendor/LICENSE).
+vecnode-authored skills, plugin code, and documentation in this repository are released under the [MIT License](LICENSE). Third-party components vendored inside the bundles keep their original licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and the license files retained beside those components, such as the [Impeccable license](plugins/dsh/dsh-frontend-craft/lib/vendor/impeccable/LICENSE) and the [pdf.js license](plugins/dsh/dsh-pdf/lib/vendor/LICENSE).
