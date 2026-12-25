@@ -19,7 +19,7 @@ export function writeJson(file, value) {
 
 export function badgeBlock(counts) {
   const badges = [
-    `![Platforms: Windows, macOS, Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-brightgreen?style=flat-square)`,
+    `![Platforms: Windows, macOS, Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2E7D32?style=flat-square)`,
     `![Skills: ${counts.skills}](https://img.shields.io/badge/skills-${counts.skills}-2F6FEB?style=flat-square)`,
     `![Plugins: ${counts.plugins}](https://img.shields.io/badge/plugins-${counts.plugins}-8250DF?style=flat-square)`,
     `[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)`,

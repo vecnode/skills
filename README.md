@@ -1,7 +1,7 @@
 # Skills /~ 🔨
 
 <!-- badges:start -->
-![Platforms: Windows, macOS, Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-brightgreen?style=flat-square) ![Skills: 77](https://img.shields.io/badge/skills-77-2F6FEB?style=flat-square) ![Plugins: 29](https://img.shields.io/badge/plugins-29-8250DF?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
+![Platforms: Windows, macOS, Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2E7D32?style=flat-square) ![Skills: 77](https://img.shields.io/badge/skills-77-2F6FEB?style=flat-square) ![Plugins: 29](https://img.shields.io/badge/plugins-29-8250DF?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
 <!-- badges:end -->
 
 A distribution of agent plugins and skills for professional work.
