@@ -75,13 +75,6 @@ function listDirs(path) {
     .sort(compareText);
 }
 
-function replaceRequired(text, before, after) {
-  if (!text.includes(before)) {
-    throw new Error(`vn-code changed; could not find: ${before.slice(0, 90)}`);
-  }
-  return text.replace(before, after);
-}
-
 function normalizeOwnLicense(directory) {
   const changed = [];
 
@@ -102,48 +95,6 @@ function normalizeOwnLicense(directory) {
 
   walk(directory);
   return changed.sort(compareText);
-}
-
-function noticesFrom(sourceText) {
-  let text = replaceRequired(
-    sourceText,
-    'vn-code is distributed under **AGPL-3.0-only** (see [LICENSE](LICENSE)). It also',
-    'This distribution is released under the **MIT License** (see [LICENSE](LICENSE)). It also',
-  );
-  text = replaceRequired(
-    text,
-    'components are **not relicensed** by vn-code:',
-    'components are **not relicensed** by this distribution:',
-  );
-  text = text.replaceAll('packages/dsh-', 'plugins/dsh/dsh-');
-
-  const marker = '## What a redistributor of vn-code owes';
-  const index = text.indexOf(marker);
-  if (index === -1) {
-    throw new Error('vn-code changed; could not find the redistributor section in THIRD-PARTY-NOTICES.md');
-  }
-
-  text =
-    text.slice(0, index) +
-    [
-      '## What a redistributor owes',
-      '',
-      '1. **The MIT terms** for vecnode-authored code: keep the [LICENSE](LICENSE) and',
-      '   copyright notice with copies of this distribution.',
-      '2. **The notices above** for third-party components: their license files stay',
-      '   beside their bytes, Apache NOTICE files stay with their tree, and the LGPL',
-      '   p5.js keeps its source pointer.',
-      '3. **No endorsement or relicensing** of third-party work under a different term.',
-      '',
-      'If you believe something here is included without its license, open an issue and',
-      'it will be corrected or removed.',
-      '',
-    ].join('\n');
-
-  if (text.includes(UPSTREAM_LICENSE)) {
-    throw new Error('The generated third-party notice still mentions the upstream license');
-  }
-  return text;
 }
 
 function targetSupports(target, skillName) {
@@ -196,7 +147,7 @@ function main() {
     throw new Error(`Unexpected vn-code commit id: ${commit}`);
   }
   const dirty =
-    git(source, ['status', '--porcelain', '--', 'packages', '.dsh-version.json', 'THIRD-PARTY-NOTICES.md'])
+    git(source, ['status', '--porcelain', '--', 'packages', '.dsh-version.json'])
       .length > 0;
 
   const packageDirs = listDirs(sourcePackages).filter((name) => name.startsWith('dsh-'));
@@ -368,20 +319,18 @@ function main() {
     sourceDirty: dirty,
     snapshotLicense: 'MIT',
     upstreamLicense: UPSTREAM_LICENSE,
-    scope: ['packages/dsh-*', 'packages/dsh-*/skills', 'THIRD-PARTY-NOTICES.md'],
+    scope: ['packages/dsh-*', 'packages/dsh-*/skills'],
     modifications: [
       'Only DSH packages and their skill bundles are copied; the rest of vn-code is omitted.',
       'License metadata for vecnode-authored material is changed from AGPL-3.0-only to MIT in this distribution.',
       'Third-party components retain their original licenses and notices.',
+      'THIRD-PARTY-NOTICES.md is maintained for the curated bundles included in this distribution.',
       'Codex, Claude Code, Cursor and GitHub Copilot plugins are generated from the copied skills using each host-specific standard plugin layout.',
     ],
   };
 
   writeJson(join(repoRoot, 'catalog.json'), catalog);
   writeJson(join(repoRoot, 'upstream.json'), upstream);
-
-  const notices = noticesFrom(readFileSync(join(source, 'THIRD-PARTY-NOTICES.md'), 'utf8'));
-  writeFileSync(join(repoRoot, 'THIRD-PARTY-NOTICES.md'), notices, 'utf8');
 
   const readmeFile = join(repoRoot, 'README.md');
   const readme = readFileSync(readmeFile, 'utf8').replaceAll('\r\n', '\n');
@@ -394,7 +343,7 @@ function main() {
     `  ${dshPlugins.length} DSH bundles, ${nativePlugins.length} native agent plugins, ${counts.skills} skills`,
   );
   console.log(`  ${normalizedFiles.length} snapshot files normalized to MIT`);
-  console.log('  catalog.json, upstream.json, THIRD-PARTY-NOTICES.md and README.md badges updated');
+  console.log('  catalog.json, upstream.json and README.md badges updated');
 }
 
 try {

@@ -7,13 +7,13 @@
   "upstreamLicense": "AGPL-3.0-only",
   "scope": [
     "packages/dsh-*",
-    "packages/dsh-*/skills",
-    "THIRD-PARTY-NOTICES.md"
+    "packages/dsh-*/skills"
   ],
   "modifications": [
     "Only DSH packages and their skill bundles are copied; the rest of vn-code is omitted.",
     "License metadata for vecnode-authored material is changed from AGPL-3.0-only to MIT in this distribution.",
     "Third-party components retain their original licenses and notices.",
+    "THIRD-PARTY-NOTICES.md is maintained for the curated bundles included in this distribution.",
     "Codex, Claude Code, Cursor and GitHub Copilot plugins are generated from the copied skills using each host-specific standard plugin layout."
   ]
 }

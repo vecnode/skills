@@ -6,7 +6,7 @@
 
 A distribution of agent plugins and skills for professional work.
 
-## DSH plugins
+## Plugins
 
 | Package | Skills |
 |---|---|
@@ -76,6 +76,34 @@ node scripts/verify.mjs
 ```
 
 Sync copies the curated DSH packages and skills, regenerates `skills/`, the native plugins and marketplaces, the catalog and this README's badge counts. It never edits vn-code.
+
+## Third-party content the pack vendors
+
+Some bundles carry somebody else's work inside them. Nothing is fetched at run
+time except an explicit download tool the user asks for (`dsh-sculta`'s temporary
+Sculta engine is one) — the profile installs a bundle as a live link, so an
+engine the plugin needs on both sides of the app has to be on disk — and every
+vendored tree keeps its upstream `LICENSE` beside its bytes. The full record,
+including runtime downloads and redistributor obligations, is in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+| what | bundles | how it is kept honest |
+|---|---|---|
+| **Mermaid** 11.17.2 (`lib/vendor/mermaid.min.js`) | `dsh-diagrams` | `node plugins/dsh/dsh-diagrams/vendor/build.mjs --check` re-hashes the recorded sha256 |
+| **Diagram Design** — 204 worked examples, 44 documented visual types, 62 reference documents, MIT, [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) | `dsh-diagrams` | `node plugins/dsh/dsh-diagrams/vendor/design/build.mjs --check` re-hashes the whole 277-file tree OFFLINE against a pinned commit |
+| **pdf.js** 6.3.289 (`lib/vendor/pdf.min.mjs` + worker, cmaps, fonts, wasm) | `dsh-pdf` | `node plugins/dsh/dsh-pdf/vendor/build.mjs --check`, per-file hashes plus a digest per tree |
+| **Impeccable** 4.6.0 (`@2f46b7a`, Apache-2.0) — the 24-command skill corpus and 41 references, the 61-rule registry, and the detector built from the same `crates/core` + `crates/foundation` to `detect_bg.wasm` (4,558,054 bytes) + its CommonJS glue | `dsh-frontend-craft` | `node plugins/dsh/dsh-frontend-craft/vendor/impeccable/build.mjs --check` re-hashes every vendored file offline against a pinned commit; the engine is built HERE from that pin (`build-engine.mjs`, 54 s cold) with its Apache `LICENSE` and `NOTICE.md` beside it, and `VERSION.json` records the four textual transforms as well as every byte |
+| **Radiant** — 106 shader pages, 79 extracted fragment sources, MIT, [`pbakaus/radiant`](https://github.com/pbakaus/radiant) | `dsh-shaders` | `node plugins/dsh/dsh-shaders/vendor/radiant/build.mjs --check` re-derives the catalogue from the committed pages OFFLINE; pages are byte-identical, and the two that are not statically extractable are named with the reason |
+| **shader-skills** — 20 GLSL modules, 11 templates, 11 gallery pieces, 14 references, MIT, [`gokayfem/shader-skills`](https://github.com/gokayfem/shader-skills) | `dsh-shaders` | `node plugins/dsh/dsh-shaders/vendor/shader-skills/build.mjs --check` re-derives the dependency closure offline, and the catalogue records which gallery piece proves each template |
+| **awesome-glsl** — a 48-link curated index (no shader code), MIT, [`vanrez-nez/awesome-glsl`](https://github.com/vanrez-nez/awesome-glsl) | `dsh-shaders` | `node plugins/dsh/dsh-shaders/vendor/glsl-links/build.mjs --check` proves `links.json` still matches the vendored markdown |
+| **p5.js** 1.11.13 (`lib/vendor/p5.min.js`, LGPL-2.1) | `dsh-p5js` | `node plugins/dsh/dsh-p5js/vendor/build.mjs --check` re-hashes the recorded bytes offline. 1.x on purpose: it is the last line with a self-contained classic-script browser build, which is what a run opened straight off the filesystem needs |
+| **Academic presentation best practices** — David Hirshleifer's checklist (PDF) plus a distilled reference, MIT, [`Gabberflast/academic-pptx-skill`](https://github.com/Gabberflast/academic-pptx-skill) | `dsh-deckcraft` | `node plugins/dsh/dsh-deckcraft/checks/check-deck.mjs` re-hashes the committed PDF against `reference/SOURCE.md` and asserts the distillation still cites the source |
+
+A vendored tree names its pin in a `SOURCE.json`/`VERSION.json` and — where the
+copy differs from upstream at all — says so in a `NOTICE.md`: the Diagram Design
+kit is line-ending-normalized to LF so a Windows checkout cannot report phantom
+drift, and that is the only change to it. A pin bump is deliberate — `--update-pin`,
+rebuild, review the diff, run the package's own check.
 
 ## License
 

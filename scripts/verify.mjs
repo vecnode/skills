@@ -429,6 +429,15 @@ function main() {
   const badgePattern = /<!-- badges:start -->[\s\S]*?<!-- badges:end -->/;
   const badgeMatch = readme.match(badgePattern);
   check(Boolean(badgeMatch), 'README.md: badge block missing');
+  check(/^## Plugins$/m.test(readme), 'README.md: plugin table heading must be Plugins');
+  check(
+    /^## Third-party content the pack vendors$/m.test(readme),
+    'README.md: third-party vendor notice section missing',
+  );
+  check(
+    readme.includes('[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)'),
+    'README.md: third-party notice should link to THIRD-PARTY-NOTICES.md',
+  );
   if (badgeMatch) {
     check(
       badgeMatch[0] === badgeBlock(catalog.counts),
