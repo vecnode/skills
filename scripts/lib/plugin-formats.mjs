@@ -4,7 +4,7 @@ export function snapshotVersion(plugin, commit) {
   return `${plugin.versionBase}-${commit.slice(0, 12)}`;
 }
 
-export function codexManifest(target, version) {
+export function agentPluginManifest(target, version) {
   const plugin = target.plugin;
   return {
     $schema: CODEX_PLUGIN_SCHEMA,
@@ -17,6 +17,10 @@ export function codexManifest(target, version) {
     license: plugin.license,
     keywords: plugin.keywords,
   };
+}
+
+export function codexManifest(target, version) {
+  return agentPluginManifest(target, version);
 }
 
 export function codexMarketplace(target) {
@@ -108,6 +112,37 @@ export function cursorMarketplace(target) {
         name: plugin.name,
         source: `./${plugin.path}`,
         description: plugin.description,
+      },
+    ],
+  };
+}
+
+export function copilotManifest(target, version) {
+  return agentPluginManifest(target, version);
+}
+
+export function copilotMarketplace(target, version) {
+  const plugin = target.plugin;
+  return {
+    name: target.marketplace.name,
+    owner: {
+      name: plugin.author.name,
+    },
+    metadata: {
+      description: target.marketplace.description,
+    },
+    plugins: [
+      {
+        name: plugin.name,
+        source: `./${plugin.path}`,
+        description: plugin.description,
+        version,
+        author: plugin.author,
+        homepage: plugin.homepage,
+        repository: plugin.repository,
+        license: plugin.license,
+        keywords: plugin.keywords,
+        category: plugin.category,
       },
     ],
   };

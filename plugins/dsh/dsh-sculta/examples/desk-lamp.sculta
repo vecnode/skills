@@ -1,0 +1,13 @@
+# A three-part desk lamp scene. Each named part is closed geometry.
+units("mm")
+
+base = cyl(55, 10, segs=64, z0=0)
+  | mat("graphite", color=(0.12, 0.14, 0.16), metallic=0.6, roughness=0.4)
+
+stem = cyl(6, 240, segs=32, z0=10)
+  | mat("brushed_steel", color=(0.66, 0.7, 0.74), metallic=0.85, roughness=0.28)
+
+shade = sphere(46, segs=32, rings=16)
+  | scale(1.0, 0.82, 0.6)
+  | move(0, 0, 277.6)
+  | mat("warm_enamel", color=(0.86, 0.55, 0.24), metallic=0.15, roughness=0.45)

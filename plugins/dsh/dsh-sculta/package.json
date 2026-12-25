@@ -1,0 +1,30 @@
+{
+  "name": "dsh-sculta",
+  "version": "0.1.0-alpha.1",
+  "description": "Sculta for 3D modeling from the chat: eight sculta_* tools and four skills over the user's own engine or an explicit, checksum-verified official build installed into OS temp. Source files are the project, previews are real PNG/SVG files, and strict evaluations report invariants before export. Host-only, zero npm dependencies, no bundled engine, no npx and no network on startup or by any other tool.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "examples",
+    "checks",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "check": "node checks/check-sculta.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT"
+}

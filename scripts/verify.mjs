@@ -8,6 +8,8 @@ import {
   CODEX_PLUGIN_SCHEMA,
   codexManifest,
   codexMarketplace,
+  copilotManifest,
+  copilotMarketplace,
   cursorManifest,
   cursorMarketplace,
   snapshotVersion,
@@ -16,7 +18,13 @@ import { badgeBlock, compareText, readJson, repoRoot } from './lib/repo.mjs';
 
 const failures = [];
 const textExtensions = /\.(?:json|md|txt|ya?ml|js|mjs|cjs)$/i;
-const pluginKinds = new Set(['dsh-bundle', 'codex-plugin', 'claude-code-plugin', 'cursor-plugin']);
+const pluginKinds = new Set([
+  'dsh-bundle',
+  'codex-plugin',
+  'claude-code-plugin',
+  'cursor-plugin',
+  'copilot-plugin',
+]);
 const nativeLayouts = {
   codex: {
     kind: 'codex-plugin',
@@ -32,6 +40,11 @@ const nativeLayouts = {
     kind: 'cursor-plugin',
     pluginRoot: 'plugins/cursor',
     marketplacePath: '.cursor-plugin/marketplace.json',
+  },
+  copilot: {
+    kind: 'copilot-plugin',
+    pluginRoot: 'plugins/copilot',
+    marketplacePath: '.github/plugin/marketplace.json',
   },
 };
 const codexFields = new Set([
@@ -191,8 +204,6 @@ function main() {
     JSON.stringify(dsh?.bundleOrder) === JSON.stringify(dshPlugins.map((plugin) => plugin.name)),
     'DSH bundleOrder does not match catalog.json bundle order',
   );
-  check(dshPlugins.at(-1)?.name === 'dsh-vn-master', 'dsh-vn-master must be the final DSH bundle');
-
   const embeddedSkills = [];
   for (const plugin of dshPlugins) {
     check(plugin.path === `plugins/dsh/${plugin.name}`, `${plugin.name}: unexpected snapshot path`);
@@ -321,6 +332,24 @@ function main() {
         check(
           sameJson(readJson(marketplaceFile), cursorMarketplace(target)),
           'cursor: marketplace entry is out of date',
+        );
+      }
+    } else if (target.id === 'copilot') {
+      const manifestFile = join(directory, 'plugin.json');
+      check(existsSync(manifestFile), 'copilot: plugin.json missing');
+      if (existsSync(manifestFile)) {
+        const manifest = readJson(manifestFile);
+        check(manifest.$schema === CODEX_PLUGIN_SCHEMA, 'copilot: unexpected plugin schema URL');
+        check(
+          Object.keys(manifest).every((key) => codexFields.has(key)),
+          'copilot: plugin.json has fields outside the Agent Plugins 1.0 schema',
+        );
+        check(sameJson(manifest, copilotManifest(target, version)), 'copilot: plugin.json is out of date');
+      }
+      if (existsSync(marketplaceFile)) {
+        check(
+          sameJson(readJson(marketplaceFile), copilotMarketplace(target, version)),
+          'copilot: marketplace entry is out of date',
         );
       }
     } else {

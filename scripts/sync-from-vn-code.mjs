@@ -16,6 +16,8 @@ import {
   claudeMarketplace,
   codexManifest,
   codexMarketplace,
+  copilotManifest,
+  copilotMarketplace,
   cursorManifest,
   cursorMarketplace,
   snapshotVersion,
@@ -40,6 +42,11 @@ const NATIVE_LAYOUTS = {
     kind: 'cursor-plugin',
     pluginRoot: 'plugins/cursor',
     marketplacePath: '.cursor-plugin/marketplace.json',
+  },
+  copilot: {
+    kind: 'copilot-plugin',
+    pluginRoot: 'plugins/copilot',
+    marketplacePath: '.github/plugin/marketplace.json',
   },
 };
 
@@ -195,11 +202,6 @@ function main() {
   const packageDirs = listDirs(sourcePackages).filter((name) => name.startsWith('dsh-'));
   if (packageDirs.length === 0) throw new Error('No dsh-* packages found in vn-code');
 
-  const withoutMaster = packageDirs.filter((name) => name !== 'dsh-vn-master');
-  const bundleOrder = packageDirs.includes('dsh-vn-master')
-    ? [...withoutMaster, 'dsh-vn-master']
-    : withoutMaster;
-
   for (const name of packageDirs) {
     const manifest = readJson(join(sourcePackages, name, 'package.json'));
     if (manifest.name !== name) {
@@ -218,9 +220,18 @@ function main() {
 
   const dsh = targets.find((target) => target.id === 'dsh');
   if (!dsh) throw new Error('targets/dsh/target.json is missing');
-  if (JSON.stringify(dsh.bundleOrder) !== JSON.stringify(bundleOrder)) {
-    throw new Error('targets/dsh/target.json bundleOrder does not match the vn-code bundle order');
+  if (!Array.isArray(dsh.bundleOrder) || dsh.bundleOrder.length === 0) {
+    throw new Error('targets/dsh/target.json bundleOrder must be a non-empty array');
   }
+  if (new Set(dsh.bundleOrder).size !== dsh.bundleOrder.length) {
+    throw new Error('targets/dsh/target.json bundleOrder contains duplicates');
+  }
+  for (const name of dsh.bundleOrder) {
+    if (!packageDirs.includes(name)) {
+      throw new Error(`targets/dsh/target.json lists an unknown vn-code package: ${name}`);
+    }
+  }
+  const bundleOrder = dsh.bundleOrder;
 
   const nativeTargets = targets
     .filter((target) => target.skillDelivery === 'plugin')
@@ -310,6 +321,9 @@ function main() {
     } else if (target.id === 'cursor') {
       writeJson(join(pluginDirectory, '.cursor-plugin', 'plugin.json'), cursorManifest(target, version));
       writeJson(resolve(repoRoot, target.marketplace.path), cursorMarketplace(target));
+    } else if (target.id === 'copilot') {
+      writeJson(join(pluginDirectory, 'plugin.json'), copilotManifest(target, version));
+      writeJson(resolve(repoRoot, target.marketplace.path), copilotMarketplace(target, version));
     } else {
       throw new Error(`No manifest writer for target: ${target.id}`);
     }
@@ -359,7 +373,7 @@ function main() {
       'Only DSH packages and their skill bundles are copied; the rest of vn-code is omitted.',
       'License metadata for vecnode-authored material is changed from AGPL-3.0-only to MIT in this distribution.',
       'Third-party components retain their original licenses and notices.',
-      'Codex, Claude Code and Cursor plugins are generated from the copied skills using each host-specific standard plugin layout.',
+      'Codex, Claude Code, Cursor and GitHub Copilot plugins are generated from the copied skills using each host-specific standard plugin layout.',
     ],
   };
 
